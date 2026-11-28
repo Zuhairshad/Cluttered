@@ -28,8 +28,33 @@
       },
       {
         "type": "color",
+        "id": "color_background_image",
+        "label": "t:settings_schema.colors.background_image",
+        "default": "#EEEEEE"
+      },
+      {
+        "type": "color",
+        "id": "color_background_panel",
+        "label": "t:settings_schema.colors.background_panel",
+        "default": "#F6F6F6"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_background",
+        "label": "t:settings_schema.colors.footer_background",
+        "default": "#F6F3F2"
+      },
+      {
+        "type": "color",
         "id": "color_text",
         "label": "t:settings_schema.colors.text",
+        "default": "#241B1D"
+      },
+      {
+        "type": "color",
+        "id": "color_text_shell",
+        "label": "t:settings_schema.colors.text_shell",
+        "info": "t:settings_schema.colors.text_shell_info",
         "default": "#1D1D1D"
       },
       {
@@ -63,6 +88,18 @@
         "default": "#DED9D9"
       },
       {
+        "type": "color",
+        "id": "color_border_faint",
+        "label": "t:settings_schema.colors.border_faint",
+        "default": "#F0EDED"
+      },
+      {
+        "type": "color",
+        "id": "color_input_border",
+        "label": "t:settings_schema.colors.input_border",
+        "default": "#B9B0B2"
+      },
+      {
         "type": "header",
         "content": "t:settings_schema.colors.accents"
       },
@@ -89,6 +126,31 @@
         "id": "color_button_text",
         "label": "t:settings_schema.colors.button_text",
         "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_button_alt",
+        "label": "t:settings_schema.colors.button_alt",
+        "info": "t:settings_schema.colors.button_alt_info",
+        "default": "#3E4857"
+      },
+      {
+        "type": "color",
+        "id": "color_button_alt_text",
+        "label": "t:settings_schema.colors.button_alt_text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_disabled_background",
+        "label": "t:settings_schema.colors.disabled_background",
+        "default": "#F6F6F6"
+      },
+      {
+        "type": "color",
+        "id": "color_disabled_text",
+        "label": "t:settings_schema.colors.disabled_text",
+        "default": "#B6B6B6"
       },
       {
         "type": "color",
