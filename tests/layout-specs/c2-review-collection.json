@@ -1,0 +1,16 @@
+{
+  "name": "c2-review-collection",
+  "refUrl": "https://reference.example/collections/all-earrings",
+  "localPath": "/collections/earrings",
+  "yAnchor": { "ref": "#MainContent", "local": "#MainContent" },
+  "pairs": [
+    { "label": "breadcrumb", "ref": "nav.breadcrumb, .breadcrumb", "local": ".breadcrumb", "props": ["fontSize", "color", "textAlign"], "tolerance": 3 },
+    { "label": "H1", "ref": ".section-header__title", "local": ".collection__title", "props": ["fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform", "color"], "tolerance": 3 },
+    { "label": "sort select", "ref": "select#SortBy, .collection-filter select", "local": ".collection__sort select", "props": ["fontSize", "height", "paddingLeft", "paddingRight", "borderTopColor"], "tolerance": 3 },
+    { "label": "first card", "ref": ".grid-product", "local": ".collection__item", "props": [], "tolerance": 3 },
+    { "label": "first card image", "ref": ".grid-product .grid-product__image-mask, .grid-product .image-wrap", "local": ".product-card .card__media", "props": [], "tolerance": 3 },
+    { "label": "first card title", "ref": ".grid-product__title", "local": ".product-card .card__title", "props": ["fontSize", "lineHeight", "fontWeight", "letterSpacing", "color", "textAlign"], "tolerance": 2 },
+    { "label": "first card price", "ref": ".grid-product__price", "local": ".product-card .price", "props": ["fontSize", "fontWeight", "color", "marginTop"], "tolerance": 2 },
+    { "label": "fifth card (row 2 or col 1)", "ref": ".grid-product:nth-of-type(5)", "local": ".collection__item:nth-of-type(5)", "props": [], "tolerance": 3 }
+  ]
+}
