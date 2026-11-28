@@ -7,11 +7,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
-import { execSync } from 'node:child_process';
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 /** The main checkout (shared by all worktrees): reference captures and qa/ output always live there. */
-export const MAIN_REPO = (() => { try { return path.dirname(path.resolve(REPO, execSync('git rev-parse --git-common-dir', { cwd: REPO }).toString().trim())); } catch { return REPO; } })();
+export const MAIN_REPO = (() => {
+  // In a worktree .git is a file "gitdir: <main>/.git/worktrees/<name>"; no git subprocess (/bin/sh may resolve a wrong-arch git).
+  try { const m = /^gitdir:\s*(.+)$/m.exec(fs.readFileSync(path.join(REPO, '.git'), 'utf8')); if (m) return path.resolve(m[1].trim(), '..', '..', '..'); } catch { /* .git is a directory: this is the main checkout */ }
+  return REPO;
+})();
 export const REF_DIR = process.env.REF_DIR || path.join(MAIN_REPO, 'reference');
 
 export const QA_DIR = process.env.QA_DIR || path.join(MAIN_REPO, 'qa');
