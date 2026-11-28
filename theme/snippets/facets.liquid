@@ -1,0 +1,115 @@
+{%- comment -%}
+  Storefront filters for collection and search pages. Owner: C3.
+  Params:
+  - results (required): collection or search object (uses .filters)
+  - section_id (required)
+  - context: 'sidebar' (desktop column) | 'drawer' (off-canvas panel)
+  Renders a form[data-facets-form]; facets.js re-renders the section on change.
+  Active filters render as removable tags (a[data-facet-remove]).
+{%- endcomment -%}
+{%- liquid
+  assign prefix = 'Facets-' | append: context | append: '-' | append: section_id
+  assign active_count = 0
+  for filter in results.filters
+    if filter.type == 'price_range'
+      if filter.min_value.value != nil or filter.max_value.value != nil
+        assign active_count = active_count | plus: 1
+      endif
+    else
+      assign active_count = active_count | plus: filter.active_values.size
+    endif
+  endfor
+-%}
+<div class="facets facets--{{ context }}" data-facets>
+  {%- if active_count > 0 -%}
+    <ul class="facets__active" role="list" data-active-facets>
+      {%- for filter in results.filters -%}
+        {%- if filter.type == 'price_range' -%}
+          {%- if filter.min_value.value != nil or filter.max_value.value != nil -%}
+            <li>
+              <a class="facets__tag" href="{{ filter.url_to_remove }}" data-facet-remove>
+                {{- filter.min_value.value | default: 0 | money }}–{{ filter.max_value.value | default: filter.range_max | money -}}
+                {% render 'icons', icon: 'close', class: 'facets__tag-icon' %}
+                <span class="visually-hidden">{{ 'discovery.facets.remove' | t }}</span>
+              </a>
+            </li>
+          {%- endif -%}
+        {%- else -%}
+          {%- for value in filter.active_values -%}
+            <li>
+              <a class="facets__tag" href="{{ value.url_to_remove }}" data-facet-remove>
+                {{- value.label | escape -}}
+                {% render 'icons', icon: 'close', class: 'facets__tag-icon' %}
+                <span class="visually-hidden">{{ 'discovery.facets.remove' | t }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+  {%- endif -%}
+
+  <form class="facets__form" data-facets-form>
+    {%- if results.terms -%}<input type="hidden" name="q" value="{{ results.terms | escape }}">{%- endif -%}
+    {%- for filter in results.filters -%}
+      {%- liquid
+        assign group_id = prefix | append: '-' | append: forloop.index
+        assign open = false
+        if filter.active_values.size > 0 or filter.min_value.value != nil or filter.max_value.value != nil
+          assign open = true
+        endif
+      -%}
+      <div class="facets__group{% if open %} is-open{% endif %}" data-facets-group>
+        <button type="button" class="facets__trigger" aria-expanded="{{ open }}" aria-controls="{{ group_id }}" data-facets-toggle>
+          {{- filter.label | escape -}}
+          {% render 'icons', icon: 'chevron-down', class: 'facets__chevron' %}
+        </button>
+        <div class="facets__panel" id="{{ group_id }}">
+          <div class="facets__panel-inner">
+            {%- case filter.type -%}
+              {%- when 'price_range' -%}
+                <div class="facets__price">
+                  <label class="facets__price-field">
+                    <span class="visually-hidden">{{ 'discovery.facets.from' | t }}</span>
+                    <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                    <input type="number" inputmode="decimal" min="0" name="{{ filter.min_value.param_name }}"
+                      {%- if filter.min_value.value != nil %} value="{{ filter.min_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                      placeholder="0" data-facets-price>
+                  </label>
+                  <span class="facets__price-sep" aria-hidden="true">–</span>
+                  <label class="facets__price-field">
+                    <span class="visually-hidden">{{ 'discovery.facets.to' | t }}</span>
+                    <span aria-hidden="true">{{ cart.currency.symbol }}</span>
+                    <input type="number" inputmode="decimal" min="0" name="{{ filter.max_value.param_name }}"
+                      {%- if filter.max_value.value != nil %} value="{{ filter.max_value.value | money_without_currency | remove: ',' }}"{% endif %}
+                      placeholder="{{ filter.range_max | money_without_currency | remove: ',' }}" data-facets-price>
+                  </label>
+                </div>
+              {%- when 'boolean' -%}
+                <ul class="facets__list" role="list">
+                  {%- for value in filter.values -%}
+                    {%- assign input_id = group_id | append: '-' | append: forloop.index -%}
+                    <li>
+                      <input type="checkbox" class="facets__input" id="{{ input_id }}" name="{{ value.param_name }}" value="{{ value.value }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                      <label class="facets__label" for="{{ input_id }}">{{ value.label | escape }} ({{ value.count }})</label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              {%- else -%}
+                <ul class="facets__list" role="list">
+                  {%- for value in filter.values -%}
+                    {%- assign input_id = group_id | append: '-' | append: forloop.index -%}
+                    <li>
+                      <input type="checkbox" class="facets__input" id="{{ input_id }}" name="{{ value.param_name }}" value="{{ value.value | escape }}"{% if value.active %} checked{% endif %}{% if value.count == 0 and value.active == false %} disabled{% endif %}>
+                      <label class="facets__label" for="{{ input_id }}">{{ value.label | escape }} ({{ value.count }})</label>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+            {%- endcase -%}
+          </div>
+        </div>
+      </div>
+    {%- endfor -%}
+    <noscript><button type="submit" class="button">{{ 'discovery.facets.apply' | t }}</button></noscript>
+  </form>
+</div>

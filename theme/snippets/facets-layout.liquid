@@ -1,0 +1,101 @@
+{%- comment -%}
+  Results area shared by main-collection and main-search: toolbar (filter button, count, sort),
+  optional filter sidebar (desktop) / drawer, product grid and pagination. Owner: C3.
+  Call inside {% paginate %}. Params:
+  - results: collection or search object
+  - items: the paginated products (collection.products / search.results)
+  - paginate, section (the calling section)
+  - enable_filtering (bool), filter_layout ('sidebar' | 'drawer'), show_sort (bool)
+{%- endcomment -%}
+{%- liquid
+  assign has_filters = false
+  if enable_filtering and results.filters.size > 0
+    assign has_filters = true
+  endif
+  assign sort_by = results.sort_by | default: results.default_sort_by
+  if has_filters and filter_layout == 'sidebar'
+    assign with_sidebar = true
+  else
+    assign with_sidebar = false
+  endif
+  if with_sidebar
+    assign card_sizes = '(min-width: 769px) calc(20vw - 20px), calc(50vw - 18px)'
+  else
+    assign card_sizes = '(min-width: 769px) calc(25vw - 24px), calc(50vw - 18px)'
+  endif
+-%}
+<div class="collection__body{% if with_sidebar %} collection__body--sidebar{% endif %}">
+  {%- if with_sidebar -%}
+    <aside class="collection__sidebar" aria-label="{{ 'discovery.facets.title' | t }}">
+      {% render 'facets', results: results, section_id: section.id, context: 'sidebar' %}
+    </aside>
+  {%- endif -%}
+
+  <div class="collection__main">
+    <div class="collection__toolbar">
+      {%- if has_filters -%}
+        <button type="button" class="collection__filter-button{% if with_sidebar %} collection__filter-button--mobile{% endif %}" aria-controls="FacetsDrawer-{{ section.id }}" aria-expanded="false" data-facets-open>
+          <svg class="icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M3 7h10M17 7h4M3 17h4M11 17h10"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg>
+          {{ 'discovery.collection.filter' | t }}
+        </button>
+      {%- endif -%}
+      {%- if has_filters -%}
+        <p class="collection__toolbar-count" data-results-count>{{ 'discovery.collection.results_count' | t: count: results.products_count | default: results.results_count }}</p>
+      {%- endif -%}
+      {%- if show_sort -%}
+        <div class="collection__sort">
+          <label for="SortBy-{{ section.id }}" class="visually-hidden">{{ 'discovery.collection.sort_label' | t }}</label>
+          <select id="SortBy-{{ section.id }}" class="select" name="sort_by" data-collection-sort>
+            {%- for option in results.sort_options -%}
+              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
+            {%- endfor -%}
+          </select>
+          {% render 'icons', icon: 'chevron-down', class: 'select__chevron' %}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="collection__results" data-collection-results>
+      {%- if items.size > 0 -%}
+        <ul class="collection__grid" role="list">
+          {%- for item in items -%}
+            {%- if item.object_type == 'product' or item.object_type == blank -%}
+              <li class="collection__item">
+                {% render 'product-card', product: item, index: forloop.index, sizes: card_sizes %}
+              </li>
+            {%- else -%}
+              <li class="collection__item collection__item--text">
+                <a class="search-result" href="{{ item.url }}">
+                  <span class="search-result__type">{{ item.object_type | capitalize }}</span>
+                  <span class="search-result__title">{{ item.title | escape }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- else -%}
+        <div class="collection__empty">
+          <p>{{ 'discovery.collection.empty' | t }}</p>
+          {%- if has_filters -%}<a class="collection__clear" href="{{ request.path }}{% if results.terms %}?q={{ results.terms | url_encode }}{% endif %}" data-facet-remove>{{ 'discovery.facets.clear_all' | t }}</a>{%- endif -%}
+        </div>
+      {%- endif -%}
+
+      {%- if paginate.pages > 1 -%}
+        {% render 'pagination', paginate: paginate %}
+      {%- endif -%}
+    </div>
+  </div>
+</div>
+
+{%- if has_filters -%}
+  <div class="facets-drawer{% if with_sidebar %} facets-drawer--mobile{% endif %}" id="FacetsDrawer-{{ section.id }}" role="dialog" aria-modal="true" aria-label="{{ 'discovery.facets.title' | t }}" hidden data-facets-drawer>
+    <div class="facets-drawer__overlay" data-facets-close></div>
+    <div class="facets-drawer__panel">
+      <div class="facets-drawer__header">
+        <h2 class="facets-drawer__title">{{ 'discovery.facets.title' | t }}</h2>
+        <button type="button" class="facets-drawer__close" data-facets-close aria-label="{{ 'accessibility.close' | t }}">{% render 'icons', icon: 'close' %}</button>
+      </div>
+      {% render 'facets', results: results, section_id: section.id, context: 'drawer' %}
+    </div>
+  </div>
+{%- endif -%}

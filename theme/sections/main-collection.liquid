@@ -2,11 +2,8 @@
 {% render 'card-assets' %}
 {{ 'collection.css' | asset_url | stylesheet_tag }}
 
-{%- liquid
-  assign per_page = section.settings.products_per_page
-  assign sort_by = collection.sort_by | default: collection.default_sort_by
--%}
-<div class="collection page-width page-width--wide" data-section-id="{{ section.id }}">
+{%- assign per_page = section.settings.products_per_page -%}
+<div class="collection" data-section-id="{{ section.id }}">
   <header class="collection__header">
     <nav class="breadcrumb" aria-label="{{ 'discovery.collection.breadcrumb' | t }}">
       <a href="{{ routes.root_url }}">{{ 'discovery.collection.home' | t }}</a>
@@ -19,37 +16,15 @@
   </header>
 
   {%- paginate collection.products by per_page -%}
-    <div class="collection__toolbar">
-      {%- if section.settings.show_sort -%}
-        <div class="collection__sort">
-          <label for="SortBy-{{ section.id }}" class="visually-hidden">{{ 'discovery.collection.sort_label' | t }}</label>
-          <select id="SortBy-{{ section.id }}" class="select" name="sort_by" data-collection-sort>
-            {%- for option in collection.sort_options -%}
-              <option value="{{ option.value | escape }}"{% if option.value == sort_by %} selected{% endif %}>{{ option.name | escape }}</option>
-            {%- endfor -%}
-          </select>
-          {% render 'icons', icon: 'chevron-down', class: 'select__chevron' %}
-        </div>
-      {%- endif -%}
-    </div>
-
-    <div class="collection__results" id="CollectionResults-{{ section.id }}" data-collection-results>
-      {%- if collection.products.size > 0 -%}
-        <ul class="collection__grid" role="list">
-          {%- for product in collection.products -%}
-            <li class="collection__item">
-              {% render 'product-card', product: product, index: forloop.index, sizes: '(min-width: 769px) calc(25vw - 24px), calc(50vw - 18px)' %}
-            </li>
-          {%- endfor -%}
-        </ul>
-      {%- else -%}
-        <p class="collection__empty">{{ 'discovery.collection.empty' | t }}</p>
-      {%- endif -%}
-
-      {%- if paginate.pages > 1 -%}
-        {% render 'pagination', paginate: paginate %}
-      {%- endif -%}
-    </div>
+    {% render 'facets-layout',
+      results: collection,
+      items: collection.products,
+      paginate: paginate,
+      section: section,
+      enable_filtering: section.settings.enable_filtering,
+      filter_layout: section.settings.filter_layout,
+      show_sort: section.settings.show_sort
+    %}
   {%- endpaginate -%}
 </div>
 
@@ -62,7 +37,12 @@
   "settings": [
     { "type": "range", "id": "products_per_page", "label": "t:sections.main_collection.settings.products_per_page", "min": 8, "max": 48, "step": 4, "default": 48 },
     { "type": "checkbox", "id": "show_description", "label": "t:sections.main_collection.settings.show_description", "default": false },
-    { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_collection.settings.show_sort", "default": true }
+    { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_collection.settings.show_sort", "default": true },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:sections.main_collection.settings.enable_filtering", "default": false },
+    { "type": "select", "id": "filter_layout", "label": "t:sections.main_collection.settings.filter_layout", "default": "sidebar", "options": [
+      { "value": "sidebar", "label": "t:sections.main_collection.settings.filter_sidebar" },
+      { "value": "drawer", "label": "t:sections.main_collection.settings.filter_drawer" }
+    ] }
   ]
 }
 {% endschema %}
