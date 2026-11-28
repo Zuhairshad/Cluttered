@@ -1,9 +1,226 @@
 {
-  "_comment": "C4 commerce fixtures: product metafields for the PDP collapsible tabs (custom.care / custom.delivery).",
+  "_comment": "C4 commerce fixtures: product metafields for the PDP tabs (custom.care / custom.delivery) and initial-bracelet (first variant sold out, varying prices, one compare-at) for the \"Choose a …\" and per-variant price cases.",
   "metafields": {
-    "stacking-band": { "custom": { "care": "<p>Each piece comes with care notes. Store it in its pouch, keep it dry, and put it on after perfume and lotion.</p>" } },
-    "signet-ring": { "custom": { "care": "<p>Wipe with a soft cloth after wear. Avoid water, perfume and lotion.</p>" } },
-    "halo-hoops": { "custom": { "care": "<p>Store separately to avoid scratches. Keep away from moisture.</p>" } },
-    "coin-pendant": { "custom": { "care": "<p>Store flat in the pouch provided. Keep away from moisture.</p>" } }
+    "stacking-band": {
+      "custom": {
+        "care": "<p>Each piece comes with care notes. Store it in its pouch, keep it dry, and put it on after perfume and lotion.</p>"
+      }
+    },
+    "signet-ring": {
+      "custom": {
+        "care": "<p>Wipe with a soft cloth after wear. Avoid water, perfume and lotion.</p>"
+      }
+    },
+    "halo-hoops": {
+      "custom": {
+        "care": "<p>Store separately to avoid scratches. Keep away from moisture.</p>"
+      }
+    },
+    "coin-pendant": {
+      "custom": {
+        "care": "<p>Store flat in the pouch provided. Keep away from moisture.</p>"
+      }
+    }
+  },
+  "products": [
+    {
+      "id": "gid://shopify/Product/9000000000901",
+      "handle": "initial-bracelet",
+      "title": "Initial Bracelet",
+      "vendor": "Atelier",
+      "productType": "bracelet",
+      "tags": [
+        "bracelets",
+        "fixture-c4"
+      ],
+      "description": "Initial Bracelet is a C4 fixture.",
+      "descriptionHtml": "<p>Initial Bracelet is a C4 fixture: first variant sold out, prices vary, one variant on sale.</p>",
+      "createdAt": "2026-11-06T00:00:00.000Z",
+      "availableForSale": true,
+      "seo": {
+        "title": null,
+        "description": null
+      },
+      "options": [
+        {
+          "name": "Letter",
+          "optionValues": [
+            {
+              "name": "A",
+              "swatch": null
+            },
+            {
+              "name": "B",
+              "swatch": null
+            },
+            {
+              "name": "J",
+              "swatch": null
+            },
+            {
+              "name": "M",
+              "swatch": null
+            },
+            {
+              "name": "S",
+              "swatch": null
+            },
+            {
+              "name": "Z",
+              "swatch": null
+            }
+          ]
+        }
+      ],
+      "featuredImage": {
+        "url": "/images/charm-bracelet-gold-1.webp",
+        "altText": "Charm Bracelet in gold",
+        "width": 1000,
+        "height": 1250
+      },
+      "images": {
+        "nodes": [
+          {
+            "url": "/images/charm-bracelet-gold-1.webp",
+            "altText": "Charm Bracelet in gold",
+            "width": 1000,
+            "height": 1250
+          },
+          {
+            "url": "/images/charm-bracelet-gold-2.webp",
+            "altText": "Charm Bracelet in gold, detail",
+            "width": 1000,
+            "height": 1250
+          },
+          {
+            "url": "/images/charm-bracelet-silver-1.webp",
+            "altText": "Charm Bracelet in silver",
+            "width": 1000,
+            "height": 1250
+          },
+          {
+            "url": "/images/charm-bracelet-silver-2.webp",
+            "altText": "Charm Bracelet in silver, detail",
+            "width": 1000,
+            "height": 1250
+          }
+        ]
+      },
+      "variants": {
+        "nodes": [
+          {
+            "id": "gid://shopify/ProductVariant/500000009000",
+            "title": "A",
+            "availableForSale": false,
+            "price": {
+              "amount": "3000"
+            },
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Letter",
+                "value": "A"
+              }
+            ],
+            "image": null
+          },
+          {
+            "id": "gid://shopify/ProductVariant/500000009001",
+            "title": "B",
+            "availableForSale": true,
+            "price": {
+              "amount": "3000"
+            },
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Letter",
+                "value": "B"
+              }
+            ],
+            "image": null
+          },
+          {
+            "id": "gid://shopify/ProductVariant/500000009002",
+            "title": "J",
+            "availableForSale": true,
+            "price": {
+              "amount": "3500"
+            },
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Letter",
+                "value": "J"
+              }
+            ],
+            "image": null
+          },
+          {
+            "id": "gid://shopify/ProductVariant/500000009003",
+            "title": "M",
+            "availableForSale": true,
+            "price": {
+              "amount": "4000"
+            },
+            "compareAtPrice": {
+              "amount": "4800"
+            },
+            "selectedOptions": [
+              {
+                "name": "Letter",
+                "value": "M"
+              }
+            ],
+            "image": null
+          },
+          {
+            "id": "gid://shopify/ProductVariant/500000009004",
+            "title": "S",
+            "availableForSale": false,
+            "price": {
+              "amount": "3500"
+            },
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Letter",
+                "value": "S"
+              }
+            ],
+            "image": null
+          },
+          {
+            "id": "gid://shopify/ProductVariant/500000009005",
+            "title": "Z",
+            "availableForSale": true,
+            "price": {
+              "amount": "3000"
+            },
+            "compareAtPrice": null,
+            "selectedOptions": [
+              {
+                "name": "Letter",
+                "value": "Z"
+              }
+            ],
+            "image": null
+          }
+        ]
+      },
+      "collections": {
+        "nodes": [
+          {
+            "handle": "bracelets",
+            "title": "bracelets"
+          }
+        ]
+      }
+    }
+  ],
+  "collectionProducts": {
+    "bracelets": [
+      "initial-bracelet"
+    ]
   }
 }
