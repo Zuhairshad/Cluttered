@@ -3,7 +3,7 @@
   "accessibility": { "skip_to_content": "Skip to content", "close": "Close", "loading": "Loading" },
   "homepage": {},
   "sections": {},
-  "discovery": {},
+  "discovery": {"price": {"regular_price": "Regular price", "sale_price": "Sale price", "from_price_html": "From {{ price }}"}, "card": {"sold_out": "Out of stock", "sale": "Sale", "quick_add": "Quick add", "quick_add_label": "Add to cart: {{ title }}", "added": "Added", "quick_view": "Quick view", "placeholder_title": "Product title", "error": "Couldn't add to cart"}, "collection": {"breadcrumb": "Breadcrumbs", "home": "Home", "sort_label": "Sort", "empty": "No products found.", "filter": "Filter", "results_count": {"one": "{{ count }} result", "other": "{{ count }} results"}}, "pagination": {"label": "Pagination", "previous": "Previous page", "next": "Next page", "page": "Page {{ number }}"}},
   "products": {},
   "cart": {}
 }
