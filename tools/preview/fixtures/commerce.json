@@ -3,22 +3,22 @@
   "metafields": {
     "stacking-band": {
       "custom": {
-        "care": "<p>Each piece comes with care notes. Store it in its pouch, keep it dry, and put it on after perfume and lotion.</p>"
+        "care": "<p>Placeholder: care instructions for this piece (stacking-band).</p>"
       }
     },
     "signet-ring": {
       "custom": {
-        "care": "<p>Wipe with a soft cloth after wear. Avoid water, perfume and lotion.</p>"
+        "care": "<p>Placeholder: care instructions for this piece (signet-ring).</p>"
       }
     },
     "halo-hoops": {
       "custom": {
-        "care": "<p>Store separately to avoid scratches. Keep away from moisture.</p>"
+        "care": "<p>Placeholder: care instructions for this piece (halo-hoops).</p>"
       }
     },
     "coin-pendant": {
       "custom": {
-        "care": "<p>Store flat in the pouch provided. Keep away from moisture.</p>"
+        "care": "<p>Placeholder: care instructions for this piece (coin-pendant).</p>"
       }
     }
   },

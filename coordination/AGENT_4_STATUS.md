@@ -19,7 +19,7 @@
 - Screenshot comparison results (masked media; footer differs until B5):
   - product-instock: 1440 98.03% / ink 53.02%; 768 95.85% / ink 21.88%; 390 93.75% / ink 15.4%
   - product-soldout: 1440 97.94% / ink 51.35%; 390 93.49% / ink 14.62%
-  - product-variants: 1440 98.3% / ink 56.99%; 390 92.01% / ink 12.75% (reference = whoop charms, now out of scope)
+  - product-variants: 1440 98.3% / ink 56.99%; 390 92.01% / ink 12.75% (reference variant product now out of scope)
   - compare-layout (tests/layout-specs/product-pdp.json, anchored on the gallery top): 1440 breadcrumb/title/divider/ATC match exactly (x and y). The gallery is centred on the same axis, and its width differs only because the placeholder images are 4:5 vs the reference's 2:3. Sales point and lower are −60px = Buy it now, which the preview doesn't render. 390: every meta element is +79px = the same image-height difference, so internal spacing matches.
   - The drawer-open, accordion-open and zoom-open states were compared visually against the reference captures and match.
 - Next task: lead review fixes; remaining UNVERIFIED reference items (swipe frames, spinner, 422 styling) once the lead wants them.

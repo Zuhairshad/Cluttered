@@ -1,5 +1,6 @@
-/* Interaction states for PDP + drawer captures (C4). Works on the reference (Impulse markup) and on our theme. */
-const isRef = (page) => page.url().includes('reference.example');
+/* Interaction states for PDP + drawer captures (C4). Works on the reference markup and on our theme. */
+// The reference is anything that isn't our local preview (no site name in the repo).
+const isRef = (page) => !/^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(page.url());
 const sel = (page, ref, local) => (isRef(page) ? ref : local);
 
 export default [
