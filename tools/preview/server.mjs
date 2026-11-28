@@ -50,6 +50,17 @@ function image(img, id = 0) {
 
 /** shopify://shop_images/name.jpg → the matching local .webp, else nil (theme falls back to its SVG art). */
 /* Real pixel dimensions from the file header (WebP VP8/VP8L/VP8X, PNG, JPEG), cached; Shopify Files report true sizes, so must we. */
+/* Google Fonts @font-face rules cached for inlining (see font_face). Latin subset only, like a Shopify storefront in English. */
+const FONT_CSS_CACHE = new Map();
+const FONT_CSS_PENDING = new Set();
+function prefetchFontCss(url) {
+  if (FONT_CSS_PENDING.has(url)) return;
+  FONT_CSS_PENDING.add(url);
+  fetch(url, { headers: { 'User-Agent': 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131 Safari/537.36' } })
+    .then((r) => r.text())
+    .then((css) => { const latin = css.split(/(?=\/\* latin \*\/)/).filter((b) => b.startsWith('/* latin */')).join('\n'); FONT_CSS_CACHE.set(url, latin || css); })
+    .catch(() => FONT_CSS_PENDING.delete(url));
+}
 const DIM_CACHE = new Map();
 function imageDims(file) {
   if (DIM_CACHE.has(file)) return DIM_CACHE.get(file);
@@ -374,9 +385,20 @@ const F = {
   },
   img_url: (x) => srcOf(x),
   image_tag: (url, ...args) => {
+    // Mirrors Shopify: srcset from `widths` (capped at the source width), plus intrinsic width/height for layout stability.
     const a = kw(args);
+    const [file, query = ''] = String(url).split('?');
+    const reqW = Number(new URLSearchParams(query).get('width')) || 0;
+    let dims = null;
+    if (file.startsWith('/images/')) { const local = path.join(IMAGES, path.basename(file)); if (fs.existsSync(local)) dims = imageDims(local); }
+    const srcW = dims?.width || reqW || 0;
+    const outW = reqW && srcW ? Math.min(reqW, srcW) : srcW;
+    const withW = (w) => `${file}?width=${w}`;
+    const widths = String(a.widths || '').split(',').map((w) => Number(w.trim())).filter((w) => w && (!srcW || w <= srcW));
+    const srcset = widths.length ? ` srcset="${widths.map((w) => `${withW(w)} ${w}w`).join(', ')}"` : '';
+    const size = dims && outW && !('width' in a) ? ` width="${outW}" height="${Math.round((outW * dims.height) / dims.width)}"` : '';
     const attrs = Object.entries(a).filter(([k]) => !['widths', 'preload'].includes(k)).map(([k, v]) => ` ${k}="${v}"`).join('');
-    return `<img src="${url}"${attrs}>`;
+    return `<img src="${reqW && srcW && reqW > srcW ? withW(srcW) : url}"${srcset}${size}${attrs}>`;
   },
   placeholder_svg_tag: (_, cls = '') => `<svg class="${cls}" viewBox="0 0 525 525" xmlns="http://www.w3.org/2000/svg"><rect width="525" height="525" fill="#E8DECF"/></svg>`,
   money: (c) => money(c),
@@ -412,7 +434,11 @@ const F = {
     const serif = f.fallback_families === 'serif';
     const weights = serif ? [f.weight || 400] : [...new Set([f.weight || 400, 400, 500, 600])].sort((a, b) => a - b);
     const axes = serif ? `0,${weights[0]}` : [...weights.map((w) => `0,${w}`), '1,400'].join(';');
-    return `@import url('https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.family).replace(/%20/g, '+')}:ital,wght@${axes}&display=swap');`;
+    const cssUrl = `https://fonts.googleapis.com/css2?family=${encodeURIComponent(f.family).replace(/%20/g, '+')}:ital,wght@${axes}&display=swap`;
+    // Shopify inlines @font-face rules (no blocking stylesheet request). Mirror that once the rules are cached; first render falls back to @import.
+    if (FONT_CSS_CACHE.has(cssUrl)) return FONT_CSS_CACHE.get(cssUrl);
+    prefetchFontCss(cssUrl);
+    return `@import url('${cssUrl}');`;
   },
   font_url: (f) => '', font_modify: (f, prop, val) => {
     if (!f || !f.family) return f;
