@@ -145,7 +145,7 @@ const COLLECTIONS = collectionsRaw.map((c) => {
   };
 });
 function SORT_OPTIONS() {
-  return [['manual', 'Featured'], ['best-selling', 'Best selling'], ['title-ascending', 'Alphabetically, A-Z'], ['price-ascending', 'Price, low to high'], ['price-descending', 'Price, high to low'], ['created-descending', 'Date, new to old']]
+  return [['manual', 'Featured'], ['best-selling', 'Best selling'], ['title-ascending', 'Alphabetically, A-Z'], ['title-descending', 'Alphabetically, Z-A'], ['price-ascending', 'Price, low to high'], ['price-descending', 'Price, high to low'], ['created-ascending', 'Date, old to new'], ['created-descending', 'Date, new to old']]
     .map(([value, name]) => ({ value, name }));
 }
 for (const p of PRODUCTS) p.collections = COLLECTIONS.filter((c) => c.products.includes(p));
