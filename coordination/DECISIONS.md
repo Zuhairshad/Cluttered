@@ -7,3 +7,4 @@
 - D5 Fonts: Bodoni Moda (bodoni_moda_n4) stands in for the reference's self-hosted "ReferenceBodoni". Its visual match is UNVERIFIED until type compares run. Body: Roboto Flex via Google Fonts behind a setting (default on), fallback roboto_n4. The `bodoni_moda_n4` handle in Shopify's font library is unverified offline; confirm on a real store.
 - D6 Breakpoints follow the reference: ≤768 mobile, ≥769 desktop. This replaces the provisional 750/990 in COMPONENT_CONTRACTS.
 - D7 `.page-width` is fluid with 30px gutters at every width (measured at 1920/1440/768/390).
+- D8–D16 (2026-11-28) Phase 0 token rulings: see the table in DESIGN_SYSTEM.md. Principle: measured reference values win over global defaults.

@@ -1,0 +1,42 @@
+{%- comment -%}
+  Price block. Owner: C3. Used by the product card, PDP, quick view and cart.
+  Params:
+  - product (required)
+  - variant: a specific variant (default: product.selected_or_first_available_variant)
+  - show_compare: false hides the struck-through compare-at price (default true)
+  - class: extra classes on the wrapper
+  Markup: .price [.price--on-sale] [.price--sold-out] [.price--varies]
+    > .price__regular | (.price__compare <s> + .price__sale)
+{%- endcomment -%}
+{%- liquid
+  if variant == blank
+    assign target = product.selected_or_first_available_variant
+    assign varies = product.price_varies
+  else
+    assign target = variant
+    assign varies = false
+  endif
+
+  assign price = target.price | default: 1999
+  assign money_price = price | money
+  assign compare_at = target.compare_at_price | default: 0
+  assign available = target.available
+  if product == blank
+    assign available = true
+  endif
+
+  assign on_sale = false
+  if compare_at > price and show_compare != false
+    assign on_sale = true
+  endif
+-%}
+<div class="price{% if on_sale %} price--on-sale{% endif %}{% unless available %} price--sold-out{% endunless %}{% if varies %} price--varies{% endif %} {{ class }}">
+  {%- if on_sale -%}
+    <span class="visually-hidden">{{ 'discovery.price.regular_price' | t }}</span>
+    <s class="price__compare">{{ compare_at | money }}</s>
+    <span class="visually-hidden">{{ 'discovery.price.sale_price' | t }}</span>
+    <span class="price__sale">{% if varies %}{{ 'discovery.price.from_price_html' | t: price: money_price }}{% else %}{{ money_price }}{% endif %}</span>
+  {%- else -%}
+    <span class="price__regular">{% if varies %}{{ 'discovery.price.from_price_html' | t: price: money_price }}{% else %}{{ money_price }}{% endif %}</span>
+  {%- endif -%}
+</div>

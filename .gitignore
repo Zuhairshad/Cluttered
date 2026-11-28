@@ -5,3 +5,8 @@ reference/screenshots/**/*.png
 reference/components/**/*.png
 reference/interactions/**/*.png
 reference/interactions/**/*.webm
+tools/preview/.cache/
+reference/**/*.jpg
+reference/**/*.webp
+reference/**/*.webm
+reference/**/*.mp4

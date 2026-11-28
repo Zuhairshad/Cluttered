@@ -10,12 +10,16 @@
   --fs-small: 12px;      --lh-small: 1.5;
   --fs-xsmall: 11px;
   --fs-nav: 12px;        --ls-nav: 0.1em;     --fw-nav: 300;
-  --ease-standard: cubic-bezier(0.165, 0.84, 0.44, 1);
+  --ease-drawer: cubic-bezier(0.165, 0.84, 0.44, 1);   /* drawers, measured */
+  --ease-menu: cubic-bezier(0.2, 0.06, 0.05, 0.95);     /* mega menu, measured */
   --duration-fast: 0.2s; --duration-base: 0.3s; --duration-slow: 0.45s;
+  --page-width-narrow: 1160px; --page-gutter-narrow: 24px;
+  --grid-gutter: 17px; --drawer-gutter: 20px;
+  --fs-caps-title: 22px; --ls-caps: 0.1em;
   --z-header: 20; --z-drawer: 30; --z-modal: 40;
 }
 @media (max-width: 768px) {
-  :root { --fs-h2: 29px; --fs-h3: 21px; --fs-h4: 15px; --fs-body: 12px; --fs-small: 11px; }
+  :root { --fs-h2: 29px; --fs-h3: 21px; --fs-h4: 15px; --fs-body: 12px; --fs-small: 11px; --fs-caps-title: 18.7px; }
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -43,15 +47,25 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 
 .page-width { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-gutter); }
 @media (max-width: 768px) { .page-width { padding-inline: var(--page-gutter-mobile); } }
+/* Homepage/editorial column: 1160px max, 24px padding (16px ≤767) = 1112px content (measured, D8). */
+.page-width--narrow { max-width: var(--page-width-narrow); padding-inline: var(--page-gutter-narrow); }
+@media (max-width: 767px) { .page-width--narrow { padding-inline: 16px; } }
+
+/* Impulse-style caps title: collection H1, PDP/drawer/cart titles (Roboto Flex 300, uppercase, 0.1em). */
+.title-caps { font-family: var(--font-body); font-weight: 300; font-size: var(--fs-caps-title); line-height: 1.2; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-text-shell); }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
   background: var(--color-button-bg); color: var(--color-button-text); border: 1px solid var(--color-button-bg); border-radius: 0;
-  font-size: var(--fs-small); line-height: 1; cursor: pointer; transition: opacity var(--duration-fast) ease;
+  font-size: var(--fs-small); line-height: 1; cursor: pointer;
 }
-.button:hover { opacity: 0.85; }
-.button[disabled], .button[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; }
+/* No hover transition: the reference's button hovers are instant (C2 measurement). Components add measured hover states. */
+.button[disabled], .button[aria-disabled="true"] { cursor: not-allowed; }
 .button--secondary { background: transparent; color: var(--color-button-bg); }
+.button--alt { background: var(--color-button-alt-bg); border-color: var(--color-button-alt-bg); color: var(--color-button-alt-text); }
+.button--lg { min-height: 50px; }
+.button--full { width: 100%; }
+.button:disabled, .button--disabled { background: var(--color-disabled-bg); border-color: var(--color-disabled-bg); color: var(--color-disabled-text); opacity: 1; }
 
 .rte > * + * { margin-top: 1em; }
 .rte a { text-decoration: underline; text-underline-offset: 2px; }
