@@ -24,6 +24,7 @@
 .pdp-gallery__thumbs::-webkit-scrollbar { display: none; }
 .pdp-gallery__thumb { position: relative; display: block; width: 76px; flex: none; aspect-ratio: 2 / 3; overflow: hidden; }
 .pdp-gallery__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.pdp-gallery--portrait .pdp-gallery__thumb img { object-fit: contain; } /* 2:3 frame: show the whole packshot, as in the main image */
 .pdp-gallery__thumb.is-active::after { content: ''; position: absolute; inset: 0; border: 2px solid var(--color-text-shell); pointer-events: none; }
 
 .pdp-gallery__main { position: relative; flex: none; width: min(100%, calc(69vh * var(--media-ratio))); min-width: 0; }
@@ -176,11 +177,15 @@ body.has-sticky-atc { padding-bottom: 70px; }
 [data-quick-view] .pdp, .quick-view .pdp { padding-top: 0; }
 
 /* ------------------------------------------------------------ recommendations + recently viewed */
-.pdp-recs { padding-top: 100px; }
+.pdp-recs__related { display: block; padding-top: 100px; }
+/* Without "You may also like" (cart page) the recently viewed rule sits right under the previous section. */
+.pdp-recs > .pdp-recs__recent:first-child .pdp-recs__rule { margin-top: 0; }
 .pdp-recs__heading { margin-bottom: 50px; font-family: var(--font-body); font-size: 14.3px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; text-align: center; color: var(--color-text-shell); }
 .pdp-recs__scroller { padding-inline: 24px; }
 .pdp-recs__grid { display: grid; grid-template-columns: repeat(var(--recs-count, 4), minmax(0, 1fr)); gap: 16px; }
 .pdp-recs__recent { display: block; }
+/* Recently viewed is 5-up on desktop (reference: medium-up--one-fifth). */
+@media (min-width: 769px) { .pdp-recs__recent .pdp-recs__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 .pdp-recs__recent[hidden] { display: none; }
 .pdp-recs__rule { height: 1px; margin: 75px 0 46px; border: 0; background: var(--color-border); }
 .product-card--recent .card__media img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
@@ -191,4 +196,14 @@ body.has-sticky-atc { padding-bottom: 70px; }
   .pdp-recs__scroller::-webkit-scrollbar { display: none; }
   .pdp-recs__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 39vw; gap: 0; }
   .pdp-recs__item { padding-left: 16px; scroll-snap-align: start; }
+}
+
+/* Products from a collection ("Popular picks", reference cart page): centred caps heading, outlined VIEW ALL under it. */
+.pdp-recs__picks { padding: 100px 0 75px; }
+.pdp-recs__picks-header { display: flex; flex-direction: column; align-items: center; margin-bottom: 50px; }
+.pdp-recs__picks-header .pdp-recs__heading { margin-bottom: 15px; }
+.pdp-recs__view-all { min-height: 33px; padding: 0 15px; color: var(--color-text-shell); border-color: var(--color-border); font-size: 11px; letter-spacing: 0.3em; text-transform: uppercase; }
+.pdp-recs__item--view-all { display: none; }
+@media (max-width: 768px) {
+  .pdp-recs__item--view-all { display: grid; place-items: center; }
 }

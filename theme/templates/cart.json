@@ -1,10 +1,26 @@
 {
   "sections": {
-    "main": { "type": "main-cart", "settings": { "show_discount": true } },
+    "main": {
+      "type": "main-cart",
+      "settings": {
+        "show_discount": true
+      }
+    },
     "recently-viewed": {
       "type": "product-recommendations",
-      "settings": { "heading": "", "products_to_show": 4, "show_recently_viewed": true, "recently_viewed_heading": "Recently viewed" }
+      "settings": {
+        "heading": "",
+        "products_to_show": 4,
+        "show_recently_viewed": true,
+        "recently_viewed_heading": "Recently viewed",
+        "collection": "bracelets",
+        "collection_heading": "Popular picks",
+        "collection_link_label": "View all"
+      }
     }
   },
-  "order": ["main", "recently-viewed"]
+  "order": [
+    "main",
+    "recently-viewed"
+  ]
 }
