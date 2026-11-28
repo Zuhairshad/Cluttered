@@ -218,7 +218,8 @@
       this.priceRequest?.abort();
       const ctrl = (this.priceRequest = new AbortController());
       try {
-        const url = `${this.dataset.url}?variant=${variant.id}&section_id=${encodeURIComponent(section)}`;
+        const view = this.dataset.view ? `&view=${encodeURIComponent(this.dataset.view)}` : '';
+        const url = `${this.dataset.url}?variant=${variant.id}${view}&section_id=${encodeURIComponent(section)}`;
         const html = await (await fetch(url, { signal: ctrl.signal })).text();
         const fresh = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-pdp-price]');
         if (fresh) target.innerHTML = fresh.innerHTML;
