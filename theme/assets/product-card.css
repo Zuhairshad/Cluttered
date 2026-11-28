@@ -5,6 +5,7 @@
   --card-price-size: 12px;
   position: relative;
   text-align: center;
+  font-weight: 300;
 }
 .product-card.card--ratio-square { --card-ratio: 1 / 1; }
 
