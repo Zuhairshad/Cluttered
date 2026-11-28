@@ -15,7 +15,7 @@
         "focal_mobile": "50% 45%",
         "overlay_opacity": 35,
         "heading": "The Atelier Edit.",
-        "button_label": "Discover new arrivals",
+        "button_label": "Explore the new pieces",
         "button_link": "/collections/new-arrivals"
       }
     },
@@ -231,21 +231,21 @@
         "info-1": {
           "type": "item",
           "settings": {
-            "text": "Cash on delivery available",
+            "text": "Pay on delivery",
             "link": "/pages/faq"
           }
         },
         "info-2": {
           "type": "item",
           "settings": {
-            "text": "Nationwide delivery",
+            "text": "Shipping across the country",
             "link": "/pages/shipping"
           }
         },
         "info-3": {
           "type": "item",
           "settings": {
-            "text": "Delivery in 2–7 business days after confirmation",
+            "text": "Dispatched within a week of your order",
             "link": "/pages/shipping"
           }
         }

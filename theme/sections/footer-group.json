@@ -9,12 +9,12 @@
           "type": "brand",
           "settings": {
             "logo_width": 112,
-            "tagline": "Jewellery made for every day.",
+            "tagline": "Fine jewellery, thoughtfully made.",
             "link_label": "Our story",
             "link": "/pages/about",
             "show_newsletter": true,
-            "newsletter_heading": "Get first access",
-            "newsletter_text": "New collections and offers, straight to your inbox",
+            "newsletter_heading": "Join the list",
+            "newsletter_text": "Be the first to hear about new pieces and private offers.",
             "newsletter_button": "Sign up"
           }
         },
@@ -48,7 +48,7 @@
       ],
       "settings": {
         "copyright": "",
-        "bottom_text": "Pakistan · PKR",
+        "bottom_text": "Prices in PKR",
         "show_on": "home"
       }
     },
@@ -62,8 +62,8 @@
         "newsletter": {
           "type": "newsletter",
           "settings": {
-            "heading": "Get first access",
-            "text": "New collections and offers, straight to your inbox.",
+            "heading": "Join the list",
+            "text": "Be the first to hear about new pieces and private offers.",
             "instagram": "https://instagram.com",
             "facebook": "https://facebook.com"
           }
