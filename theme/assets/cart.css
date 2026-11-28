@@ -84,7 +84,7 @@
 .cart-page { display: block; padding-top: 75px; padding-bottom: 45px; color: var(--color-text-shell); font-size: 12px; font-weight: 300; letter-spacing: 0.05em; }
 .cart-page__header { text-align: center; margin-bottom: 65px; }
 .cart-page__title { margin-bottom: 11px; }
-.cart-page__empty { margin-bottom: 15px; }
+.cart-page__empty { margin-bottom: 6px; }
 .cart-page__continue { text-decoration: underline; text-underline-offset: 3px; }
 .cart-page__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 100px; align-items: start; }
 .cart-page__items { list-style: none; margin: 0; padding: 0; }
@@ -109,5 +109,11 @@
   .cart-item--page { grid-template-columns: 150px minmax(0, 1fr); }
   .cart-page__summary { padding: 20px; }
   .cart-page__checkout { min-height: 36px; font-size: 11px; }
-  .cart-page__inner.is-empty .cart-page__header { padding: 60px 0 0; }
+  .cart-page__inner.is-empty .cart-page__header { padding: 80px 0 0; }
 }
+
+/* Empty cart spacing (measured vs the settled reference, recently viewed hidden): Popular picks title 151px (1440) /
+   183px (390) below the CART title. With history, the recently viewed rule sits 45px under "Continue shopping". */
+.cart-page:has(> .cart-page__inner.is-empty) { padding-bottom: 0; }
+body:has(.cart-page__inner.is-empty) .pdp-recs > .pdp-recs__recent:first-child .pdp-recs__rule { margin-top: 45px; }
+@media (max-width: 768px) { .cart-page:has(> .cart-page__inner.is-empty) { padding-bottom: 72px; } }
