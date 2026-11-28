@@ -622,7 +622,7 @@ const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 const SHOP = {
   name: 'Atelier', url: `http://localhost:${PORT}`, secure_url: `http://localhost:${PORT}`, domain: `localhost:${PORT}`, permanent_domain: 'atelier-dev.myshopify.com',
   money_format: 'Rs.{{amount}}', money_with_currency_format: 'Rs.{{amount}} PKR', currency: 'PKR', email: THEME_SETTINGS.email || '',
-  customer_accounts_enabled: true, customer_accounts_optional: true, password_message: '', description: 'Premium bed sheets, duvets, pillows — woven for deep, peaceful sleep in every Pakistani home.', locale: 'en',
+  customer_accounts_enabled: true, customer_accounts_optional: true, password_message: '', description: 'Placeholder jewellery store for the Stage 1 theme preview.', locale: 'en',
   policies: (extras.policies || []).map((p) => ({ title: p.title, url: `/policies/${p.handle}`, body: p.body })),
   enabled_payment_types: [], brand: {}, metaobjects: SHOP_METAOBJECTS,
 };

@@ -73,6 +73,31 @@
         "filter_sidebar": "Sidebar",
         "filter_drawer": "Drawer"
       }
+    },
+    "main_login": {
+      "name": "Customer login"
+    },
+    "main_register": {
+      "name": "Customer register"
+    },
+    "main_account": {
+      "name": "Customer account"
+    },
+    "main_order": {
+      "name": "Customer order"
+    },
+    "main_addresses": {
+      "name": "Customer addresses"
+    },
+    "main_activate_password": {
+      "name": "Activate account"
+    },
+    "main_reset_password": {
+      "name": "Reset password"
+    },
+    "main_password": {
+      "name": "Password page",
+      "heading": "Heading"
     }
   }
 }
