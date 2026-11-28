@@ -1,0 +1,15 @@
+{
+  "name": "c2-review-search",
+  "refUrl": "https://reference.example/search?q=ring",
+  "localPath": "/search?q=ring",
+  "yAnchor": { "ref": "#MainContent", "local": "#MainContent" },
+  "pairs": [
+    { "label": "H1", "ref": ".section-header__title", "local": ".collection__title, h1", "props": ["fontSize", "fontWeight", "letterSpacing", "textTransform", "color"], "tolerance": 3 },
+    { "label": "search input", "ref": "#MainContent input[type=search]", "local": ".search-page__input", "props": ["fontSize", "height", "borderTopColor", "paddingLeft"], "tolerance": 3 },
+    { "label": "search submit", "ref": "#MainContent form[action='/search'] button", "local": ".search-page__submit", "props": [], "tolerance": 3 },
+    { "label": "results count", "ref": ".collection-filter__item--count, [data-results-count]", "local": ".collection__results", "props": ["fontSize", "color"], "tolerance": 3 },
+    { "label": "sort select", "ref": "#MainContent select", "local": ".collection__sort select", "props": ["fontSize", "height"], "tolerance": 3 },
+    { "label": "first card", "ref": ".grid-product", "local": ".collection__item", "props": [], "tolerance": 3 },
+    { "label": "first card title", "ref": ".grid-product__title", "local": ".product-card .card__title", "props": ["fontSize", "fontWeight", "color", "textAlign"], "tolerance": 2 }
+  ]
+}
