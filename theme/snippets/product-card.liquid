@@ -11,7 +11,8 @@
     show_quick_add: true,
     show_quick_view: true,
     show_swatches: true,
-    index: forloop.index         # optional; the first 4 cards load eagerly when loading is blank
+    index: forloop.index,        # optional; the first 4 cards load eagerly when loading is blank
+    style: 'editorial'           # optional; homepage variant: left-aligned, contain-fit image, underline on hover
   %}
 
   Markup: div.product-card[data-product-card][.product-card--sold-out]
@@ -60,7 +61,7 @@
   </div>
 {%- else -%}
   <div
-    class="product-card card--ratio-{{ image_ratio }}{% unless product.available %} product-card--sold-out{% endunless %}{% if on_sale %} product-card--on-sale{% endif %}{% if second_image %} product-card--has-secondary{% endif %}"
+    class="product-card card--ratio-{{ image_ratio }}{% if style == 'editorial' %} product-card--editorial{% endif %}{% unless product.available %} product-card--sold-out{% endunless %}{% if on_sale %} product-card--on-sale{% endif %}{% if second_image %} product-card--has-secondary{% endif %}"
     data-product-card
     data-product-id="{{ product.id }}"
     data-product-handle="{{ product.handle }}"

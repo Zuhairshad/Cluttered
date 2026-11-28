@@ -38,8 +38,6 @@
       "error": "Couldn't add to cart"
     },
     "collection": {
-      "breadcrumb": "Breadcrumbs",
-      "home": "Home",
       "sort_label": "Sort",
       "empty": "No products found.",
       "filter": "Filter",

@@ -185,11 +185,11 @@
   .card__dot.is-active { opacity: 0.7; }
 }
 @media (min-width: 769px) and (pointer: fine) { .card__dots { display: none; } }
+@media (min-width: 769px) { .card__info { padding-inline: 0; } }
 
 /* Desktop hover UI */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
-  .product-card { --card-price-size: 11.9px; }
-  .card__info { padding-inline: 0; }
+  .product-card:not(.product-card--editorial) { --card-price-size: 11.9px; }
   .card__swatches { --dot: 26px; }
   .card__swatch { width: 44px; }
   .card__badge { font-size: 12px; padding: 7px 7px 7px 9px; }
@@ -254,3 +254,15 @@
 /* No JS: the buttons can't work, so hide them */
 .no-js .card__quick-add,
 .no-js .card__quick-view { display: none; }
+
+/* Editorial variant (homepage new arrivals / category showcases): render with style: 'editorial' */
+.product-card--editorial { text-align: left; font-weight: 400; color: var(--color-text); }
+.product-card--editorial .card__image { object-fit: contain; }
+.product-card--editorial .card__info { padding: 12px 0 0; line-height: 1.45; }
+.product-card--editorial .card__title { letter-spacing: 0; text-underline-offset: 4px; }
+.product-card--editorial .price { margin-top: 6px; font-size: 11px; line-height: 1.4; letter-spacing: 0; color: var(--color-text-muted); }
+.product-card--editorial:hover .card__title { text-decoration: underline; }
+@media (min-width: 769px) {
+  .product-card--editorial .price { font-size: 12px; }
+  .product-card--editorial .card__dots { display: none; }
+}

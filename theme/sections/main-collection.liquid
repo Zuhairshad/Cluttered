@@ -5,10 +5,7 @@
 {%- assign per_page = section.settings.products_per_page -%}
 <div class="collection" data-section-id="{{ section.id }}">
   <header class="collection__header">
-    <nav class="breadcrumb" aria-label="{{ 'discovery.collection.breadcrumb' | t }}">
-      <a href="{{ routes.root_url }}">{{ 'discovery.collection.home' | t }}</a>
-      <span class="breadcrumb__divider" aria-hidden="true">/</span>
-    </nav>
+    {% render 'breadcrumb' %}
     <h1 class="collection__title title-caps">{{ collection.title | escape }}</h1>
     {%- if section.settings.show_description and collection.description != blank -%}
       <div class="collection__description rte">{{ collection.description }}</div>
