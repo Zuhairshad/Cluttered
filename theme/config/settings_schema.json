@@ -1,29 +1,259 @@
 [
-  { "name": "theme_info", "theme_name": "Atelier Stage 1", "theme_version": "0.1.0", "theme_author": "Atelier", "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes", "theme_support_url": "https://help.shopify.com/manual/online-store/themes" },
-  { "name": "t:settings_schema.colors.name", "settings": [
-    { "type": "color", "id": "color_background", "label": "t:settings_schema.colors.background", "default": "#FFFFFF" },
-    { "type": "color", "id": "color_text", "label": "t:settings_schema.colors.text", "default": "#000000" },
-    { "type": "color", "id": "color_text_muted", "label": "t:settings_schema.colors.text_muted", "default": "#6B6B6B" },
-    { "type": "color", "id": "color_accent", "label": "t:settings_schema.colors.accent", "default": "#000000" },
-    { "type": "color", "id": "color_border", "label": "t:settings_schema.colors.border", "default": "#E5E5E5" },
-    { "type": "color", "id": "color_sale", "label": "t:settings_schema.colors.sale", "default": "#B3261E" },
-    { "type": "color", "id": "color_button", "label": "t:settings_schema.colors.button", "default": "#000000" },
-    { "type": "color", "id": "color_button_text", "label": "t:settings_schema.colors.button_text", "default": "#FFFFFF" }
-  ]},
-  { "name": "t:settings_schema.typography.name", "settings": [
-    { "type": "font_picker", "id": "type_heading_font", "label": "t:settings_schema.typography.heading_font", "default": "assistant_n4" },
-    { "type": "font_picker", "id": "type_body_font", "label": "t:settings_schema.typography.body_font", "default": "assistant_n4" }
-  ]},
-  { "name": "t:settings_schema.layout.name", "settings": [
-    { "type": "range", "id": "page_width", "label": "t:settings_schema.layout.page_width", "min": 1000, "max": 1800, "step": 20, "unit": "px", "default": 1440 },
-    { "type": "range", "id": "page_gutter_desktop", "label": "t:settings_schema.layout.gutter_desktop", "min": 0, "max": 80, "step": 2, "unit": "px", "default": 40 },
-    { "type": "range", "id": "page_gutter_mobile", "label": "t:settings_schema.layout.gutter_mobile", "min": 0, "max": 40, "step": 2, "unit": "px", "default": 16 }
-  ]},
-  { "name": "t:settings_schema.brand.name", "settings": [
-    { "type": "image_picker", "id": "favicon", "label": "t:settings_schema.brand.favicon" }
-  ]},
-  { "name": "t:settings_schema.cart.name", "settings": [
-    { "type": "select", "id": "cart_type", "label": "t:settings_schema.cart.type", "default": "drawer", "options": [
-      { "value": "drawer", "label": "t:settings_schema.cart.drawer" }, { "value": "page", "label": "t:settings_schema.cart.page" } ] }
-  ]}
+  {
+    "name": "theme_info",
+    "theme_name": "Atelier Stage 1",
+    "theme_version": "0.1.0",
+    "theme_author": "Atelier",
+    "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
+    "theme_support_url": "https://help.shopify.com/manual/online-store/themes"
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.base"
+      },
+      {
+        "type": "color",
+        "id": "color_background",
+        "label": "t:settings_schema.colors.background",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_background_soft",
+        "label": "t:settings_schema.colors.background_soft",
+        "default": "#F1EFEF"
+      },
+      {
+        "type": "color",
+        "id": "color_background_image",
+        "label": "t:settings_schema.colors.background_image",
+        "default": "#EEEEEE"
+      },
+      {
+        "type": "color",
+        "id": "color_background_panel",
+        "label": "t:settings_schema.colors.background_panel",
+        "default": "#F6F6F6"
+      },
+      {
+        "type": "color",
+        "id": "color_footer_background",
+        "label": "t:settings_schema.colors.footer_background",
+        "default": "#F6F3F2"
+      },
+      {
+        "type": "color",
+        "id": "color_text",
+        "label": "t:settings_schema.colors.text",
+        "default": "#241B1D"
+      },
+      {
+        "type": "color",
+        "id": "color_text_shell",
+        "label": "t:settings_schema.colors.text_shell",
+        "info": "t:settings_schema.colors.text_shell_info",
+        "default": "#1D1D1D"
+      },
+      {
+        "type": "color",
+        "id": "color_heading",
+        "label": "t:settings_schema.colors.heading",
+        "default": "#241B1D"
+      },
+      {
+        "type": "color",
+        "id": "color_text_muted",
+        "label": "t:settings_schema.colors.text_muted",
+        "default": "#655C60"
+      },
+      {
+        "type": "color",
+        "id": "color_nav_text",
+        "label": "t:settings_schema.colors.nav_text",
+        "default": "#321004"
+      },
+      {
+        "type": "color",
+        "id": "color_border",
+        "label": "t:settings_schema.colors.border",
+        "default": "#E8E8E1"
+      },
+      {
+        "type": "color",
+        "id": "color_border_soft",
+        "label": "t:settings_schema.colors.border_soft",
+        "default": "#DED9D9"
+      },
+      {
+        "type": "color",
+        "id": "color_border_faint",
+        "label": "t:settings_schema.colors.border_faint",
+        "default": "#F0EDED"
+      },
+      {
+        "type": "color",
+        "id": "color_input_border",
+        "label": "t:settings_schema.colors.input_border",
+        "default": "#B9B0B2"
+      },
+      {
+        "type": "header",
+        "content": "t:settings_schema.colors.accents"
+      },
+      {
+        "type": "color",
+        "id": "color_accent",
+        "label": "t:settings_schema.colors.accent",
+        "default": "#420303"
+      },
+      {
+        "type": "color",
+        "id": "color_accent_text",
+        "label": "t:settings_schema.colors.accent_text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_button",
+        "label": "t:settings_schema.colors.button",
+        "default": "#420303"
+      },
+      {
+        "type": "color",
+        "id": "color_button_text",
+        "label": "t:settings_schema.colors.button_text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_button_alt",
+        "label": "t:settings_schema.colors.button_alt",
+        "info": "t:settings_schema.colors.button_alt_info",
+        "default": "#3E4857"
+      },
+      {
+        "type": "color",
+        "id": "color_button_alt_text",
+        "label": "t:settings_schema.colors.button_alt_text",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "color_disabled_background",
+        "label": "t:settings_schema.colors.disabled_background",
+        "default": "#F6F6F6"
+      },
+      {
+        "type": "color",
+        "id": "color_disabled_text",
+        "label": "t:settings_schema.colors.disabled_text",
+        "default": "#B6B6B6"
+      },
+      {
+        "type": "color",
+        "id": "color_sale",
+        "label": "t:settings_schema.colors.sale",
+        "default": "#1D1D1D"
+      },
+      {
+        "type": "color",
+        "id": "color_highlight",
+        "label": "t:settings_schema.colors.highlight",
+        "default": "#B77E70"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.typography.name",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "type_heading_font",
+        "label": "t:settings_schema.typography.heading_font",
+        "default": "bodoni_moda_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "type_body_font",
+        "label": "t:settings_schema.typography.body_font",
+        "default": "roboto_n4"
+      },
+      {
+        "type": "checkbox",
+        "id": "type_body_roboto_flex",
+        "label": "t:settings_schema.typography.roboto_flex",
+        "info": "t:settings_schema.typography.roboto_flex_info",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.layout.name",
+    "settings": [
+      {
+        "type": "range",
+        "id": "page_width",
+        "label": "t:settings_schema.layout.page_width",
+        "min": 1200,
+        "max": 2400,
+        "step": 40,
+        "unit": "px",
+        "default": 2400
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_desktop",
+        "label": "t:settings_schema.layout.gutter_desktop",
+        "min": 0,
+        "max": 80,
+        "step": 2,
+        "unit": "px",
+        "default": 30
+      },
+      {
+        "type": "range",
+        "id": "page_gutter_mobile",
+        "label": "t:settings_schema.layout.gutter_mobile",
+        "min": 0,
+        "max": 40,
+        "step": 1,
+        "unit": "px",
+        "default": 30
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.brand.name",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "t:settings_schema.brand.favicon"
+      }
+    ]
+  },
+  {
+    "name": "t:settings_schema.cart.name",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cart_type",
+        "label": "t:settings_schema.cart.type",
+        "default": "drawer",
+        "options": [
+          {
+            "value": "drawer",
+            "label": "t:settings_schema.cart.drawer"
+          },
+          {
+            "value": "page",
+            "label": "t:settings_schema.cart.page"
+          }
+        ]
+      }
+    ]
+  }
 ]

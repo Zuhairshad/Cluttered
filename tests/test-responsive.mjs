@@ -1,14 +1,14 @@
 #!/usr/bin/env node
 /**
  * Responsive sanity for the theme: no horizontal overflow, no console/page errors, no 4xx/5xx assets, one h1, all images have alt.
- * Usage: node scripts/test-responsive.mjs --base http://localhost:9292 [--paths /,/collections/all,/cart] [--viewports 1440,390]
- * Exit code 1 on any failure. Writes /Users/shad/sakooon-qa/theme/responsive-report.json
+ * Usage: node tests/test-responsive.mjs --base http://localhost:9400 [--paths /,/collections/all,/cart] [--viewports 1440,390]
+ * Exit code 1 on any failure. Writes qa/theme/responsive-report.json
  */
 import path from 'node:path';
 import { QA_DIR, pickViewports, launch, newPage, gotoPolite, primeLazyContent, measureGeometry, writeJson, parseArgs } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
-const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9292').replace(/\/$/, '');
+const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9400').replace(/\/$/, '');
 const paths = (args.paths ? String(args.paths).split(',') : ['/', '/collections/all', '/cart', '/search?q=sheet', '/pages/about', '/account/login', '/this-does-not-exist']);
 const viewports = pickViewports(args.viewports ? String(args.viewports).split(',') : null);
 const browser = await launch();

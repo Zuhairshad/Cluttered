@@ -1,25 +1,52 @@
-{%- comment -%} Global design tokens. Values come from Theme settings; see coordination/DESIGN_SYSTEM.md. {%- endcomment -%}
+{%- comment -%} Global design tokens. Values come from Theme settings; see coordination/DESIGN_SYSTEM.md. Owner: C1. {%- endcomment -%}
 {%- liquid
   assign body_font = settings.type_body_font
   assign heading_font = settings.type_heading_font
+  assign body_light = body_font | font_modify: 'weight', '300'
+  assign body_medium = body_font | font_modify: 'weight', '500'
 -%}
+{%- if settings.type_body_roboto_flex -%}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;500;600&display=swap">
+{%- endif -%}
+{%- assign heading_font_url = heading_font | font_url -%}
+{%- if heading_font_url != blank -%}<link rel="preload" as="font" href="{{ heading_font_url }}" type="font/woff2" crossorigin>{%- endif -%}
 <style>
-  {{ body_font | font_face: font_display: 'swap' }}
   {{ heading_font | font_face: font_display: 'swap' }}
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ body_light | font_face: font_display: 'swap' }}
+  {{ body_medium | font_face: font_display: 'swap' }}
   :root {
-    --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body: {% if settings.type_body_roboto_flex %}'Roboto Flex', {% endif %}{{ body_font.family }}, {{ body_font.fallback_families }};
     --font-body-weight: {{ body_font.weight }};
     --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
     --font-heading-weight: {{ heading_font.weight }};
 
     --color-bg: {{ settings.color_background }};
+    --color-bg-soft: {{ settings.color_background_soft }};
     --color-text: {{ settings.color_text }};
+    --color-text-shell: {{ settings.color_text_shell }};
+    --color-bg-image: {{ settings.color_background_image }};
+    --color-bg-panel: {{ settings.color_background_panel }};
+    --color-footer-bg: {{ settings.color_footer_background }};
+    --color-border-faint: {{ settings.color_border_faint }};
+    --color-input-border: {{ settings.color_input_border }};
+    --color-button-alt-bg: {{ settings.color_button_alt }};
+    --color-button-alt-text: {{ settings.color_button_alt_text }};
+    --color-disabled-bg: {{ settings.color_disabled_background }};
+    --color-disabled-text: {{ settings.color_disabled_text }};
+    --color-heading: {{ settings.color_heading }};
     --color-text-muted: {{ settings.color_text_muted }};
-    --color-accent: {{ settings.color_accent }};
+    --color-nav-text: {{ settings.color_nav_text }};
     --color-border: {{ settings.color_border }};
-    --color-sale: {{ settings.color_sale }};
+    --color-border-soft: {{ settings.color_border_soft }};
+    --color-accent: {{ settings.color_accent }};
+    --color-accent-text: {{ settings.color_accent_text }};
     --color-button-bg: {{ settings.color_button }};
     --color-button-text: {{ settings.color_button_text }};
+    --color-sale: {{ settings.color_sale }};
+    --color-highlight: {{ settings.color_highlight }};
 
     --page-width: {{ settings.page_width }}px;
     --page-gutter: {{ settings.page_gutter_desktop }}px;

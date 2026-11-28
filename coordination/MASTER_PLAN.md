@@ -20,3 +20,20 @@ Stage 2 (our branding) is gated on explicit user approval.
 
 ## Screenshot comparison workflow
 tests/capture-reference.mjs → tests/capture-local.mjs → tests/compare-screenshots.mjs (pixelmatch + side-by-side + diff) and tests/compare-layout.mjs (bounding boxes of matched selectors). Output goes to qa/<area>/<viewport>/. Mask placeholder imagery and dynamic content. Report measured numbers only.
+
+### Commands (run from any checkout: the scripts always read and write reference/ and qa/ in the MAIN checkout /Users/shad/jewelry-theme)
+```bash
+# 1. reference: full page, or one component with --selector
+node tests/capture-reference.mjs --url https://reference.example/ --name home
+node tests/capture-reference.mjs --url https://reference.example/ --name header --selector "header"
+# 2. local, against your own preview port
+node tests/capture-local.mjs --base http://localhost:9401 --path / --name home
+# 3. compare: diff overlay, side-by-side, similarity, ink similarity, geometry → qa/diff/<name>/summary.md
+node tests/compare-screenshots.mjs --name home --mask-media
+# 4. live component compare (bbox + computed styles) from a spec in tests/layout-specs/<name>.json
+node tests/compare-layout.mjs --spec tests/layout-specs/header.json --base http://localhost:9401
+```
+Interaction states: pass `--states tests/states/<file>.mjs` exporting `[{ name, run: async (page, vp) => {}, selector?, only?: ['1440'], reset? }]`.
+Set `MOTION=1` to capture with animations enabled (the default is reduced motion, for deterministic frames).
+Report similarity AND ink similarity: an empty white page scores ~97% similarity but 0% ink similarity.
+Name your captures with your area prefix (home-*, header-*, collection-*, card-*, search-*, product-*, cart-*) so names never collide in the shared qa/.

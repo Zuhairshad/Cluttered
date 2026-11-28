@@ -1,0 +1,3 @@
+{%- comment -%} Product card assets. Render once at the top of any section that renders product cards: {% render 'card-assets' %} {%- endcomment -%}
+{{ 'product-card.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'product-card.js' | asset_url }}" defer></script>

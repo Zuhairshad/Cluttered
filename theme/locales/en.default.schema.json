@@ -5,16 +5,38 @@
       "background": "Background",
       "text": "Text",
       "text_muted": "Muted text",
-      "accent": "Accent",
+      "accent": "Accent (announcement bar, highlights)",
       "border": "Borders",
       "sale": "Sale price",
       "button": "Button",
-      "button_text": "Button text"
+      "button_text": "Button text",
+      "base": "Base",
+      "accents": "Accents",
+      "background_soft": "Soft background",
+      "heading": "Headings",
+      "nav_text": "Navigation and footer text",
+      "border_soft": "Soft borders",
+      "accent_text": "Text on accent",
+      "highlight": "Highlight",
+      "text_shell": "Menu and drawer text",
+      "text_shell_info": "Mega menu, mobile menu and cart drawer text.",
+      "border_faint": "Faint borders",
+      "input_border": "Input borders",
+      "background_image": "Image background",
+      "background_panel": "Panel background",
+      "footer_background": "Footer background",
+      "button_alt": "Secondary button",
+      "button_alt_info": "Quick view, Buy it now, checkout on the cart page, pagination arrows.",
+      "button_alt_text": "Secondary button text",
+      "disabled_background": "Disabled button background",
+      "disabled_text": "Disabled button text"
     },
     "typography": {
       "name": "Typography",
       "heading_font": "Heading font",
-      "body_font": "Body font"
+      "body_font": "Body font",
+      "roboto_flex": "Use Roboto Flex for body text",
+      "roboto_flex_info": "Loads Roboto Flex from Google Fonts and falls back to the body font above."
     },
     "layout": {
       "name": "Layout",
@@ -39,6 +61,18 @@
     },
     "main_404": {
       "name": "404 page"
+    },
+    "main_collection": {
+      "name": "Collection products",
+      "settings": {
+        "products_per_page": "Products per page",
+        "show_description": "Show collection description",
+        "show_sort": "Enable sorting",
+        "enable_filtering": "Enable filtering",
+        "filter_layout": "Filter layout on desktop",
+        "filter_sidebar": "Sidebar",
+        "filter_drawer": "Drawer"
+      }
     }
   }
 }
