@@ -6,17 +6,19 @@
   assign body_medium = body_font | font_modify: 'weight', '500'
 -%}
 {%- if settings.type_body_roboto_flex -%}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Flex:wght@300;400;500;600;700&display=swap">
+  {%- comment -%} Roboto Flex (SIL Open Font License 1.1), self-hosted latin subset with a 300–700 wght axis (34 KB). See docs/THIRD_PARTY.md. {%- endcomment -%}
+  {{ 'roboto-flex-latin.woff2' | asset_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
 {%- endif -%}
 {%- assign heading_font_url = heading_font | font_url -%}
-{%- if heading_font_url != blank -%}<link rel="preload" as="font" href="{{ heading_font_url }}" type="font/woff2" crossorigin>{%- endif -%}
+{%- if heading_font_url != blank -%}{{ heading_font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}{%- endif -%}
 <style>
   {{ heading_font | font_face: font_display: 'swap' }}
   {{ body_font | font_face: font_display: 'swap' }}
   {{ body_light | font_face: font_display: 'swap' }}
   {{ body_medium | font_face: font_display: 'swap' }}
+  {%- if settings.type_body_roboto_flex %}
+  @font-face { font-family: 'Roboto Flex'; src: url('{{ 'roboto-flex-latin.woff2' | asset_url }}') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
+  {%- endif %}
   :root {
     --font-body: {% if settings.type_body_roboto_flex %}'Roboto Flex', {% endif %}{{ body_font.family }}, {{ body_font.fallback_families }};
     --font-body-weight: {{ body_font.weight }};
