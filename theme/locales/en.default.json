@@ -104,6 +104,10 @@
         "one": "{{ count }} product suggestion",
         "other": "{{ count }} product suggestions"
       }
+    },
+    "quick_view": {
+      "label": "Quick view",
+      "close": "Close (esc)"
     }
   },
   "products": {},

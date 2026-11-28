@@ -1,1 +1,1 @@
-{ "type": "custom.overlay", "name": "overlay group", "sections": {}, "order": [] }
+{"type": "custom.overlay", "name": "overlay group", "sections": {"quick-view": {"type": "quick-view", "settings": {}}}, "order": ["quick-view"]}

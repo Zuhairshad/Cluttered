@@ -1,0 +1,18 @@
+{%- comment -%}
+  Quick view modal (overlay group). Opened by product cards via the cancelable `quick-view:open` event;
+  content is the product page rendered with templates/product.quick-view.json (C4's <product-info>). Owner: C3.
+{%- endcomment -%}
+{{ 'quick-view.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'quick-view.js' | asset_url }}" defer></script>
+<div class="quick-view" id="QuickView" role="dialog" aria-modal="true" aria-label="{{ 'discovery.quick_view.label' | t }}" hidden data-quick-view data-product-js="{{ 'product.js' | asset_url }}" data-product-css="{{ 'product.css' | asset_url }}">
+  <div class="quick-view__overlay" data-quick-view-close></div>
+  <div class="quick-view__panel" tabindex="-1">
+    <button type="button" class="quick-view__close" data-quick-view-close aria-label="{{ 'discovery.quick_view.close' | t }}">{% render 'icons', icon: 'close' %}</button>
+    <div class="quick-view__content" data-quick-view-content aria-live="polite"></div>
+    <div class="quick-view__loading" aria-hidden="true"><span></span></div>
+  </div>
+</div>
+
+{% schema %}
+{ "name": "t:sections.quick_view.name", "enabled_on": { "groups": ["custom.overlay"] } }
+{% endschema %}
