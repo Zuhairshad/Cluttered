@@ -5,6 +5,8 @@
  * Spec: { "name": "header", "refUrl": "https://reference.example/", "localPath": "/",
  *         "pairs": [ { "label": "logo", "ref": "header .logo img", "local": ".header__logo img", "props": ["fontSize"], "tolerance": 2 } ] }
  * Default props: width, height, x, y (page), fontSize, lineHeight, fontWeight, letterSpacing, color, backgroundColor, padding*, gap.
+ * Optional "yAnchor": { "ref": "<selector>", "local": "<selector>" } — y values are measured relative to that element's top
+ * on each side (e.g. the first element under the header), so a missing/different header doesn't mask real vertical differences.
  * Writes qa/layout/<name>/<vp>.json and summary.md.
  */
 import fs from 'node:fs';
@@ -40,6 +42,12 @@ for (const [i, vp] of viewports.entries()) {
     await gotoPolite(ref.page, spec.refUrl); await dismissOverlays(ref.page); await primeLazyContent(ref.page); await stabilise(ref.page);
     await gotoPolite(loc.page, base + (spec.localPath || '/'), { settle: 400 }); await primeLazyContent(loc.page); await stabilise(loc.page);
     const R = await measure(ref.page, spec.pairs, 'ref'), L = await measure(loc.page, spec.pairs, 'local');
+    if (spec.yAnchor) {
+      const [ra] = await measure(ref.page, [spec.yAnchor], 'ref'), [la] = await measure(loc.page, [spec.yAnchor], 'local');
+      if (!ra || !la) throw new Error(`yAnchor not found on ${!ra ? 'reference' : 'local'}`);
+      R.forEach((m) => { if (m) m.y -= ra.y; }); L.forEach((m) => { if (m) m.y -= la.y; });
+      summary.push(`(y relative to yAnchor: reference ${ra.y}px, local ${la.y}px)`);
+    }
     const rows = spec.pairs.map((p, j) => {
       const tol = p.tolerance ?? 2, diffs = [];
       if (!R[j] || !L[j]) return { label: p.label, missing: !R[j] ? 'reference' : 'local', pass: false };

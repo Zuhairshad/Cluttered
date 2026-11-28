@@ -1,0 +1,12 @@
+{
+  "name": "page-faq",
+  "refUrl": "https://reference.example/pages/faqs",
+  "localPath": "/pages/faqs",
+  "pairs": [
+    { "label": "faq title", "ref": "#MainContent .index-section--faq .h2", "local": "#MainContent .faq__title", "props": ["x", "y", "width", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform", "color"] },
+    { "label": "first trigger", "ref": "#MainContent .collapsible-trigger", "local": "#MainContent .faq__trigger", "props": ["x", "y", "height", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "color", "paddingTop", "paddingLeft"] },
+    { "label": "icon circle", "ref": "#MainContent .collapsible-trigger__icon", "local": "#MainContent .faq__icon", "props": ["x", "y", "width", "height", "borderTopWidth", "borderTopColor"] },
+    { "label": "chevron", "ref": "#MainContent .collapsible-trigger__icon svg", "local": "#MainContent .faq__icon svg", "props": ["x", "y", "width", "height"] },
+    { "label": "policy heading", "ref": "#MainContent .page-width:not(.page-width--narrow) h2", "local": "#MainContent .section:nth-child(2) .content-section__title, #shopify-section-template--page-faq__policy .content-section__title", "props": ["x", "y", "fontSize", "fontWeight", "letterSpacing", "marginBottom"] }
+  ]
+}

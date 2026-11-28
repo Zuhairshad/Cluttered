@@ -1,0 +1,15 @@
+{
+  "name": "page-contact",
+  "refUrl": "https://reference.example/pages/contact",
+  "localPath": "/pages/contact",
+  "pairs": [
+    { "label": "get in touch", "ref": "#MainContent h2", "local": "#MainContent .content-section__title", "props": ["x", "y", "width", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "color", "textAlign", "marginBottom"] },
+    { "label": "intro p", "ref": "#MainContent .rte p", "local": "#MainContent .content-section .rte p", "props": ["y", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "textAlign", "marginBottom"] },
+    { "label": "contact us title", "ref": "#MainContent h2.section-header__title", "local": "#MainContent .contact-form__title", "props": ["fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform", "textAlign"] },
+    { "label": "name label", "ref": "#MainContent form label", "local": "#MainContent form label", "props": ["x", "width", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform", "marginBottom"] },
+    { "label": "name input", "ref": "#MainContent form input[type=text]", "local": "#MainContent form input[type=text]", "props": ["x", "width", "height", "fontSize", "paddingTop", "paddingLeft", "borderTopColor", "marginBottom"] },
+    { "label": "email input", "ref": "#MainContent form input[type=email]", "local": "#MainContent form input[type=email]", "props": ["x", "width", "height"] },
+    { "label": "textarea", "ref": "#MainContent form textarea", "local": "#MainContent form textarea", "props": ["x", "width", "height"] },
+    { "label": "send button", "ref": "#MainContent form button[type=submit]", "local": "#MainContent form button[type=submit]", "props": ["x", "width", "height", "fontSize", "fontWeight", "letterSpacing", "backgroundColor", "color", "paddingTop", "paddingLeft"] }
+  ]
+}

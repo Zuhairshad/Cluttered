@@ -1,0 +1,47 @@
+{%- comment -%}
+  Image (one third or half) beside rich text; stacks on mobile. Measured on the reference about page:
+  image column 445px at 1440 (one third of 1380 minus gutter), text column from x=497 → 22px gutter. Owner: C1.
+{%- endcomment -%}
+{%- liquid
+  assign content = section.settings.content
+  if section.settings.use_page_content and page.content != blank
+    assign content = page.content
+  endif
+-%}
+{{ 'page.css' | asset_url | stylesheet_tag }}
+<style>
+  #shopify-section-{{ section.id }} .image-rich-text { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+</style>
+<div class="page-width image-rich-text image-rich-text--{{ section.settings.image_width }}{% if section.settings.image_position == 'right' %} image-rich-text--reverse{% endif %}">
+  <div class="image-rich-text__media">
+    {%- if section.settings.image != blank -%}
+      {% render 'responsive-image', image: section.settings.image, sizes: '(min-width: 769px) 33vw, 100vw', loading: 'lazy', widths: '360,540,720,900,1080,1296' %}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg' }}
+    {%- endif -%}
+  </div>
+  <div class="image-rich-text__content rte">
+    {%- if section.settings.heading != blank -%}<h2>{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {{ content }}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "t:sections.image_with_rich_text.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "t:sections.image_with_rich_text.image" },
+    { "type": "select", "id": "image_width", "label": "t:sections.image_with_rich_text.image_width", "default": "third",
+      "options": [ { "value": "third", "label": "t:sections.image_with_rich_text.third" }, { "value": "half", "label": "t:sections.image_with_rich_text.half" } ] },
+    { "type": "select", "id": "image_position", "label": "t:sections.image_with_rich_text.image_position", "default": "left",
+      "options": [ { "value": "left", "label": "t:sections.image_with_rich_text.left" }, { "value": "right", "label": "t:sections.image_with_rich_text.right" } ] },
+    { "type": "text", "id": "heading", "label": "t:sections.image_with_rich_text.heading" },
+    { "type": "richtext", "id": "content", "label": "t:sections.image_with_rich_text.content", "default": "<p>Pair an image with text to tell your story.</p>" },
+    { "type": "checkbox", "id": "use_page_content", "label": "t:sections.image_with_rich_text.use_page_content", "info": "t:sections.image_with_rich_text.use_page_content_info", "default": false },
+    { "type": "range", "id": "padding_top", "label": "t:sections.image_with_rich_text.padding_top", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 0 },
+    { "type": "range", "id": "padding_bottom", "label": "t:sections.image_with_rich_text.padding_bottom", "min": 0, "max": 100, "step": 5, "unit": "px", "default": 0 }
+  ],
+  "presets": [ { "name": "t:sections.image_with_rich_text.name" } ]
+}
+{% endschema %}

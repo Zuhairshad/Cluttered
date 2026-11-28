@@ -1,0 +1,45 @@
+{%- comment -%} Blog listing (measured /blogs/news). Owner: C1. {%- endcomment -%}
+{{ 'page.css' | asset_url | stylesheet_tag }}
+<div class="page-width page-header">
+  {% render 'breadcrumb' %}
+  <h1 class="title-caps">{{ blog.title | escape }}</h1>
+</div>
+{%- paginate blog.articles by section.settings.per_page -%}
+  <div class="blog-grid">
+    {%- for article in blog.articles -%}
+      <article class="article-card">
+        <a class="article-card__image" href="{{ article.url }}" tabindex="-1" aria-hidden="true">
+          {%- if article.image -%}
+            {% render 'responsive-image', image: article.image, sizes: '(min-width: 769px) 33vw, 100px', widths: '200,360,540,720,900', loading: 'lazy', alt: '' %}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'placeholder-svg' }}
+          {%- endif -%}
+        </a>
+        <div class="article-card__meta">
+          {%- if section.settings.show_date -%}<div class="article-card__date">{{ article.published_at | time_tag: format: 'date' }}</div>{%- endif -%}
+          <h2 class="article-card__title" style="font-family:inherit;font-weight:inherit;color:inherit;"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+          {%- if section.settings.show_author -%}<div class="article-card__author">{{ 'blogs.article.by' | t: author: article.author }}</div>{%- endif -%}
+          {%- if section.settings.show_excerpt -%}
+            <div class="article-card__excerpt rte">{% if article.excerpt.size > 0 %}{{ article.excerpt | strip_html | truncatewords: 30 }}{% else %}{{ article.content | strip_html | truncatewords: 30 }}{% endif %}</div>
+          {%- endif -%}
+        </div>
+      </article>
+    {%- else -%}
+      <p>{{ 'blogs.empty' | t }}</p>
+    {%- endfor -%}
+  </div>
+  {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+{%- endpaginate -%}
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "range", "id": "per_page", "label": "t:sections.main_blog.per_page", "min": 3, "max": 24, "step": 3, "default": 12 },
+    { "type": "checkbox", "id": "show_date", "label": "t:sections.main_blog.show_date", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "t:sections.main_blog.show_author", "default": true },
+    { "type": "checkbox", "id": "show_excerpt", "label": "t:sections.main_blog.show_excerpt", "default": true }
+  ]
+}
+{% endschema %}
