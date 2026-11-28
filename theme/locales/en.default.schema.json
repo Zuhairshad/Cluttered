@@ -164,6 +164,12 @@
     "main_article": {
       "name": "Article",
       "show_image": "Show featured image"
+    },
+    "main_search": {
+      "name": "Search results"
+    },
+    "predictive_search": {
+      "name": "Predictive search"
     }
   }
 }

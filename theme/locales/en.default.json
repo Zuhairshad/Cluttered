@@ -89,6 +89,21 @@
       "from": "From",
       "to": "To",
       "apply": "Apply"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search",
+      "submit": "Search",
+      "breadcrumb": "Search: {{ count }} results found for \"{{ terms }}\"",
+      "suggestions": "Suggestions",
+      "collections": "Collections",
+      "products": "Products",
+      "show_all": "Show all results for \"{{ terms }}\"",
+      "search_for": "Search for \"{{ terms }}\"",
+      "results_status": {
+        "one": "{{ count }} product suggestion",
+        "other": "{{ count }} product suggestions"
+      }
     }
   },
   "products": {},
