@@ -7,7 +7,7 @@
 /* Toolbar: sort on the right (desktop), half width on mobile */
 .collection__toolbar { display: flex; align-items: center; gap: 12px; padding: 0 16px 15px 15px; }
 .collection__toolbar-count { display: none; font-size: 12px; letter-spacing: 0.05em; }
-.collection__sort { position: relative; flex: 0 0 calc(50% - 6px); margin: 0 auto 0 0; }
+.collection__sort { position: relative; flex: 0 0 48%; margin: 0 auto 0 0; }
 .select {
   width: 100%;
   height: 44px;
@@ -59,7 +59,7 @@
   .collection__header { margin-bottom: 45px; padding: 0 0 0 12px; }
   .collection__toolbar { justify-content: flex-end; padding: 0 0 15px; }
   .collection__toolbar-count { display: block; }
-  .collection__sort { flex: 0 0 calc(22.08vw - 13px); margin: 0 0 0 auto; }
+  .collection__sort { flex: 0 0 21.9%; margin: 0 0 0 auto; }
   .collection__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; row-gap: 30px; }
   .pagination__arrow { width: 43px; height: 44px; }
   .pagination__arrow .icon { width: 13px; height: 14px; }
@@ -70,7 +70,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  flex: 0 0 calc(50% - 6px);
+  flex: 0 0 48%;
   height: 44px;
   padding: 0 15px;
   border: 1px solid var(--color-border);
@@ -80,7 +80,7 @@
   cursor: pointer;
 }
 .collection__filter-button + .collection__toolbar-count + .collection__sort,
-.collection__filter-button + .collection__sort { margin: 0; }
+.collection__filter-button + .collection__sort { margin: 0 0 0 auto; }
 
 /* Sidebar layout: one fifth on desktop */
 .collection__sidebar { display: none; }
@@ -102,6 +102,7 @@
 .facets__tag-icon { width: 12px; height: 12px; }
 .facets__form { margin: 0; }
 .facets__group { border-bottom: 1px solid var(--color-border); }
+.facets__group:last-child { border-bottom: 0; }
 .facets__trigger {
   display: flex;
   align-items: center;
@@ -110,14 +111,15 @@
   padding: 15px 0;
   border: 0;
   background: none;
-  font-size: 13px;
-  font-weight: 300;
-  letter-spacing: 0.1em;
+  font-size: 9.6px;
+  font-weight: 400;
+  line-height: 13px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   text-align: left;
   cursor: pointer;
 }
-.facets__chevron { transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.facets__chevron { width: 13px; height: 13px; flex: none; transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .facets__group.is-open .facets__chevron { transform: rotate(180deg); }
 .facets__panel {
   display: grid;
@@ -146,7 +148,7 @@
 /* Drawer: slides in from the left, 350px max */
 .facets-drawer { position: fixed; inset: 0; z-index: 40; }
 .facets-drawer[hidden] { display: none; }
-.facets-drawer__overlay { position: absolute; inset: 0; background: rgb(0 0 0 / 0.4); opacity: 0; transition: opacity 0.45s cubic-bezier(0.165, 0.84, 0.44, 1); }
+.facets-drawer__overlay { position: absolute; inset: 0; background: rgb(230 230 230 / 0.6); opacity: 0; transition: opacity 0.45s cubic-bezier(0.165, 0.84, 0.44, 1); }
 .facets-drawer__panel {
   position: absolute;
   inset: 0 auto 0 0;
@@ -159,18 +161,37 @@
 }
 .facets-drawer.is-open .facets-drawer__overlay { opacity: 1; }
 .facets-drawer.is-open .facets-drawer__panel { transform: none; }
-.facets-drawer__header { display: flex; align-items: center; justify-content: space-between; padding: 20px 0; border-bottom: 1px solid var(--color-border); }
-.facets-drawer__title { font-family: var(--font-body); font-size: 13px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; }
-.facets-drawer__close { padding: 0; border: 0; background: none; cursor: pointer; }
-.facets-drawer .facets__active { margin-top: 15px; }
+.facets-drawer__header { display: flex; align-items: center; justify-content: space-between; height: 70px; margin-bottom: 20px; border-bottom: 1px solid var(--color-border); }
+.facets-drawer__title { font-family: var(--font-body); font-size: 16.06px; font-weight: 300; letter-spacing: 0.1em; text-transform: uppercase; }
+.facets-drawer__close { display: flex; padding: 6px; margin-right: -6px; border: 0; background: none; cursor: pointer; }
+.facets-drawer__close .icon { width: 24px; height: 24px; }
+.facets-drawer .facets__active { margin-top: 0; }
 
 @media (min-width: 769px) {
-  .collection__body--sidebar { display: grid; grid-template-columns: 20% minmax(0, 1fr); column-gap: 16px; }
-  .collection__body--sidebar .collection__sidebar { display: block; padding-left: 6px; }
-  .collection__body--sidebar .collection__toolbar { justify-content: space-between; }
+  .collection__body--sidebar { display: grid; grid-template-columns: calc(20% + 2px) minmax(0, 1fr); align-items: start; }
+  .collection__body--sidebar .collection__sidebar { display: block; padding: 0 10px 0 6px; }
+  .collection__body--sidebar .collection__toolbar { justify-content: space-between; column-gap: 0; padding-left: 6px; }
+  .collection__body--sidebar .collection__toolbar-count { flex: 1; }
+  .facets--sidebar .facets__form { padding-right: 10px; }
   .collection__body--sidebar .collection__sort { margin-left: auto; }
   .collection__filter-button { flex: 0 0 auto; }
   .collection__filter-button--mobile,
   .facets-drawer--mobile { display: none; }
-  .facets--sidebar .facets__group:last-child { border-bottom: 0; }
+}
+
+/* Collections list (/collections): 2 columns ≤768, 3 from 769; 2:3 tiles; dark title tag top-left */
+.list-collections { padding: 15px 29px 0; }
+.list-collections__header { margin-bottom: 15px; text-align: center; }
+.list-collections__header .breadcrumb { margin-bottom: 0; }
+.list-collections__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.list-collections__item { position: relative; display: block; text-decoration: none; }
+.list-collections__media { display: block; aspect-ratio: 2 / 3; overflow: hidden; background: var(--color-bg); }
+.list-collections__image { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; }
+.list-collections__title { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 1; font-size: 12px; font-weight: 300; letter-spacing: 0.05em; line-height: 1; }
+.list-collections__title span { display: inline-block; padding: 8px 15px; background: var(--tag-bg); color: var(--tag-text); }
+@media (min-width: 769px) {
+  .list-collections { padding: 50px 30px 0 24px; }
+  .list-collections__header { margin: 0 0 10px 6px; }
+  .list-collections__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 22px; }
+  .list-collections__title { top: 18px; font-size: 15px; }
 }

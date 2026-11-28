@@ -1,0 +1,65 @@
+{%- comment -%}
+  Collections list (/collections): breadcrumb, 3/2-column grid of 2:3 tiles with an overlaid title tag, numbered pagination.
+  Geometry measured against the Stage 1 reference (2026-11-28). Owner: C3.
+{%- endcomment -%}
+{{ 'collection.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign current_title = 'discovery.list_collections.title' | t
+  if section.settings.collections.size > 0
+    assign source = section.settings.collections
+  else
+    assign source = collections
+  endif
+-%}
+<div class="collection list-collections" style="--tag-bg: {{ section.settings.tag_background }}; --tag-text: {{ section.settings.tag_text }};">
+  <header class="list-collections__header">
+    {% render 'breadcrumb', current: current_title %}
+    <h1 class="visually-hidden">{{ current_title }}</h1>
+  </header>
+
+  {%- paginate source by section.settings.per_page -%}
+    <ul class="list-collections__grid" role="list">
+      {%- for item in source -%}
+        {%- liquid
+          assign tile_image = item.featured_image | default: item.image
+          if tile_image == blank
+            assign tile_image = item.products.first.featured_image
+          endif
+          if forloop.index <= 3
+            assign tile_loading = 'eager'
+          else
+            assign tile_loading = 'lazy'
+          endif
+        -%}
+        <li>
+          <a class="list-collections__item" href="{{ item.url }}">
+            <span class="list-collections__media">
+              {%- if tile_image -%}
+                {% render 'responsive-image', image: tile_image, sizes: '(min-width: 769px) calc(33vw - 30px), calc(50vw - 37px)', loading: tile_loading, class: 'list-collections__image', alt: '', widths: '360,540,720,900,1080' %}
+              {%- else -%}
+                {{ 'collection-1' | placeholder_svg_tag: 'list-collections__image placeholder-svg' }}
+              {%- endif -%}
+            </span>
+            <span class="list-collections__title"><span>{{ item.title | escape }}</span></span>
+          </a>
+        </li>
+      {%- endfor -%}
+    </ul>
+    {%- if paginate.pages > 1 -%}
+      {% render 'pagination', paginate: paginate %}
+    {%- endif -%}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "class": "section section--list-collections",
+  "settings": [
+    { "type": "collection_list", "id": "collections", "label": "t:sections.main_list_collections.settings.collections", "info": "t:sections.main_list_collections.settings.collections_info" },
+    { "type": "range", "id": "per_page", "label": "t:sections.main_list_collections.settings.per_page", "min": 6, "max": 48, "step": 3, "default": 21 },
+    { "type": "color", "id": "tag_background", "label": "t:sections.main_list_collections.settings.tag_background", "default": "#2B2B2B" },
+    { "type": "color", "id": "tag_text", "label": "t:sections.main_list_collections.settings.tag_text", "default": "#FFFFFF" }
+  ]
+}
+{% endschema %}

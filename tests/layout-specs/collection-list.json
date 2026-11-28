@@ -1,0 +1,13 @@
+{
+  "name": "collection-list",
+  "refUrl": "https://reference.example/collections",
+  "localPath": "/collections",
+  "yAnchor": { "ref": "#MainContent", "local": "#MainContent" },
+  "pairs": [
+    { "label": "breadcrumb", "ref": ".breadcrumb", "local": ".breadcrumb", "props": ["fontSize", "textAlign"], "tolerance": 2 },
+    { "label": "first tile", "ref": ".collection-item", "local": ".list-collections__item", "props": [], "tolerance": 2 },
+    { "label": "second tile", "ref": ".grid__item:nth-child(2) .collection-item", "local": ".list-collections__grid li:nth-child(2) .list-collections__item", "props": [], "tolerance": 2 },
+    { "label": "fourth tile", "ref": ".grid__item:nth-child(4) .collection-item", "local": ".list-collections__grid li:nth-child(4) .list-collections__item", "props": [], "tolerance": 2 },
+    { "label": "title tag", "ref": ".collection-item__title span", "local": ".list-collections__title span", "props": ["fontSize", "fontWeight", "paddingTop", "paddingLeft", "backgroundColor", "color"], "tolerance": 2 }
+  ]
+}
