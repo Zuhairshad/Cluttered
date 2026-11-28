@@ -24,7 +24,7 @@ for (const p of data.products) {
   const opts = p.options.filter((o) => o.name !== 'Title');
   const images = p.images.nodes;
   const variants = p.variants.nodes;
-  const lines = Math.max(variants.length, images.length);
+  const lines = IMAGE_BASE ? Math.max(variants.length, images.length) : variants.length; // image-only rows are useless without public URLs
   for (let i = 0; i < lines; i++) {
     const v = variants[i];
     const img = images[i];
