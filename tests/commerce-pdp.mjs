@@ -98,6 +98,22 @@ for (const vp of viewports) {
   const so = await page.evaluate(() => ({ d: document.querySelector('[data-add-button]').disabled, t: document.querySelector('[data-add-label]').textContent.trim(), bn: document.querySelector('[data-buy-now]')?.classList.contains('is-hidden') ?? true }));
   check(so.d && /out of stock/i.test(so.t) && so.bn, 'sold-out product: disabled "Out of stock", no Buy it now');
 
+
+  // --- first variant sold out (fixture initial-bracelet): no preselection, "Choose a letter", From price, sale variant
+  await page.goto(`${base}/products/initial-bracelet`, { waitUntil: 'networkidle' });
+  const ch = await page.evaluate(() => ({ label: document.querySelector('[data-add-label]').textContent.trim(), disabled: document.querySelector('[data-add-button]').disabled, buyNow: document.querySelector('[data-buy-now]')?.classList.contains('is-hidden') ?? true, checked: document.querySelectorAll('[data-option-value]:checked').length, price: document.querySelector('[data-pdp-price]').textContent.trim(), op: getComputedStyle(document.querySelector('[data-add-button]')).opacity }));
+  check(ch.label === 'Choose a letter' && ch.disabled && ch.buyNow && ch.checked === 0, `no preselection: "${ch.label}" (exact case), disabled, no Buy it now`);
+  check(/^From /.test(ch.price) && ch.op === '0.55', `From price (${ch.price}) and disabled opacity .55 (${ch.op})`);
+  const tile = await page.evaluate(() => { const r = [...document.querySelectorAll('.variant-picker__tile')].find((l) => l.textContent.trim().startsWith('B')).getBoundingClientRect(); return [Math.round(r.width * 10) / 10, Math.round(r.height * 10) / 10]; });
+  check(Math.abs(tile[1] - (mobile ? 32 : 33.6)) <= 1, `tile height ${tile[1]} (reference ${mobile ? 32 : 33.6})`);
+  await page.click('label.variant-picker__tile:text-is("M")');
+  await page.waitForTimeout(600);
+  const sale = await page.evaluate(() => ({ compare: document.querySelector('[data-pdp-price] .price__compare')?.textContent.trim(), sale: document.querySelector('[data-pdp-price] .price__sale')?.textContent.trim(), label: document.querySelector('[data-add-label]').textContent.trim() }));
+  check(/4,800/.test(sale.compare || '') && /4,000/.test(sale.sale || '') && /add to cart/i.test(sale.label), `sale variant shows compare + sale (${sale.compare} → ${sale.sale})`);
+  await page.click('label.variant-picker__tile:has-text("A")');
+  await page.waitForTimeout(400);
+  check(/out of stock/i.test(await page.textContent('[data-add-label]')), 'selecting the sold-out letter shows Out of stock');
+
   // --- sticky ATC (mobile only)
   if (mobile) {
     await page.goto(`${base}/products/stacking-band`, { waitUntil: 'networkidle' });
