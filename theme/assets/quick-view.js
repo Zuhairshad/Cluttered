@@ -1,6 +1,6 @@
 /* Quick view: claims `quick-view:open` from product cards, loads `${url}?view=quick-view` (C4's <product-info>). Owner: C3. */
 (() => {
-  if (window.QuickView) return;
+  if (window.QuickViewController) return; // not window.QuickView: the modal's id="QuickView" shadows it
   const Theme = window.Theme || {};
   const modal = () => document.querySelector('[data-quick-view]');
   let trigger = null;
@@ -76,5 +76,5 @@
   document.addEventListener('cart:open', close);
   document.addEventListener('overlay:open', (e) => { if (e.detail?.id !== 'quick-view') close(); });
 
-  window.QuickView = { open, close };
+  window.QuickViewController = { open, close };
 })();
