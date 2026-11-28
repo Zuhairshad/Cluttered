@@ -77,7 +77,8 @@
       <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart" data-cart-toggle>
         {% render 'icons', icon: 'bag' %}
         <span class="visually-hidden">{{ 'homepage.header.cart' | t }}</span>
-        <span class="header__cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-label="{{ 'homepage.header.cart_count' | t: count: cart.item_count }}">{{ cart.item_count }}</span>
+        {%- comment -%} Visually a dot (as measured); the number stays as text for screen readers and is kept current by C4's cart.js. {%- endcomment -%}
+        <span class="header__cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count data-count="{{ cart.item_count }}">{{ cart.item_count }}</span>
       </a>
     </div>
   </div>

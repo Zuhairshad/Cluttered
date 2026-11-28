@@ -43,7 +43,9 @@
 .header__logo-image--mobile { display: none; }
 .header__logo-text { display: block; font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: 26px; line-height: 24px; letter-spacing: 0.02em; text-transform: uppercase; white-space: nowrap; }
 
-.header__cart-count { position: absolute; top: 6px; right: 6px; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; background: var(--color-nav-text); color: var(--color-bg); font-size: 10px; line-height: 16px; font-weight: 500; letter-spacing: 0; text-align: center; }
+/* Cart indicator: 15px dark dot with a 2px white ring at the icon's top-right (top 0 / right -4px of the icon), no visible number (C4R3).
+   font-size 0 hides the digits visually but keeps them in the accessible name ("Cart 2"). #191919 measured (Impulse --colorCartDot). */
+.header__cart-count { position: absolute; top: 7.5px; right: 8px; width: 15px; height: 15px; border: 2px solid var(--color-bg); border-radius: 50%; background: #191919; font-size: 0; line-height: 0; color: transparent; }
 .header__cart-count.is-empty { display: none; }
 
 /* ---------- Mega menu: full width, top 56px from header top, 39px padding, 0.3s menu ease ---------- */
@@ -51,9 +53,11 @@
 .mega {
   position: absolute; left: 0; right: 0; top: 56px; z-index: 1; background: var(--color-bg); padding: 39px 0;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.09); color: var(--color-text-shell);
-  opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.3s var(--ease-menu), visibility 0.3s;
+  opacity: 0; visibility: hidden; pointer-events: none;
+  /* Visibility flips instantly on open (so Tab can enter the columns at once) and only after the fade on close. */
+  transition: opacity 0.3s var(--ease-menu), visibility 0s linear 0.3s;
 }
-.header__menu-item--mega:hover > .mega, .header__menu-item--mega.is-open > .mega, .header__menu-item--mega:focus-within > .mega { opacity: 1; visibility: visible; pointer-events: auto; }
+.header__menu-item--mega:hover > .mega, .header__menu-item--mega.is-open > .mega, .header__menu-item--mega:focus-within > .mega { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity 0.3s var(--ease-menu); }
 .header__menu-item--mega.is-closed > .mega { opacity: 0; visibility: hidden; pointer-events: none; }
 .mega .mega__grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 10px; margin: 0 0 0 -22px; padding: 0; list-style: none; }
 .mega__col { padding-left: 16px; min-width: 0; }
@@ -121,6 +125,7 @@
   .header__nav, .header__icon--desktop, .header__icon--account { display: none; }
   .header__icon--menu, .header__icon--mobile { display: inline-flex; }
   .header__icon { padding: 7.5px; }
+  .header__cart-count { top: 7.5px; right: 3.5px; }
   .header__icon .icon { width: 30px; height: 30px; }
   .header__group--left > .header__icon--menu { margin-left: -7px; }
   .header__icon--mobile { margin-right: -4px; }

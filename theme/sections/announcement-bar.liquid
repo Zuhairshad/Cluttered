@@ -33,7 +33,7 @@
           i = (n + slides.length) % slides.length;
           slides[i].classList.add('is-active'); slides[i].removeAttribute('aria-hidden');
         };
-        const start = () => { if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), wait); };
+        const start = () => { clearInterval(timer); if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) timer = setInterval(() => show(i + 1), wait); };
         const stop = () => clearInterval(timer);
         bar.addEventListener('mouseenter', stop); bar.addEventListener('mouseleave', start);
         bar.addEventListener('focusin', stop); bar.addEventListener('focusout', start);
