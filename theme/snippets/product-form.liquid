@@ -1,0 +1,53 @@
+{%- comment -%}
+  Add-to-cart form. Owner: C4. Shared with C3's quick view (see COMPONENT_CONTRACTS.md).
+  {% render 'product-form', product: product, variant: current_variant, section_id: section.id, context: 'pdp' | 'quick-view', show_buy_now: true %}
+  - variant blank → disabled "Choose a <option>" (no preselection, reference behaviour)
+  - variant sold out → disabled "Out of stock", Buy it now hidden
+  Native POST to /cart/add without JS; product.js submits to /cart/add.js with `sections` and dispatches cart events.
+{%- endcomment -%}
+{%- liquid
+  assign form_id = 'ProductForm-' | append: section_id
+  assign context = context | default: 'pdp'
+  if variant == blank
+    assign unselected_option = product.options.first
+    assign button_label = 'products.product.choose_option' | t: option: unselected_option | downcase
+    assign button_disabled = true
+  elsif variant.available
+    assign button_label = 'products.product.add_to_cart' | t
+    assign button_disabled = false
+  else
+    assign button_label = 'products.product.sold_out' | t
+    assign button_disabled = true
+  endif
+-%}
+<div
+  class="product-form"
+  data-product-form
+  data-context="{{ context }}"
+  data-label-add="{{ 'products.product.add_to_cart' | t | escape }}"
+  data-label-sold-out="{{ 'products.product.sold_out' | t | escape }}"
+  data-label-choose="{{ 'products.product.choose_option' | t: option: '__OPTION__' | escape }}"
+  data-label-added="{{ 'products.product.added' | t | escape }}"
+  data-label-error="{{ 'products.product.error' | t | escape }}"
+>
+  {%- form 'product', product, id: form_id, class: 'product-form__form', novalidate: 'novalidate' -%}
+    <input type="hidden" name="id" value="{{ variant.id }}" data-variant-id{% if variant == blank %} disabled{% endif %}>
+    <div class="product-form__error" role="alert" hidden data-form-error></div>
+    <button
+      type="submit"
+      name="add"
+      class="button button--secondary button--lg button--full product-form__submit"
+      data-add-button
+      {% if button_disabled %}disabled{% endif %}
+    >
+      <span data-add-label>{{ button_label }}</span>
+      <span class="product-form__spinner" aria-hidden="true"></span>
+    </button>
+    {%- if show_buy_now != false -%}
+      <div class="product-form__buy-now{% if button_disabled %} is-hidden{% endif %}" data-buy-now>
+        {{ form | payment_button }}
+      </div>
+    {%- endif -%}
+  {%- endform -%}
+  <span class="visually-hidden" aria-live="polite" data-form-status></span>
+</div>

@@ -1,0 +1,9 @@
+{
+  "_comment": "C4 commerce fixtures: product metafields for the PDP collapsible tabs (custom.care / custom.delivery).",
+  "metafields": {
+    "stacking-band": { "custom": { "care": "<p>Each piece comes with care notes. Store it in its pouch, keep it dry, and put it on after perfume and lotion.</p>" } },
+    "signet-ring": { "custom": { "care": "<p>Wipe with a soft cloth after wear. Avoid water, perfume and lotion.</p>" } },
+    "halo-hoops": { "custom": { "care": "<p>Store separately to avoid scratches. Keep away from moisture.</p>" } },
+    "coin-pendant": { "custom": { "care": "<p>Store flat in the pouch provided. Keep away from moisture.</p>" } }
+  }
+}

@@ -1,0 +1,114 @@
+{%- comment -%}
+  Product gallery. Owner: C4. Params: product (required), variant, section_id, enable_zoom (default true).
+  Desktop (≥769): vertical thumbs (80px) left of the main slider; the main image is capped at ~69vh (reference measurement).
+  Mobile: full-width scroll-snap slider with dots. One track serves both; product.js drives thumbs, dots and zoom.
+{%- endcomment -%}
+{%- liquid
+  assign media_list = product.media
+  assign media_count = media_list.size
+  assign active_media = variant.featured_media | default: product.featured_media
+  assign ratio = product.featured_media.aspect_ratio | default: 0.6667
+  if ratio > 1.5 or ratio < 0.4
+    assign ratio = 0.6667
+  endif
+-%}
+<div class="pdp-gallery{% if media_count > 1 %} pdp-gallery--multiple{% endif %}" style="--media-ratio: {{ ratio }};" data-gallery>
+  {%- if media_count > 1 -%}
+    <div class="pdp-gallery__thumbs" data-thumbs>
+      {%- for media in media_list -%}
+        <button
+          type="button"
+          class="pdp-gallery__thumb{% if media.id == active_media.id %} is-active{% endif %}"
+          data-thumb
+          data-index="{{ forloop.index0 }}"
+          aria-label="{{ 'products.product.show_image' | t: index: forloop.index }}"
+          {% if media.id == active_media.id %}aria-current="true"{% endif %}
+        >
+          {{ media.preview_image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120,160,240', sizes: '80px', alt: '' }}
+        </button>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  <div class="pdp-gallery__main">
+    <div class="pdp-gallery__viewport" data-viewport tabindex="-1" aria-label="{{ 'products.product.gallery' | t }}" role="region">
+      <ul class="pdp-gallery__track" role="list" data-track>
+        {%- for media in media_list -%}
+          {%- liquid
+            if active_media == blank and forloop.first
+              assign is_active = true
+            elsif media.id == active_media.id
+              assign is_active = true
+            else
+              assign is_active = false
+            endif
+            if forloop.index0 == 0 or is_active
+              assign img_loading = 'eager'
+            else
+              assign img_loading = 'lazy'
+            endif
+            assign media_alt = media.alt | default: product.title
+          -%}
+          <li
+            class="pdp-gallery__slide{% if is_active %} is-active{% endif %}"
+            data-slide
+            data-index="{{ forloop.index0 }}"
+            data-media-id="{{ media.id }}"
+            aria-label="{{ 'products.product.image_of' | t: index: forloop.index, count: media_count }}"
+          >
+            <div class="pdp-gallery__frame">
+              {%- render 'responsive-image',
+                image: media.preview_image,
+                sizes: '(min-width: 769px) 40vw, 100vw',
+                widths: '360,540,720,900,1080,1296,1512',
+                loading: img_loading,
+                class: 'pdp-gallery__image',
+                alt: media_alt
+              -%}
+              {%- if enable_zoom != false -%}
+                <button type="button" class="pdp-gallery__zoom" data-zoom-open data-index="{{ forloop.index0 }}" aria-label="{{ 'products.product.zoom' | t }}">
+                  {% render 'icons', icon: 'search' %}
+                </button>
+              {%- endif -%}
+            </div>
+          </li>
+        {%- else -%}
+          <li class="pdp-gallery__slide is-active" data-slide data-index="0">
+            <div class="pdp-gallery__frame pdp-gallery__frame--placeholder">{{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}</div>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    {%- if media_count > 1 -%}
+      <div class="pdp-gallery__dots" data-dots>
+        {%- for media in media_list -%}
+          <button type="button" class="pdp-gallery__dot{% if media.id == active_media.id %} is-active{% endif %}" data-dot data-index="{{ forloop.index0 }}" aria-label="{{ 'products.product.show_image' | t: index: forloop.index }}"></button>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+
+  {%- if enable_zoom != false and media_count > 0 -%}
+    <dialog class="pdp-zoom" aria-label="{{ 'products.product.zoom' | t }}" data-zoom-dialog>
+      <button type="button" class="pdp-zoom__close" data-zoom-close aria-label="{{ 'products.product.close_zoom' | t }}">{% render 'icons', icon: 'close' %}</button>
+      <ul class="pdp-zoom__track" role="list" data-zoom-track>
+        {%- for media in media_list -%}
+          <li class="pdp-zoom__slide" data-index="{{ forloop.index0 }}">
+            <img
+              class="pdp-zoom__image"
+              data-src="{{ media.preview_image | image_url: width: 1800 }}"
+              alt="{{ media.alt | default: product.title | escape }}"
+              width="{{ media.preview_image.width }}"
+              height="{{ media.preview_image.height }}"
+            >
+          </li>
+        {%- endfor -%}
+      </ul>
+      {%- if media_count > 1 -%}
+        <button type="button" class="pdp-zoom__arrow pdp-zoom__arrow--prev" data-zoom-prev aria-label="{{ 'products.product.previous_image' | t }}">{% render 'icons', icon: 'chevron-left' %}</button>
+        <button type="button" class="pdp-zoom__arrow pdp-zoom__arrow--next" data-zoom-next aria-label="{{ 'products.product.next_image' | t }}">{% render 'icons', icon: 'chevron-right' %}</button>
+      {%- endif -%}
+    </dialog>
+  {%- endif -%}
+</div>

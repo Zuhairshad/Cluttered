@@ -1,0 +1,48 @@
+{%- comment -%}
+  Variant picker (button tiles). Owner: C4. Params: product (required), variant (may be blank = nothing selected), section_id.
+  A value is "sold out" when no available variant has it together with the other currently selected values
+  (reference: faded tile with a diagonal strike, still selectable). product.js keeps this in sync after changes.
+{%- endcomment -%}
+{%- for option in product.options_with_values -%}
+  {%- assign option_index = forloop.index0 -%}
+  <fieldset class="variant-picker" data-option-index="{{ option_index }}">
+    <legend class="variant-picker__label">{{ option.name | escape }}</legend>
+    <div class="variant-picker__values">
+      {%- for value in option.values -%}
+        {%- liquid
+          assign value_available = false
+          for v in product.variants
+            if v.available and v.options[option_index] == value
+              assign matches = true
+              if variant != blank
+                for other in v.options
+                  if forloop.index0 != option_index and other != variant.options[forloop.index0]
+                    assign matches = false
+                  endif
+                endfor
+              endif
+              if matches
+                assign value_available = true
+                break
+              endif
+            endif
+          endfor
+          assign input_id = section_id | append: '-' | append: option_index | append: '-' | append: forloop.index0
+        -%}
+        <input
+          type="radio"
+          class="variant-picker__input visually-hidden"
+          id="Option-{{ input_id }}"
+          name="option-{{ section_id }}-{{ option_index }}"
+          value="{{ value | escape }}"
+          data-option-value
+          {% if variant != blank and variant.options[option_index] == value %}checked{% endif %}
+        >
+        <label class="variant-picker__tile{% unless value_available %} is-unavailable{% endunless %}" for="Option-{{ input_id }}">
+          {{- value | escape -}}
+          {%- unless value_available -%}<span class="visually-hidden"> {{ 'products.product.value_sold_out' | t }}</span>{%- endunless -%}
+        </label>
+      {%- endfor -%}
+    </div>
+  </fieldset>
+{%- endfor -%}
