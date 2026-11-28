@@ -6,7 +6,7 @@ Stage 2 (our branding) is gated on explicit user approval.
 ## Environment
 - Repo: /Users/shad/jewelry-theme (`main` is the integration branch, owned by the lead).
 - Worktrees: /Users/shad/jewelry-theme-wt/{homepage,discovery,commerce} on branches `stage1/homepage`, `stage1/discovery`, `stage1/commerce`.
-- Git rules: commit on your own branch. Merge `main` into your branch to pick up changes (never rebase shared history). Run `git -c core.hooksPath=/dev/null` is not needed (our own repo), and no Claude attribution lines go in commits.
+- Git rules: commit on your own branch. Merge `main` into your branch to pick up changes (never rebase shared history). No Claude attribution lines go in commits.
 - No Shopify store is authorised: the CLI tokens on this Mac belong to other brands, and REFERENCE's store is never a target. Dev target = the LiquidJS preview (`PORT=<yours> npm run preview`). Ports: lead 9400, C2 9401, C3 9402, C4 9403. To restart, run `lsof -ti tcp:<port> | xargs kill` on your own port only.
 - Placeholder catalogue: `npm run catalogue` regenerates tools/preview/data (28 products, 6 collections, ring sizes, colour variants, sold-out and on-sale items).
 - Shopify CLI `theme check` runs offline: `npm run check`.
