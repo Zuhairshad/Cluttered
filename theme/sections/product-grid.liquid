@@ -1,0 +1,40 @@
+{%- comment -%}
+  Product grid with a centred caps title and an outlined "View all" button (reference: 404 "Popular picks", empty cart).
+  Reuses C3's card + collection grid. Measured on the reference 404 at 1440: title 18.7px caps, button 35px (12px/.3em, 8px 14px, 1px border),
+  grid 50px below the button, cards 335px wide with a 16px gap from x24. Owner: C1.
+{%- endcomment -%}
+{% render 'card-assets' %}
+{{ 'collection.css' | asset_url | stylesheet_tag }}
+{{ 'page.css' | asset_url | stylesheet_tag }}
+{%- assign collection = section.settings.collection -%}
+<div class="product-grid-section content-section">
+  <div class="product-grid-section__header">
+    {%- if section.settings.heading != blank -%}<h2 class="content-section__title product-grid-section__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+    {%- if section.settings.show_view_all and collection != blank -%}
+      <a class="button-outline" href="{{ collection.url }}">{{ 'sections.product_grid.view_all' | t }}<span class="visually-hidden"> {{ collection.title | escape }}</span></a>
+    {%- endif -%}
+  </div>
+  <ul class="collection__grid product-grid-section__grid" role="list">
+    {%- if collection != blank and collection.products_count > 0 -%}
+      {%- for product in collection.products limit: section.settings.limit -%}
+        <li class="collection__item">{% render 'product-card', product: product, sizes: '(min-width: 769px) 25vw, 50vw', index: forloop.index %}</li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..section.settings.limit) -%}<li class="collection__item">{% render 'product-card', product: blank %}</li>{%- endfor -%}
+    {%- endif -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "t:sections.product_grid.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.product_grid.heading", "default": "Popular picks" },
+    { "type": "collection", "id": "collection", "label": "t:sections.product_grid.collection" },
+    { "type": "range", "id": "limit", "label": "t:sections.product_grid.limit", "min": 2, "max": 12, "step": 2, "default": 4 },
+    { "type": "checkbox", "id": "show_view_all", "label": "t:sections.product_grid.show_view_all", "default": true }
+  ],
+  "presets": [ { "name": "t:sections.product_grid.name" } ]
+}
+{% endschema %}

@@ -1,7 +1,9 @@
-<div class="page-width main-404">
-  <h1>{{ 'general.404.title' | t }}</h1>
-  <p>{{ 'general.404.subtext' | t }}</p>
-  <a href="{{ routes.all_products_collection_url }}">{{ 'general.404.link' | t }}</a>
+{%- comment -%} 404 (measured): caps title 22px (18.7px ≤768), 12px text with 10px margins, underlined link. Owner: C1. {%- endcomment -%}
+{{ 'page.css' | asset_url | stylesheet_tag }}
+<div class="page-width page-404">
+  <h1 class="title-caps">{{ 'general.404.title' | t }}</h1>
+  <p class="page-404__text">{{ 'general.404.subtext' | t }}</p>
+  <a class="page-404__link" href="{{ routes.all_products_collection_url }}">{{ 'general.404.link' | t }}</a>
 </div>
 {% schema %}
 { "name": "t:sections.main_404.name", "tag": "section", "class": "section" }

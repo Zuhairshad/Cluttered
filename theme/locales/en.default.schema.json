@@ -632,6 +632,13 @@
     },
     "quick_view": {
       "name": "Quick view"
+    },
+    "product_grid": {
+      "name": "Product grid",
+      "heading": "Heading",
+      "collection": "Collection",
+      "limit": "Products to show",
+      "show_view_all": "Show \"View all\" button"
     }
   }
 }

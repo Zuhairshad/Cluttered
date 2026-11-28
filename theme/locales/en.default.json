@@ -5,7 +5,7 @@
       "page": "Page {{ page }}"
     },
     "404": {
-      "title": "Page not found",
+      "title": "404 Page Not Found",
       "subtext": "The page you were looking for does not exist.",
       "link": "Continue shopping"
     },
@@ -53,6 +53,9 @@
     "stores": {
       "directions": "Get directions",
       "directions_to": "to {{ name }}"
+    },
+    "product_grid": {
+      "view_all": "View all"
     }
   },
   "discovery": {
