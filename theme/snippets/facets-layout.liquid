@@ -40,7 +40,8 @@
         </button>
       {%- endif -%}
       {%- if has_filters -%}
-        <p class="collection__toolbar-count" data-results-count>{{ 'discovery.collection.results_count' | t: count: results.products_count | default: results.results_count }}</p>
+        {%- assign result_count = results.products_count | default: results.results_count | default: 0 -%}
+        <p class="collection__toolbar-count" data-results-count>{{ 'discovery.collection.results_count' | t: count: result_count }}</p>
       {%- endif -%}
       {%- if show_sort -%}
         <div class="collection__sort">

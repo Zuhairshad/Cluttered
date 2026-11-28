@@ -57,7 +57,7 @@ body.predictive-open { overflow: hidden; }
 
 /* Search results page */
 .search-page .collection__header { margin-bottom: 30px; }
-.search-page__form { max-width: 960px; margin: 0 36px 35px; }
+.search-page__form { max-width: 960px; margin: 0 26px 35px 36px; }
 .search-page__field { position: relative; }
 .search-page__input {
   width: 100%;
@@ -75,11 +75,12 @@ body.predictive-open { overflow: hidden; }
 .search-page__input:focus { outline: none; border-color: var(--color-text-shell); }
 .search-page__submit { position: absolute; top: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; min-width: 44px; padding: 0 11px; border: 0; background: none; cursor: pointer; }
 .search-page__submit .icon { width: 22px; height: 22px; }
-.search-page__rule { margin: 0 16px 31px; border: 0; border-top: 1px solid var(--color-border); }
+.search-page__rule { margin: 0 16px 21px; border: 0; border-top: 1px solid var(--color-border); }
 /* Mobile results grid sits further in than on collections (ref: x28, 18px gap) */
 @media (max-width: 768px) {
   .search-page .collection__grid { margin-inline: 14px; column-gap: 18px; }
   .search-page .card__info { padding-inline: 0; }
+  .search-page__input { height: 40px; }
 }
 @media (min-width: 769px) {
   .search-page .collection__header { margin-bottom: 50px; }
