@@ -1,0 +1,44 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+<div class="customer page-width">
+  <h1 class="customer__title title-caps">{{ 'customer.account.title' | t }}</h1>
+  <div class="account">
+    <div>
+      <h2 class="customer__subtitle">{{ 'customer.account.orders' | t }}</h2>
+      {%- paginate customer.orders by 20 -%}
+        {%- if customer.orders.size > 0 -%}
+          <table class="account-table">
+            <thead><tr>
+              <th scope="col">{{ 'customer.orders.order' | t }}</th><th scope="col">{{ 'customer.orders.date' | t }}</th>
+              <th scope="col">{{ 'customer.orders.payment' | t }}</th><th scope="col">{{ 'customer.orders.fulfillment' | t }}</th><th scope="col">{{ 'customer.orders.total' | t }}</th>
+            </tr></thead>
+            <tbody>
+              {%- for order in customer.orders -%}
+                <tr>
+                  <td data-label="{{ 'customer.orders.order' | t }}"><a class="customer__link" href="{{ order.customer_url }}" aria-label="{{ 'customer.orders.order_link' | t: name: order.name }}">{{ order.name }}</a></td>
+                  <td data-label="{{ 'customer.orders.date' | t }}">{{ order.created_at | time_tag: format: 'date' }}</td>
+                  <td data-label="{{ 'customer.orders.payment' | t }}">{{ order.financial_status_label }}</td>
+                  <td data-label="{{ 'customer.orders.fulfillment' | t }}">{{ order.fulfillment_status_label }}</td>
+                  <td data-label="{{ 'customer.orders.total' | t }}">{{ order.total_net_amount | money_with_currency }}</td>
+                </tr>
+              {%- endfor -%}
+            </tbody>
+          </table>
+          {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+        {%- else -%}
+          <p>{{ 'customer.orders.none' | t }}</p>
+        {%- endif -%}
+      {%- endpaginate -%}
+    </div>
+    <div>
+      <h2 class="customer__subtitle">{{ 'customer.account.details' | t }}</h2>
+      {%- if customer.default_address -%}{{ customer.default_address | format_address }}{%- else -%}<p>{{ customer.name }}</p>{%- endif -%}
+      <div class="customer__links" style="align-items:flex-start">
+        <a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
+        <a href="{{ routes.account_logout_url }}">{{ 'customer.account.log_out' | t }}</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{ "name": "t:sections.main_account.name", "tag": "section", "class": "section" }
+{% endschema %}

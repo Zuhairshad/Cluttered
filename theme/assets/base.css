@@ -52,7 +52,7 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 @media (max-width: 767px) { .page-width--narrow { padding-inline: 16px; } }
 
 /* Impulse-style caps title: collection H1, PDP/drawer/cart titles (Roboto Flex 300, uppercase, 0.1em). */
-.title-caps { font-family: var(--font-body); font-weight: 300; font-size: var(--fs-caps-title); line-height: 1.2; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-text-shell); }
+.title-caps { font-family: var(--font-body); font-weight: 300; font-size: var(--fs-caps-title); line-height: 1.1; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--color-text-shell); }
 
 .button {
   display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px;
@@ -67,8 +67,42 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .button--full { width: 100%; }
 .button:disabled, .button--disabled { background: var(--color-disabled-bg); border-color: var(--color-disabled-bg); color: var(--color-disabled-text); opacity: 1; }
 
-.rte > * + * { margin-top: 1em; }
+/* Rich text (page content, descriptions). Measured on the reference about page: p 12/16/300/.05em; caps headings. */
+.rte { font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); }
+.rte p, .rte ul, .rte ol, .rte table { margin: 0 0 15px; }
+.rte > :last-child { margin-bottom: 0; }
 .rte a { text-decoration: underline; text-underline-offset: 2px; }
+.rte h1, .rte h2, .rte h3, .rte h4, .rte h5, .rte h6 {
+  font-family: var(--font-body); font-weight: 300; text-transform: uppercase; letter-spacing: 0.1em; line-height: 1.1; color: var(--color-text-shell); margin: 60px 0 25px;
+}
+.rte > h1:first-child, .rte > h2:first-child, .rte > h3:first-child, .rte > h4:first-child { margin-top: 0; }
+.rte h1 { font-size: 18.7px; }
+.rte h2 { font-size: 16.06px; }
+.rte h3 { font-size: 13.64px; }
+.rte h4, .rte h5, .rte h6 { font-size: 12px; font-weight: 500; }
+.rte img { height: auto; margin-block: 15px; }
+@media (min-width: 769px) {
+  .rte p, .rte ul, .rte ol, .rte table { margin-bottom: 25px; }
+  .rte h1 { font-size: 22px; }
+  .rte h2 { font-size: 18.7px; }
+  .rte h3 { font-size: 14.3px; }
+}
+
+/* Breadcrumb (shared, snippets/breadcrumb.liquid): 11.9px/16px/300/.05em, centred, measured. */
+.breadcrumb { font-size: 11.9px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); text-align: center; margin-bottom: 15px; }
+.breadcrumb a { text-decoration: none; }
+.breadcrumb__divider { padding-inline: 1px; }
+@media (min-width: 769px) { .breadcrumb { margin-bottom: 10px; } }
+
+/* Page header (main-page, blog): breadcrumb + caps title. Measured on /pages/about-reference:
+   padding 40/40 ≤768 and 75/0 desktop; breadcrumb pulled up 25px; title margin-bottom 30 ≤768 / 50 desktop. */
+.page-header { padding-block: 40px; text-align: center; }
+.page-header .breadcrumb { margin-top: -25px; }
+.page-header .title-caps { margin-bottom: 30px; }
+@media (min-width: 769px) {
+  .page-header { padding-block: 75px 0; }
+  .page-header .title-caps { margin-bottom: 50px; }
+}
 
 .visually-hidden { position: absolute !important; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .visually-hidden-focusable:not(:focus):not(:focus-within) { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

@@ -1,9 +1,230 @@
 {
-  "general": { "meta": { "tags": "Tagged \"{{ tags }}\"", "page": "Page {{ page }}" }, "404": { "title": "Page not found", "subtext": "The page you were looking for does not exist.", "link": "Continue shopping" } },
-  "accessibility": { "skip_to_content": "Skip to content", "close": "Close", "loading": "Loading" },
+  "general": {
+    "meta": {
+      "tags": "Tagged \"{{ tags }}\"",
+      "page": "Page {{ page }}"
+    },
+    "404": {
+      "title": "Page not found",
+      "subtext": "The page you were looking for does not exist.",
+      "link": "Continue shopping"
+    },
+    "breadcrumb": {
+      "label": "Breadcrumb",
+      "home": "Home"
+    }
+  },
+  "accessibility": {
+    "skip_to_content": "Skip to content",
+    "close": "Close",
+    "loading": "Loading"
+  },
   "homepage": {},
   "sections": {},
-  "discovery": {"price": {"regular_price": "Regular price", "sale_price": "Sale price", "from_price_html": "From {{ price }}"}, "card": {"sold_out": "Out of stock", "sale": "Sale", "quick_add": "Quick add", "quick_add_label": "Add to cart: {{ title }}", "added": "Added", "quick_view": "Quick view", "placeholder_title": "Product title", "error": "Couldn't add to cart"}, "collection": {"breadcrumb": "Breadcrumbs", "home": "Home", "sort_label": "Sort", "empty": "No products found.", "filter": "Filter", "results_count": {"one": "{{ count }} result", "other": "{{ count }} results"}}, "pagination": {"label": "Pagination", "previous": "Previous page", "next": "Next page", "page": "Page {{ number }}"}},
-  "products": {"product": {"breadcrumb": "Breadcrumbs", "home": "Home", "add_to_cart": "Add to cart", "sold_out": "Out of stock", "choose_option": "Choose a {{ option }}", "added": "Added to your cart", "error": "Couldn't add to cart. Please try again.", "value_sold_out": "(sold out)", "gallery": "Product images", "show_image": "Show image {{ index }}", "image_of": "Image {{ index }} of {{ count }}", "zoom": "Zoom image", "close_zoom": "Close (esc)", "previous_image": "Previous image", "next_image": "Next image", "share": "Share", "pin_it": "Pin it", "share_facebook": "Share on Facebook", "share_x": "Share on X", "share_pinterest": "Pin on Pinterest"}, "recently_viewed": {"from_price": "from {{ price }}"}},
-  "cart": {"title": "Cart", "close": "Close cart", "empty": "Your cart is currently empty.", "continue": "Continue shopping", "subtotal": "Subtotal", "discounts": "Discounts", "taxes_note": "Shipping, taxes, and discount codes calculated at checkout.", "checkout": "Check out", "discount_toggle": "Have a discount code?", "discount_label": "Discount or voucher code", "discount_placeholder": "Enter your discount or voucher code", "discount_apply": "Apply", "discount_help": "Gift cards are entered at checkout.", "remove": "Remove", "remove_label": "Remove {{ title }}", "quantity": "Quantity", "quantity_for": "Quantity for {{ title }}", "increase": "Increase quantity for {{ title }}", "decrease": "Decrease quantity for {{ title }}", "price": "Price", "product": "Product", "total": "Total", "error": "Couldn't update your cart. Please try again.", "updated": "Cart updated", "item_count": {"one": "{{ count }} item", "other": "{{ count }} items"}}
+  "discovery": {
+    "price": {
+      "regular_price": "Regular price",
+      "sale_price": "Sale price",
+      "from_price_html": "From {{ price }}"
+    },
+    "card": {
+      "sold_out": "Out of stock",
+      "sale": "Sale",
+      "quick_add": "Quick add",
+      "quick_add_label": "Add to cart: {{ title }}",
+      "added": "Added",
+      "quick_view": "Quick view",
+      "placeholder_title": "Product title",
+      "error": "Couldn't add to cart"
+    },
+    "collection": {
+      "breadcrumb": "Breadcrumbs",
+      "home": "Home",
+      "sort_label": "Sort",
+      "empty": "No products found.",
+      "filter": "Filter",
+      "results_count": {
+        "one": "{{ count }} result",
+        "other": "{{ count }} results"
+      }
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page",
+      "page": "Page {{ number }}"
+    }
+  },
+  "products": {
+    "product": {
+      "breadcrumb": "Breadcrumbs",
+      "home": "Home",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Out of stock",
+      "choose_option": "Choose a {{ option }}",
+      "added": "Added to your cart",
+      "error": "Couldn't add to cart. Please try again.",
+      "value_sold_out": "(sold out)",
+      "gallery": "Product images",
+      "show_image": "Show image {{ index }}",
+      "image_of": "Image {{ index }} of {{ count }}",
+      "zoom": "Zoom image",
+      "close_zoom": "Close (esc)",
+      "previous_image": "Previous image",
+      "next_image": "Next image",
+      "share": "Share",
+      "pin_it": "Pin it",
+      "share_facebook": "Share on Facebook",
+      "share_x": "Share on X",
+      "share_pinterest": "Pin on Pinterest"
+    },
+    "recently_viewed": {
+      "from_price": "from {{ price }}"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "close": "Close cart",
+    "empty": "Your cart is currently empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "discounts": "Discounts",
+    "taxes_note": "Shipping, taxes, and discount codes calculated at checkout.",
+    "checkout": "Check out",
+    "discount_toggle": "Have a discount code?",
+    "discount_label": "Discount or voucher code",
+    "discount_placeholder": "Enter your discount or voucher code",
+    "discount_apply": "Apply",
+    "discount_help": "Gift cards are entered at checkout.",
+    "remove": "Remove",
+    "remove_label": "Remove {{ title }}",
+    "quantity": "Quantity",
+    "quantity_for": "Quantity for {{ title }}",
+    "increase": "Increase quantity for {{ title }}",
+    "decrease": "Decrease quantity for {{ title }}",
+    "price": "Price",
+    "product": "Product",
+    "total": "Total",
+    "error": "Couldn't update your cart. Please try again.",
+    "updated": "Cart updated",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
+  "customer": {
+    "errors": {
+      "title": "Please adjust the following:"
+    },
+    "fields": {
+      "email": "Email",
+      "password": "Password",
+      "password_confirm": "Confirm password",
+      "first_name": "First name",
+      "last_name": "Last name",
+      "company": "Company",
+      "address1": "Address",
+      "address2": "Apartment, suite, etc.",
+      "city": "City",
+      "zip": "Postal/ZIP code",
+      "country": "Country/region",
+      "province": "Province",
+      "phone": "Phone"
+    },
+    "login": {
+      "title": "Login",
+      "submit": "Sign in",
+      "forgot_password": "Forgot your password?",
+      "create_account": "Create account",
+      "guest_title": "Continue as a guest",
+      "guest_continue": "Continue"
+    },
+    "recover": {
+      "title": "Reset your password",
+      "subtext": "We will send you an email to reset your password.",
+      "submit": "Submit",
+      "cancel": "Cancel",
+      "success": "We've sent you an email with a link to update your password."
+    },
+    "register": {
+      "title": "Create account",
+      "submit": "Create",
+      "login": "Already have an account? Log in"
+    },
+    "account": {
+      "title": "My account",
+      "orders": "Order history",
+      "details": "Account details",
+      "view_addresses": "View addresses ({{ count }})",
+      "log_out": "Log out"
+    },
+    "orders": {
+      "order": "Order",
+      "order_link": "Order {{ name }}",
+      "date": "Date",
+      "payment": "Payment status",
+      "fulfillment": "Fulfillment status",
+      "total": "Total",
+      "none": "You haven't placed any orders yet."
+    },
+    "order": {
+      "back": "Return to account details",
+      "title": "Order {{ name }}",
+      "date": "Placed on {{ date }}",
+      "cancelled": "Order cancelled on {{ date }}",
+      "product": "Product",
+      "price": "Price",
+      "quantity": "Quantity",
+      "total": "Total",
+      "subtotal": "Subtotal",
+      "shipping": "Shipping",
+      "fulfilled_at": "Fulfilled {{ date }}",
+      "track": "Track shipment",
+      "billing_address": "Billing address",
+      "shipping_address": "Shipping address",
+      "payment_status": "Payment status",
+      "fulfillment_status": "Fulfillment status"
+    },
+    "addresses": {
+      "title": "Your addresses",
+      "add": "Add a new address",
+      "edit": "Edit",
+      "edit_title": "Edit address",
+      "delete": "Delete",
+      "delete_confirm": "Are you sure you wish to delete this address?",
+      "save": "Save",
+      "cancel": "Cancel",
+      "default": "Default",
+      "set_default": "Set as default address"
+    },
+    "activate": {
+      "title": "Activate account",
+      "subtext": "Create your password to activate your account.",
+      "submit": "Activate account",
+      "decline": "Decline invitation"
+    },
+    "reset": {
+      "title": "Reset account password",
+      "subtext": "Enter a new password.",
+      "submit": "Reset password"
+    }
+  },
+  "gift_card": {
+    "title": "Your {{ value }} gift card",
+    "balance": "Remaining balance: {{ balance }}",
+    "expired": "Expired on {{ date }}",
+    "expires": "Expires on {{ date }}",
+    "disabled": "This gift card is disabled",
+    "code_label": "Gift card code",
+    "shop_link": "Start shopping",
+    "print": "Print",
+    "apple_wallet": "Add to Apple Wallet"
+  },
+  "password": {
+    "newsletter_success": "Thanks for subscribing. We'll let you know when we open.",
+    "notify": "Notify me",
+    "enter_password": "Enter using password",
+    "enter": "Enter",
+    "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"customer__link\">Log in here</a>"
+  }
 }
