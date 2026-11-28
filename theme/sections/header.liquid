@@ -4,6 +4,8 @@
 {%- endcomment -%}
 {{ 'header.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'header.js' | asset_url }}" defer></script>
+{{ 'search.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'search.js' | asset_url }}" defer></script>
 {%- liquid
   assign menu = section.settings.menu
   assign link_count = menu.links.size
@@ -82,17 +84,23 @@
 
   <div class="header__search" id="HeaderSearch" data-header-search hidden>
     <form action="{{ routes.search_url }}" method="get" role="search" class="page-width header__search-form">
-      <label for="HeaderSearchInput" class="visually-hidden">{{ 'homepage.header.search' | t }}</label>
-      {% render 'icons', icon: 'search' %}
-      <input type="search" id="HeaderSearchInput" name="q" class="header__search-input" placeholder="{{ 'homepage.header.search_placeholder' | t }}" autocomplete="off" data-predictive-search-input>
-      <input type="hidden" name="options[prefix]" value="last">
-      <button type="button" class="header__icon header__search-close" data-search-close>
-        {% render 'icons', icon: 'close' %}
-        <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
-      </button>
+      <div class="header__search-box">
+        <label for="HeaderSearchInput" class="visually-hidden">{{ 'homepage.header.search' | t }}</label>
+        <input type="search" id="HeaderSearchInput" name="q" class="header__search-input" placeholder="{{ 'homepage.header.search_placeholder' | t }}" autocomplete="off" data-predictive-search-input>
+        <input type="hidden" name="options[prefix]" value="last">
+        <button type="submit" class="header__icon header__search-submit">
+          {% render 'icons', icon: 'search' %}
+          <span class="visually-hidden">{{ 'homepage.header.search_submit' | t }}</span>
+        </button>
+        <button type="button" class="header__icon header__search-close" data-search-close>
+          {% render 'icons', icon: 'close' %}
+          <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+        </button>
+      </div>
     </form>
     <div class="header__search-results" data-predictive-search-results></div>
   </div>
+  <div class="header__search-overlay" data-search-close aria-hidden="true"></div>
 </header>
 
 {% render 'menu-drawer', menu: menu, section: section %}

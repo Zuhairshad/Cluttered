@@ -37,7 +37,8 @@
       "cart_count": {
         "one": "{{ count }} item",
         "other": "{{ count }} items"
-      }
+      },
+      "search_submit": "Submit search"
     },
     "footer": {
       "email_label": "Email address",
