@@ -1,0 +1,39 @@
+/* Customer accounts, contact and simple form pages. Owner: C1. */
+.customer { padding-block: 50px 80px; }
+.customer__narrow { max-width: 420px; margin-inline: auto; }
+.customer__title { text-align: center; margin-bottom: 30px; }
+.customer__subtitle { font-size: var(--fs-body); font-weight: 500; text-transform: uppercase; letter-spacing: var(--ls-caps); margin: 30px 0 15px; }
+.customer__note { text-align: center; color: var(--color-text-muted); margin-bottom: 20px; }
+.customer__links { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-top: 20px; font-size: var(--fs-small); }
+.customer__links a, .customer__link { text-decoration: underline; text-underline-offset: 3px; }
+.customer__errors, .form-message { padding: 12px 15px; margin-bottom: 20px; border: 1px solid currentColor; font-size: var(--fs-small); }
+.customer__errors ul { margin: 0; padding-left: 18px; }
+.form-message--success { color: #1F6B3A; }
+.customer__errors, .form-message--error { color: #A1251B; }
+
+.field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 15px; }
+.field__label { font-size: var(--fs-small); text-transform: uppercase; letter-spacing: var(--ls-caps); }
+.field__input {
+  width: 100%; min-height: 44px; padding: 8px 10px; border: 1px solid var(--color-input-border); border-radius: 0;
+  background: var(--color-bg); font-size: 16px; line-height: 1.4; color: var(--color-text-shell);
+}
+textarea.field__input { min-height: 140px; resize: vertical; }
+.field__input:focus { outline: 1px solid var(--color-text-shell); outline-offset: 0; }
+.field--checkbox { flex-direction: row; align-items: center; gap: 8px; }
+.form-row { display: grid; gap: 0 15px; }
+@media (min-width: 769px) { .form-row--2 { grid-template-columns: 1fr 1fr; } }
+
+.account-table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); }
+.account-table th, .account-table td { text-align: left; padding: 12px 8px; border-bottom: 1px solid var(--color-border); }
+.account-table th { font-weight: 500; text-transform: uppercase; letter-spacing: var(--ls-caps); }
+@media (max-width: 768px) {
+  .account-table thead { display: none; }
+  .account-table tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--color-border); }
+  .account-table td { display: flex; justify-content: space-between; border: 0; padding: 4px 0; }
+  .account-table td::before { content: attr(data-label); font-weight: 500; }
+}
+.account { display: grid; gap: 40px; }
+@media (min-width: 769px) { .account { grid-template-columns: 2fr 1fr; } }
+.address-card { padding: 20px; border: 1px solid var(--color-border); margin-bottom: 15px; }
+.address-card__actions { display: flex; gap: 15px; margin-top: 12px; font-size: var(--fs-small); }
+[hidden] { display: none !important; }

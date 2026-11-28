@@ -1,0 +1,74 @@
+{{ 'customer.css' | asset_url | stylesheet_tag }}
+<div class="customer page-width">
+  <p><a class="customer__link text-small" href="{{ routes.account_url }}">{{ 'customer.order.back' | t }}</a></p>
+  <h1 class="customer__title title-caps">{{ 'customer.addresses.title' | t }}</h1>
+  <div class="customer__narrow" style="max-width:640px">
+    <button type="button" class="button" aria-expanded="false" aria-controls="AddressNew" data-address-toggle>{{ 'customer.addresses.add' | t }}</button>
+    <div id="AddressNew" hidden>
+      {%- form 'customer_address', customer.new_address -%}
+        <h2 class="customer__subtitle">{{ 'customer.addresses.add' | t }}</h2>
+        {% render 'form-errors', form: form %}
+        {% render 'address-form', form: form, id_suffix: 'new' %}
+        <button type="submit" class="button">{{ 'customer.addresses.save' | t }}</button>
+        <button type="button" class="button button--secondary" data-address-toggle aria-controls="AddressNew">{{ 'customer.addresses.cancel' | t }}</button>
+      {%- endform -%}
+    </div>
+
+    {%- paginate customer.addresses by 10 -%}
+      <div style="margin-top:30px">
+        {%- for address in customer.addresses -%}
+          <div class="address-card">
+            {%- if address == customer.default_address -%}<p class="text-small"><strong>{{ 'customer.addresses.default' | t }}</strong></p>{%- endif -%}
+            {{ address | format_address }}
+            <div class="address-card__actions">
+              <button type="button" class="customer__link" aria-expanded="false" aria-controls="EditAddress_{{ address.id }}" data-address-toggle>{{ 'customer.addresses.edit' | t }}</button>
+              <form method="post" action="{{ address.url }}" data-address-delete data-confirm="{{ 'customer.addresses.delete_confirm' | t }}">
+                <input type="hidden" name="_method" value="delete">
+                <button type="submit" class="customer__link">{{ 'customer.addresses.delete' | t }}</button>
+              </form>
+            </div>
+            <div id="EditAddress_{{ address.id }}" hidden>
+              {%- form 'customer_address', address -%}
+                <h2 class="customer__subtitle">{{ 'customer.addresses.edit_title' | t }}</h2>
+                {% render 'form-errors', form: form %}
+                {% render 'address-form', form: form, id_suffix: address.id %}
+                <button type="submit" class="button">{{ 'customer.addresses.save' | t }}</button>
+                <button type="button" class="button button--secondary" data-address-toggle aria-controls="EditAddress_{{ address.id }}">{{ 'customer.addresses.cancel' | t }}</button>
+              {%- endform -%}
+            </div>
+          </div>
+        {%- endfor -%}
+        {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+      </div>
+    {%- endpaginate -%}
+  </div>
+</div>
+<script>
+  (() => {
+    document.querySelectorAll('[data-address-toggle]').forEach((btn) => btn.addEventListener('click', () => {
+      const panel = document.getElementById(btn.getAttribute('aria-controls'));
+      panel.hidden = !panel.hidden;
+      document.querySelectorAll(`[data-address-toggle][aria-controls="${panel.id}"]`).forEach((b) => b.setAttribute('aria-expanded', String(!panel.hidden)));
+      if (!panel.hidden) panel.querySelector('input')?.focus();
+    }));
+    document.querySelectorAll('[data-address-delete]').forEach((f) => f.addEventListener('submit', (e) => { if (!confirm(f.dataset.confirm)) e.preventDefault(); }));
+    // Province select follows the country select (country options carry data-provinces JSON from all_country_option_tags).
+    document.querySelectorAll('[data-address-country]').forEach((country) => {
+      const form = country.closest('form');
+      const province = form.querySelector('[data-address-province]'), wrap = form.querySelector('[data-address-province-wrapper]');
+      if (country.dataset.default) country.value = country.dataset.default;
+      const sync = () => {
+        const opt = country.options[country.selectedIndex];
+        const list = opt ? JSON.parse(opt.dataset.provinces || '[]') : [];
+        province.innerHTML = list.map(([v, label]) => `<option value="${v}">${label}</option>`).join('');
+        wrap.hidden = !list.length;
+        if (province.dataset.default) province.value = province.dataset.default;
+      };
+      country.addEventListener('change', () => { province.dataset.default = ''; sync(); });
+      sync();
+    });
+  })();
+</script>
+{% schema %}
+{ "name": "t:sections.main_addresses.name", "tag": "section", "class": "section" }
+{% endschema %}
