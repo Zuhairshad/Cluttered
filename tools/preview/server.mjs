@@ -230,7 +230,7 @@ const blogsRaw = [...snapshot.blogs.filter((b) => !fixtureBlogs.some((f) => f.ha
 const fixtureImage = (ref) => (typeof ref === 'string' && ref.startsWith('image:') ? image({ url: `/images/${ref.slice(6)}`, altText: '', width: 1600, height: 2000 }) : image(ref));
 const BLOGS = blogsRaw.map((b) => {
   const articles = (b.articles || []).map((a, i) => ({
-    id: i + 1, handle: a.handle, title: a.title, author: a.author || 'Sakooon', user: { first_name: (a.author || 'Sakooon').split(' ')[0], last_name: (a.author || '').split(' ').slice(1).join(' ') },
+    id: i + 1, handle: a.handle, title: a.title, author: a.author || 'Atelier', user: { first_name: (a.author || 'Atelier').split(' ')[0], last_name: (a.author || '').split(' ').slice(1).join(' ') },
     published_at: a.published_at || a.created_at, created_at: a.created_at || a.published_at, updated_at: a.updated_at || a.published_at,
     excerpt: a.excerpt || '', content: a.content || '', excerpt_or_content: a.excerpt || String(a.content || '').replace(/<[^>]+>/g, ' ').slice(0, 200),
     url: `/blogs/${b.handle}/${a.handle}`, image: fixtureImage(a.image), tags: a.tags || [], comments_count: 0, comments: [], moderated: true, comments_enabled: false, metafields: {}, object_type: 'article',
@@ -422,7 +422,14 @@ const F = {
   format_address: (a) => (a ? [a.name, a.address1, a.city, a.country].filter(Boolean).join('<br>') : ''),
   link_to: (text, url) => `<a href="${url}">${text}</a>`,
   within: (url) => url,
-  time_tag: (d, fmt) => `<time datetime="${d}">${new Date(d).toDateString()}</time>`,
+  time_tag: (d, fmt) => {
+    // strftime subset (%b %B %d %e %Y %H %M); named formats fall back to Shopify's :date ("%B %d, %Y").
+    const t = new Date(d); const M = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const pat = typeof fmt === 'string' && fmt.includes('%') ? fmt : '%B %d, %Y';
+    const pad = (n) => String(n).padStart(2, '0');
+    const out = pat.replace(/%([bBdeYHM])/g, (_, c) => ({ b: M[t.getUTCMonth()].slice(0, 3), B: M[t.getUTCMonth()], d: pad(t.getUTCDate()), e: t.getUTCDate(), Y: t.getUTCFullYear(), H: pad(t.getUTCHours()), M: pad(t.getUTCMinutes()) })[c]);
+    return `<time datetime="${t.toISOString()}">${out}</time>`;
+  },
   video_tag: () => '', external_video_tag: () => '', external_video_url: () => '', media_tag: (m) => (m?.src ? `<img src="${m.src}" alt="">` : ''),
   model_viewer_tag: () => '', payment_button: () => '', payment_terms: () => '', payment_type_svg_tag: () => '',
   highlight: (s) => s, color_to_rgb: (s) => s, color_modify: (s) => s, color_brightness: () => 128,

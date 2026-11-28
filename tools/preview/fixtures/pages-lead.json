@@ -24,5 +24,49 @@
    "body": "",
    "template_suffix": "stores"
   }
+ ],
+ "blogs": [
+  {
+   "handle": "news",
+   "title": "Blogs",
+   "articles": [
+    {
+     "handle": "the-everyday-edit",
+     "title": "The Everyday Edit",
+     "author": "Atelier",
+     "published_at": "2026-10-08T09:00:00Z",
+     "image": "image:editorial-1.webp",
+     "excerpt": "",
+     "content": "<p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p><p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p><h2>Layering, simply</h2><p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p><p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p>",
+     "tags": [
+      "style"
+     ]
+    },
+    {
+     "handle": "caring-for-your-pieces",
+     "title": "Caring for Your Pieces",
+     "author": "Atelier",
+     "published_at": "2026-09-12T09:00:00Z",
+     "image": "image:story-1.webp",
+     "excerpt": "",
+     "content": "<p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p><h2>Everyday care</h2><p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p>",
+     "tags": [
+      "care"
+     ]
+    },
+    {
+     "handle": "gifting-guide",
+     "title": "A Gifting Guide",
+     "author": "Atelier",
+     "published_at": "2026-08-20T09:00:00Z",
+     "image": "image:hero-1.webp",
+     "excerpt": "",
+     "content": "<p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p><p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p><p>Placeholder journal copy for the Stage 1 preview. It stands in for the merchant's own article text and runs long enough to show how paragraphs, headings and images sit in the article layout.</p>",
+     "tags": [
+      "gifts"
+     ]
+    }
+   ]
+  }
  ]
 }

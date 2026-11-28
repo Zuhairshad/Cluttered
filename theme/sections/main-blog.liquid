@@ -16,7 +16,7 @@
           {%- endif -%}
         </a>
         <div class="article-card__meta">
-          {%- if section.settings.show_date -%}<div class="article-card__date">{{ article.published_at | time_tag: format: 'date' }}</div>{%- endif -%}
+          {%- if section.settings.show_date -%}<div class="article-card__date">{{ article.published_at | time_tag: '%b %d, %Y' }}</div>{%- endif -%}
           <h2 class="article-card__title" style="font-family:inherit;font-weight:inherit;color:inherit;"><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
           {%- if section.settings.show_author -%}<div class="article-card__author">{{ 'blogs.article.by' | t: author: article.author }}</div>{%- endif -%}
           {%- if section.settings.show_excerpt -%}
