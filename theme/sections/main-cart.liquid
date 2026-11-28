@@ -1,0 +1,89 @@
+{%- comment -%}
+  Cart page. Owner: C4. Reference: centred caps title + "Continue shopping"; desktop 5:3 grid (items | #F6F6F6 summary panel:
+  discount code → GET /checkout?discount=, subtotal, slate checkout, tax note); mobile stacks. Lines reuse cart-line-item
+  (context 'page': 150px image, 80×32 stepper, Remove link). <cart-items> (cart.js) updates lines without a reload;
+  the Remove link and the update form still work without JS.
+{%- endcomment -%}
+{{ 'cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart.js' | asset_url }}" defer></script>
+
+<cart-items
+  class="cart-page page-width"
+  data-section-id="{{ section.id }}"
+  data-error-message="{{ 'cart.error' | t | escape }}"
+  data-updated-message="{{ 'cart.updated' | t | escape }}"
+>
+  <div class="cart-page__inner{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-root>
+    <header class="cart-page__header">
+      <h1 class="title-caps cart-page__title">{{ 'cart.title' | t }}</h1>
+      {%- if cart.item_count == 0 -%}<p class="cart-page__empty">{{ 'cart.empty' | t }}</p>{%- endif -%}
+      <a class="cart-page__continue" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue' | t }}</a>
+    </header>
+
+    {%- if cart.item_count > 0 -%}
+      <form class="cart-page__form" action="{{ routes.cart_url }}" method="post" id="CartPageForm-{{ section.id }}" novalidate>
+        <div class="cart-page__grid">
+          <ul class="cart-page__items" role="list" aria-label="{{ 'cart.title' | t }}">
+            {%- for item in cart.items -%}
+              {% render 'cart-line-item', item: item, context: 'page' %}
+            {%- endfor -%}
+          </ul>
+
+          <aside class="cart-page__summary">
+            <p class="cart-page__error" role="alert" hidden data-cart-error></p>
+            {%- if section.settings.show_discount -%}
+              <div class="cart-page__discount">
+                <label class="cart-page__label" for="CartPageDiscount-{{ section.id }}">{{ 'cart.discount_label' | t }}</label>
+                <div class="cart-discount__group">
+                  <input
+                    class="cart-discount__input"
+                    type="text"
+                    id="CartPageDiscount-{{ section.id }}"
+                    name="discount"
+                    form="CartPageDiscountForm-{{ section.id }}"
+                    placeholder="{{ 'cart.discount_placeholder' | t }}"
+                    autocomplete="off"
+                    autocapitalize="characters"
+                    spellcheck="false"
+                    required
+                  >
+                  <button type="submit" form="CartPageDiscountForm-{{ section.id }}" class="button button--secondary cart-discount__apply">{{ 'cart.discount_apply' | t }}</button>
+                </div>
+                <p class="cart-discount__help">{{ 'cart.discount_help' | t }}</p>
+              </div>
+            {%- endif -%}
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              <div class="cart-page__row">
+                <span>{{ 'cart.discounts' | t }}</span>
+                <span>
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    {{ discount.title | escape }} (−{{ discount.total_allocated_amount | money }}){% unless forloop.last %}<br>{% endunless %}
+                  {%- endfor -%}
+                </span>
+              </div>
+            {%- endif -%}
+            <div class="cart-page__row cart-page__subtotal">
+              <span>{{ 'cart.subtotal' | t }}</span>
+              <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+            </div>
+            <button type="submit" name="checkout" class="button button--alt button--full cart-page__checkout">{{ 'cart.checkout' | t }}</button>
+            <p class="cart-page__note">{{ 'cart.taxes_note' | t }}</p>
+            <noscript><button type="submit" name="update" class="button button--secondary button--full">{{ 'cart.updated' | t }}</button></noscript>
+          </aside>
+        </div>
+      </form>
+      <form id="CartPageDiscountForm-{{ section.id }}" action="{{ routes.root_url }}checkout" method="get" hidden></form>
+    {%- endif -%}
+  </div>
+  <span class="visually-hidden" aria-live="polite" data-cart-status></span>
+</cart-items>
+
+{% schema %}
+{
+  "name": "t:sections.main_cart.name",
+  "class": "section section--cart",
+  "settings": [
+    { "type": "checkbox", "id": "show_discount", "label": "t:sections.main_cart.settings.show_discount", "default": true }
+  ]
+}
+{% endschema %}

@@ -109,6 +109,27 @@ for (const vp of viewports) {
   check(errors.length === 0, `no console/page errors${errors.length ? `: ${errors.slice(0, 3).join(' | ')}` : ''}`);
   await context.close();
 }
+
+// --- cart page (1440): qty + via ajax, Remove → empty state, no reload
+{
+  const { page, context } = await newPage(browser, pickViewports(['1440'])[0]);
+  const errors = []; page.on('pageerror', (e) => errors.push(String(e)));
+  await page.request.post(`${base}/cart/clear.js`);
+  const id = await page.request.get(`${base}/products/signet-ring.js`).then((r) => r.json()).then((p) => p.variants[0].id);
+  await page.request.post(`${base}/cart/add.js`, { data: { items: [{ id, quantity: 1 }] } });
+  await page.goto(`${base}/cart`, { waitUntil: 'networkidle' });
+  console.log('\n@cart page');
+  await page.evaluate(() => { window.__marker = 1; });
+  await page.click('.cart-page [data-qty-plus]');
+  await page.waitForFunction(() => document.querySelector('.cart-page [data-qty-input]')?.value === '2', null, { timeout: 5000 }).catch(() => {});
+  const sub = await page.textContent('.cart-page [data-cart-subtotal]');
+  check(/5,580/.test(sub), `cart page qty + updates the subtotal (${sub.trim()})`);
+  await page.click('.cart-page [data-cart-remove]');
+  await page.waitForFunction(() => !!document.querySelector('.cart-page__empty'), null, { timeout: 5000 }).catch(() => {});
+  check(await page.evaluate(() => window.__marker === 1 && !!document.querySelector('.cart-page__empty')), 'Remove empties the cart without a page reload');
+  check(errors.length === 0, `no page errors${errors.length ? `: ${errors[0]}` : ''}`);
+  await context.close();
+}
 await browser.close();
 console.log(failures ? `\n${failures} failure(s)` : '\nall passed');
 process.exit(failures ? 1 : 0);

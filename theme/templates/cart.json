@@ -1,0 +1,10 @@
+{
+  "sections": {
+    "main": { "type": "main-cart", "settings": { "show_discount": true } },
+    "recently-viewed": {
+      "type": "product-recommendations",
+      "settings": { "heading": "", "products_to_show": 4, "show_recently_viewed": true, "recently_viewed_heading": "Recently viewed" }
+    }
+  },
+  "order": ["main", "recently-viewed"]
+}
