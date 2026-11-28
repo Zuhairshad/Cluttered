@@ -5,16 +5,26 @@
       "background": "Background",
       "text": "Text",
       "text_muted": "Muted text",
-      "accent": "Accent",
+      "accent": "Accent (announcement bar, highlights)",
       "border": "Borders",
       "sale": "Sale price",
       "button": "Button",
-      "button_text": "Button text"
+      "button_text": "Button text",
+      "base": "Base",
+      "accents": "Accents",
+      "background_soft": "Soft background",
+      "heading": "Headings",
+      "nav_text": "Navigation and footer text",
+      "border_soft": "Soft borders",
+      "accent_text": "Text on accent",
+      "highlight": "Highlight"
     },
     "typography": {
       "name": "Typography",
       "heading_font": "Heading font",
-      "body_font": "Body font"
+      "body_font": "Body font",
+      "roboto_flex": "Use Roboto Flex for body text",
+      "roboto_flex_info": "Loads Roboto Flex from Google Fonts and falls back to the body font above."
     },
     "layout": {
       "name": "Layout",

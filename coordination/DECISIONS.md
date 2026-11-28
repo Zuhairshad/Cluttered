@@ -3,3 +3,7 @@
 - D1 (2026-11-28) Dev target is the LiquidJS preview (tools/preview), reused from the Sakooon project. Reason: no authorised Shopify dev store. The CLI tokens on this Mac belong to other brands. Integration tests that need a real store (checkout handoff, discount validation, native filters' real counts, predictive search ranking) are BLOCKED until the user provides a dev store.
 - D2 Placeholder store name "Atelier" and generated abstract imagery (tools/make-catalogue.mjs). No reference assets go in theme/.
 - D3 `main` = integration. Agents work in worktrees on stage1/* and merge, never rebase.
+- D4 (tokens) The reference is Impulse 8.0.0 + custom CSS. We recreate its behaviour; no Impulse source is copied (licence).
+- D5 Fonts: Bodoni Moda (bodoni_moda_n4) stands in for the reference's self-hosted "ReferenceBodoni". Its visual match is UNVERIFIED until type compares run. Body: Roboto Flex via Google Fonts behind a setting (default on), fallback roboto_n4. The `bodoni_moda_n4` handle in Shopify's font library is unverified offline; confirm on a real store.
+- D6 Breakpoints follow the reference: ≤768 mobile, ≥769 desktop. This replaces the provisional 750/990 in COMPONENT_CONTRACTS.
+- D7 `.page-width` is fluid with 30px gutters at every width (measured at 1920/1440/768/390).

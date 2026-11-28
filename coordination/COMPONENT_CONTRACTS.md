@@ -50,7 +50,7 @@ Outputs `.price` with `.price__regular`, `.price__sale`, `.price__compare` (s-ta
 - Use tokens from `coordination/DESIGN_SYSTEM.md` (`var(--…)`). Do not hard-code brand colours or fonts in component CSS.
 - Section wrapper: `.page-width` for contained content. Full-bleed sections omit it.
 - BEM-ish class names prefixed by the component (`.header__…`, `.card__…`, `.pdp__…`).
-- Breakpoints (provisional until Phase 0 is done): 750px (tablet) and 990px (desktop). Use min-width media queries.
+- Breakpoints: mobile ≤768px, desktop ≥769px (D6). Secondary: 960, 1050, 1140 where the reference uses them.
 
 ### Section schema
 - Every merchant-visible string, image, link, collection and colour choice is a setting. Use `t:` keys under your namespace.
