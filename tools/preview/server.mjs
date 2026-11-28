@@ -703,6 +703,12 @@ function applyFacets(collection, url) {
   return { ...collection, products, products_count: products.length, all_products_count: all.length, filters, sort_by: sortBy, current_type: null, current_vendor: null };
 }
 
+/* Shopify-like term matching: every query word must match the start of a word in the text (so "ring" finds "rings", not "earrings"). */
+function termMatch(text, query) {
+  const words = String(text || '').toLowerCase().replace(/<[^>]+>/g, ' ').split(/[^a-z0-9]+/).filter(Boolean);
+  const terms = String(query || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  return terms.length > 0 && terms.every((t) => words.some((w) => w.startsWith(t)));
+}
 function resolveRoute(url) {
   const p = decodeURIComponent(url.pathname).replace(/\/+$/, '') || '/';
   const view = url.searchParams.get('view');
@@ -755,7 +761,7 @@ function resolveRoute(url) {
   if (p === '/cart') return { name: 'cart', ...tplFor('cart'), page_type: 'cart', title: 'Your cart' };
   if (p === '/search') {
     const q = (url.searchParams.get('q') || '').trim();
-    const results = q ? PRODUCTS.filter((x) => `${x.title} ${x.type} ${x.tags.join(' ')} ${x.description}`.toLowerCase().includes(q.toLowerCase())) : [];
+    const results = q ? PRODUCTS.filter((x) => termMatch(`${x.title} ${x.type} ${x.tags.join(' ')} ${x.description}`, q)) : [];
     // Search filters reuse the collection facet builder (Shopify serves search.filters the same way via Search & Discovery).
     const faceted = applyFacets({ products: results, default_sort_by: 'relevance' }, url);
     const search = { performed: !!q, terms: q, results: faceted.products, results_count: faceted.products.length, types: ['product'], filters: faceted.filters, sort_options: SORT_OPTIONS(), sort_by: url.searchParams.get('sort_by') || 'relevance', default_sort_by: 'relevance' };
@@ -904,10 +910,10 @@ http.createServer(async (req, res) => {
       const types = (url.searchParams.get('resources[type]') || 'product,collection,query,page,article').split(',');
       const limit = Number(url.searchParams.get('resources[limit]') || 6);
       const ql = q.toLowerCase();
-      const products = types.includes('product') && q ? PRODUCTS.filter((x) => `${x.title} ${x.type} ${x.tags.join(' ')}`.toLowerCase().includes(ql)).slice(0, limit) : [];
-      const collections = types.includes('collection') && q ? COLLECTIONS.filter((c) => c.title.toLowerCase().includes(ql)).slice(0, limit) : [];
-      const pages = types.includes('page') && q ? Object.values(pageByHandle).filter((pg) => `${pg.title} ${pg.content || ''}`.toLowerCase().includes(ql)).slice(0, limit) : [];
-      const articles = types.includes('article') && q ? Object.values(blogByHandle).flatMap((b) => b.articles || []).filter((a) => `${a.title} ${a.content || ''}`.toLowerCase().includes(ql)).slice(0, limit) : [];
+      const products = types.includes('product') && q ? PRODUCTS.filter((x) => termMatch(`${x.title} ${x.type} ${x.tags.join(' ')}`, ql)).slice(0, limit) : [];
+      const collections = types.includes('collection') && q ? COLLECTIONS.filter((c) => termMatch(c.title, ql)).slice(0, limit) : [];
+      const pages = types.includes('page') && q ? Object.values(pageByHandle).filter((pg) => termMatch(`${pg.title} ${pg.content || ''}`, ql)).slice(0, limit) : [];
+      const articles = types.includes('article') && q ? Object.values(blogByHandle).flatMap((b) => b.articles || []).filter((a) => termMatch(`${a.title} ${a.content || ''}`, ql)).slice(0, limit) : [];
       const queries = types.includes('query') && q ? [{ text: q, styled_text: `<strong>${escapeHtml(q)}</strong>`, url: `/search?q=${encodeURIComponent(q)}` }] : [];
       const route = resolveRoute(new URL('/search', url));
       const g = { ...globalsFor(route, url), predictive_search: { performed: true, terms: q, resources: { products, collections, pages, articles, queries } } };
@@ -930,9 +936,9 @@ http.createServer(async (req, res) => {
     }
     if (p === '/search/suggest.json') {
       const q = (url.searchParams.get('q') || '').toLowerCase();
-      const products = PRODUCTS.filter((x) => `${x.title} ${x.type} ${x.tags.join(' ')}`.toLowerCase().includes(q)).slice(0, 6)
+      const products = PRODUCTS.filter((x) => termMatch(`${x.title} ${x.type} ${x.tags.join(' ')}`, q)).slice(0, 6)
         .map((x) => ({ title: x.title, handle: x.handle, url: x.url, price: (x.price / 100).toFixed(2), image: x.featured_image?.src, featured_image: { url: x.featured_image?.src, alt: x.featured_image?.alt }, available: x.available, vendor: x.vendor }));
-      const collections = COLLECTIONS.filter((c) => c.title.toLowerCase().includes(q)).map((c) => ({ title: c.title, url: c.url, handle: c.handle }));
+      const collections = COLLECTIONS.filter((c) => termMatch(c.title, q)).map((c) => ({ title: c.title, url: c.url, handle: c.handle }));
       return sendJson(res, { resources: { results: { products, collections, pages: [], articles: [], queries: q ? [{ text: q, styled_text: q, url: `/search?q=${encodeURIComponent(q)}` }] : [] } } });
     }
     if (req.method === 'POST') { res.writeHead(302, { Location: p.includes('account') ? '/account' : `${p}?posted=1` }); return res.end(); }
