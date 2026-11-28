@@ -4,7 +4,7 @@
   "sections": {
     "announcement": {
       "type": "announcement-bar",
-      "blocks": { "announcement-1": { "type": "announcement", "settings": { "text": "Free delivery on all prepaid orders", "link": "" } } },
+      "blocks": { "announcement-1": { "type": "announcement", "settings": { "text": "Complimentary shipping on prepaid orders", "link": "" } } },
       "block_order": ["announcement-1"],
       "settings": { "uppercase": true, "interval": 5 }
     },

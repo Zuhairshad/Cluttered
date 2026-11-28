@@ -50,7 +50,7 @@
          "url": "/collections/earrings"
         },
         {
-         "title": "Hoops / huggies",
+         "title": "Hoops",
          "url": "/collections/earrings"
         },
         {
@@ -58,11 +58,11 @@
          "url": "/collections/earrings"
         },
         {
-         "title": "Everyday earrings",
+         "title": "Drops",
          "url": "/collections/earrings"
         },
         {
-         "title": "Statement earrings",
+         "title": "Ear cuffs",
          "url": "/collections/earrings"
         }
        ]
@@ -76,7 +76,7 @@
          "url": "/collections/bracelets"
         },
         {
-         "title": "Bangles / cuffs",
+         "title": "Bangles",
          "url": "/collections/bracelets"
         },
         {
@@ -124,11 +124,11 @@
          "url": "/collections/rings"
         },
         {
-         "title": "Bold rings",
+         "title": "Signet rings",
          "url": "/collections/rings"
         },
         {
-         "title": "Dainty rings",
+         "title": "Stacking rings",
          "url": "/collections/rings"
         }
        ]
@@ -337,7 +337,7 @@
        "url": "/collections/earrings"
       },
       {
-       "title": "Hoops / huggies",
+       "title": "Hoops",
        "url": "/collections/earrings"
       },
       {
@@ -345,11 +345,11 @@
        "url": "/collections/earrings"
       },
       {
-       "title": "Everyday earrings",
+       "title": "Drops",
        "url": "/collections/earrings"
       },
       {
-       "title": "Statement earrings",
+       "title": "Ear cuffs",
        "url": "/collections/earrings"
       }
      ]
@@ -363,7 +363,7 @@
        "url": "/collections/bracelets"
       },
       {
-       "title": "Bangles / cuffs",
+       "title": "Bangles",
        "url": "/collections/bracelets"
       },
       {
@@ -411,11 +411,11 @@
        "url": "/collections/rings"
       },
       {
-       "title": "Bold rings",
+       "title": "Signet rings",
        "url": "/collections/rings"
       },
       {
-       "title": "Dainty rings",
+       "title": "Stacking rings",
        "url": "/collections/rings"
       }
      ]
