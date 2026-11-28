@@ -20,7 +20,12 @@
     "loading": "Loading"
   },
   "homepage": {},
-  "sections": {},
+  "sections": {
+    "stores": {
+      "directions": "Get directions",
+      "directions_to": "to {{ name }}"
+    }
+  },
   "discovery": {
     "price": {
       "regular_price": "Regular price",
@@ -171,5 +176,30 @@
     "enter_password": "Enter using password",
     "enter": "Enter",
     "admin_link_html": "Are you the store owner? <a href=\"/admin\" class=\"customer__link\">Log in here</a>"
+  },
+  "contact": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone number",
+    "message": "Message",
+    "send": "Send",
+    "success": "Thanks for contacting us. We'll get back to you as soon as possible."
+  },
+  "blogs": {
+    "empty": "No articles yet.",
+    "article": {
+      "by": "by {{ author }}"
+    },
+    "comments": {
+      "title": {
+        "one": "{{ count }} comment",
+        "other": "{{ count }} comments"
+      },
+      "leave": "Leave a comment",
+      "post": "Post comment",
+      "moderated": "Comments are moderated before they appear.",
+      "success": "Your comment was posted.",
+      "success_moderated": "Your comment was submitted and will appear once approved."
+    }
   }
 }
