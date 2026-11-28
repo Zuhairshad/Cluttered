@@ -1,0 +1,57 @@
+{%- comment -%} Article. Reference article layout UNVERIFIED (not captured); follows the page header + rte conventions. Owner: C1. {%- endcomment -%}
+{{ 'page.css' | asset_url | stylesheet_tag }}
+<article class="page-width" itemscope itemtype="http://schema.org/BlogPosting">
+  <div class="page-header">
+    {% render 'breadcrumb', parent_title: blog.title, parent_url: blog.url, current: article.title %}
+    <h1 class="title-caps" itemprop="headline">{{ article.title | escape }}</h1>
+  </div>
+  <div class="article">
+    <p class="article__meta">
+      {{ article.published_at | time_tag: format: 'date' }}{% if section.settings.show_author %} · {{ 'blogs.article.by' | t: author: article.author }}{% endif %}
+    </p>
+    {%- if article.image and section.settings.show_image -%}
+      <div class="article__image">{% render 'responsive-image', image: article.image, sizes: '(min-width: 800px) 760px, 100vw', widths: '360,540,720,900,1080,1296,1520', loading: 'eager' %}</div>
+    {%- endif -%}
+    <div class="rte" itemprop="articleBody">{{ article.content }}</div>
+
+    {%- if blog.comments_enabled? -%}
+      <div class="article__comments" id="comments">
+        {%- if article.comments_count > 0 -%}
+          <h2 class="content-section__title">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
+          {%- paginate article.comments by 20 -%}
+            {%- for comment in article.comments -%}
+              <div class="article__comment"><div class="rte">{{ comment.content }}</div><p class="text-small text-muted">{{ comment.author }} · {{ comment.created_at | time_tag: format: 'date' }}</p></div>
+            {%- endfor -%}
+            {%- if paginate.pages > 1 -%}{% render 'pagination', paginate: paginate %}{%- endif -%}
+          {%- endpaginate -%}
+        {%- endif -%}
+        {%- form 'new_comment', article -%}
+          <h2 class="content-section__title" style="margin-top:40px">{{ 'blogs.comments.leave' | t }}</h2>
+          {%- if form.posted_successfully? -%}
+            <p class="form-message form-message--success" role="status">{% if blog.moderated? %}{{ 'blogs.comments.success_moderated' | t }}{% else %}{{ 'blogs.comments.success' | t }}{% endif %}</p>
+          {%- elsif form.errors -%}
+            <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
+          {%- endif -%}
+          <div class="contact-form__row">
+            <div class="contact-form__field"><label class="contact-form__label" for="CommentAuthor">{{ 'contact.name' | t }}</label><input class="contact-form__input" id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required autocomplete="name"></div>
+            <div class="contact-form__field"><label class="contact-form__label" for="CommentEmail">{{ 'contact.email' | t }}</label><input class="contact-form__input" id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required autocomplete="email"></div>
+          </div>
+          <div class="contact-form__field"><label class="contact-form__label" for="CommentBody">{{ 'contact.message' | t }}</label><textarea class="contact-form__input" id="CommentBody" name="comment[body]" required>{{ form.body }}</textarea></div>
+          {%- if blog.moderated? -%}<p class="text-small text-muted" style="margin-bottom:15px">{{ 'blogs.comments.moderated' | t }}</p>{%- endif -%}
+          <button type="submit" class="button button--alt button--caps">{{ 'blogs.comments.post' | t }}</button>
+        {%- endform -%}
+      </div>
+    {%- endif -%}
+  </div>
+</article>
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "checkbox", "id": "show_image", "label": "t:sections.main_article.show_image", "default": true },
+    { "type": "checkbox", "id": "show_author", "label": "t:sections.main_blog.show_author", "default": true }
+  ]
+}
+{% endschema %}

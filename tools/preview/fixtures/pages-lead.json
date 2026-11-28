@@ -5,6 +5,24 @@
    "title": "About Atelier",
    "body": "<h1>Our story</h1><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm. Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm. Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><h2>Where it began</h2><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm. Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><h2>Meet the founders</h2><h3>Founder one</h3><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm. Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><h3>Founder two</h3><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm. Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p><p>Placeholder copy for the Stage 1 preview. This paragraph stands in for the merchant's own story text and wraps across several lines at desktop widths to mirror the reference rhythm.</p>",
    "template_suffix": "about"
+  },
+  {
+   "handle": "faqs",
+   "title": "FAQ",
+   "body": "",
+   "template_suffix": "faq"
+  },
+  {
+   "handle": "contact",
+   "title": "Contact",
+   "body": "",
+   "template_suffix": "contact"
+  },
+  {
+   "handle": "our-stores",
+   "title": "Our stores",
+   "body": "",
+   "template_suffix": "stores"
   }
  ]
 }

@@ -1,0 +1,117 @@
+{%- comment -%}
+  Header: split menu around a centred logo (desktop), hamburger + logo + search/cart (≤768).
+  Not sticky (measured). Owner: C2. Reference notes: reference/notes/homepage.md#header
+{%- endcomment -%}
+{{ 'header.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'header.js' | asset_url }}" defer></script>
+{%- liquid
+  assign menu = section.settings.menu
+  assign link_count = menu.links.size
+  assign split_at = link_count | plus: 1 | divided_by: 2
+  if section.settings.split_menu == false
+    assign split_at = link_count
+  endif
+-%}
+<header class="header" data-header>
+  <div class="page-width header__inner">
+    {%- comment -%} Mobile left: hamburger {%- endcomment -%}
+    <div class="header__group header__group--left">
+      <button type="button" class="header__icon header__icon--menu" data-drawer-open="MenuDrawer" aria-controls="MenuDrawer" aria-expanded="false">
+        {% render 'icons', icon: 'menu' %}
+        <span class="visually-hidden">{{ 'homepage.header.open_menu' | t }}</span>
+      </button>
+      <button type="button" class="header__icon header__icon--search header__icon--desktop" data-search-open aria-controls="HeaderSearch" aria-expanded="false">
+        {% render 'icons', icon: 'search' %}
+        <span class="visually-hidden">{{ 'homepage.header.search' | t }}</span>
+      </button>
+      {%- if link_count > 0 -%}
+        <nav class="header__nav" aria-label="{{ 'homepage.header.primary_nav' | t }}">
+          <ul class="header__menu" role="list">
+            {%- for link in menu.links limit: split_at -%}
+              {% render 'header-menu-item', link: link %}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+    </div>
+
+    <div class="header__logo">
+      <a href="{{ routes.root_url }}" class="header__logo-link">
+        {%- if section.settings.logo != blank -%}
+          {%- assign logo_alt = section.settings.logo.alt | default: shop.name -%}
+          <span class="header__logo-image header__logo-image--desktop" style="--logo-width: {{ section.settings.logo_width }}px">
+            {{ section.settings.logo | image_url: width: 600 | image_tag: widths: '200,300,400,600', sizes: '200px', alt: logo_alt, loading: 'eager' }}
+          </span>
+          {%- assign mobile_logo = section.settings.logo_mobile | default: section.settings.logo -%}
+          <span class="header__logo-image header__logo-image--mobile" style="--logo-width: {{ section.settings.logo_width_mobile }}px">
+            {{ mobile_logo | image_url: width: 600 | image_tag: widths: '200,300,400,600', sizes: '200px', alt: logo_alt, loading: 'eager' }}
+          </span>
+        {%- else -%}
+          <span class="header__logo-text">{{ shop.name | escape }}</span>
+        {%- endif -%}
+      </a>
+    </div>
+
+    <div class="header__group header__group--right">
+      {%- if link_count > split_at -%}
+        <nav class="header__nav" aria-label="{{ 'homepage.header.secondary_nav' | t }}">
+          <ul class="header__menu" role="list">
+            {%- for link in menu.links offset: split_at -%}
+              {% render 'header-menu-item', link: link %}
+            {%- endfor -%}
+          </ul>
+        </nav>
+      {%- endif -%}
+      <button type="button" class="header__icon header__icon--search header__icon--mobile" data-search-open aria-controls="HeaderSearch" aria-expanded="false">
+        {% render 'icons', icon: 'search' %}
+        <span class="visually-hidden">{{ 'homepage.header.search' | t }}</span>
+      </button>
+      {%- if shop.customer_accounts_enabled -%}
+        <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="header__icon header__icon--account">
+          {% render 'icons', icon: 'account' %}
+          <span class="visually-hidden">{% if customer %}{{ 'homepage.header.account' | t }}{% else %}{{ 'homepage.header.log_in' | t }}{% endif %}</span>
+        </a>
+      {%- endif -%}
+      <a href="{{ routes.cart_url }}" class="header__icon header__icon--cart" data-cart-toggle>
+        {% render 'icons', icon: 'bag' %}
+        <span class="visually-hidden">{{ 'homepage.header.cart' | t }}</span>
+        <span class="header__cart-count{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-count aria-label="{{ 'homepage.header.cart_count' | t: count: cart.item_count }}">{{ cart.item_count }}</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="header__search" id="HeaderSearch" data-header-search hidden>
+    <form action="{{ routes.search_url }}" method="get" role="search" class="page-width header__search-form">
+      <label for="HeaderSearchInput" class="visually-hidden">{{ 'homepage.header.search' | t }}</label>
+      {% render 'icons', icon: 'search' %}
+      <input type="search" id="HeaderSearchInput" name="q" class="header__search-input" placeholder="{{ 'homepage.header.search_placeholder' | t }}" autocomplete="off" data-predictive-search-input>
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="button" class="header__icon header__search-close" data-search-close>
+        {% render 'icons', icon: 'close' %}
+        <span class="visually-hidden">{{ 'accessibility.close' | t }}</span>
+      </button>
+    </form>
+    <div class="header__search-results" data-predictive-search-results></div>
+  </div>
+</header>
+
+{% render 'menu-drawer', menu: menu, section: section %}
+
+{% schema %}
+{
+  "name": "Header",
+  "class": "section-header",
+  "settings": [
+    { "type": "image_picker", "id": "logo", "label": "Logo" },
+    { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 60, "max": 300, "step": 2, "unit": "px", "default": 120 },
+    { "type": "image_picker", "id": "logo_mobile", "label": "Mobile logo", "info": "Optional. Uses the main logo when empty." },
+    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 220, "step": 2, "unit": "px", "default": 130 },
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Items with child links open a mega menu." },
+    { "type": "checkbox", "id": "split_menu", "label": "Split the menu around the logo", "default": true },
+    { "type": "header", "content": "Mobile menu" },
+    { "type": "url", "id": "social_instagram", "label": "Instagram link" },
+    { "type": "url", "id": "social_facebook", "label": "Facebook link" },
+    { "type": "url", "id": "social_tiktok", "label": "TikTok link" }
+  ]
+}
+{% endschema %}

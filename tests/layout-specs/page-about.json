@@ -101,10 +101,5 @@
         "color"
       ]
     }
-  ],
-  "yAnchor": {
-    "ref": "#MainContent",
-    "local": "#MainContent",
-    "props": []
-  }
+  ]
 }
