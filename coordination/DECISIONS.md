@@ -9,3 +9,4 @@
 - D7 `.page-width` is fluid with 30px gutters at every width (measured at 1920/1440/768/390).
 - D8–D16 (2026-11-28) Phase 0 token rulings: see the table in DESIGN_SYSTEM.md. Principle: measured reference values win over global defaults.
 - D17 (2026-11-28, USER) Scope is jewellery only: earrings, necklaces, rings, bracelets, anklets, charm jewellery. Excluded: sunglasses, phone/hair accessories, bag charms, tasbeeh, whoop charms, other accessories, gift-card product, REFERENCE Man/Kids/Luxe lines. Templates are generic, so there's no per-product or per-collection work: verify each template against a few representative jewellery examples.
+- D18 Roboto Flex is self-hosted (theme/assets/roboto-flex-latin.woff2, OFL, latin subset with wght 300–700) instead of Google Fonts: no render-blocking third-party CSS, and theme check is clean. This replaces D5's Google Fonts loading.

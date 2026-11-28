@@ -63,7 +63,8 @@
       this.thumbs = [...g.querySelectorAll('[data-thumb]')];
       this.dots = [...g.querySelectorAll('[data-dot]')];
       const start = Math.max(0, this.slides.findIndex((s) => s.classList.contains('is-active')));
-      this.index = 0;
+      this.index = -1;
+      this.setActive(start);
       if (start > 0) requestAnimationFrame(() => this.goTo(start, false));
 
       g.addEventListener('click', (e) => {
@@ -101,7 +102,7 @@
     setActive(index) {
       if (index === this.index && this.slides[index]?.classList.contains('is-active')) return;
       this.index = index;
-      this.slides.forEach((s, i) => { s.classList.toggle('is-active', i === index); s.toggleAttribute('inert', i !== index && window.matchMedia('(min-width: 769px)').matches); });
+      this.slides.forEach((s, i) => { s.classList.toggle('is-active', i === index); s.toggleAttribute('inert', i !== index); }); // off-screen slides out of the Tab order (swipe still works)
       for (const list of [this.thumbs, this.dots]) list.forEach((el, i) => {
         el.classList.toggle('is-active', i === index);
         if (i === index) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current');
@@ -165,7 +166,9 @@
         d.close();
         window.Theme?.unlockScroll?.();
         this.goTo(i, false);
-        this.zoomTrigger?.focus?.({ preventScroll: true });
+        // the gallery now shows the image closed on; its zoom button is the only non-inert one
+        const back = this.zoomTrigger?.closest?.('[inert]') || !this.zoomTrigger?.isConnected ? this.slides[i]?.querySelector('[data-zoom-open]') : this.zoomTrigger;
+        back?.focus?.({ preventScroll: true });
       }, reduced() ? 0 : 250);
     }
 

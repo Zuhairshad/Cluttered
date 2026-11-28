@@ -9,8 +9,8 @@
   assign form_id = 'ProductForm-' | append: section_id
   assign context = context | default: 'pdp'
   if variant == blank
-    assign unselected_option = product.options.first
-    assign button_label = 'products.product.choose_option' | t: option: unselected_option | downcase
+    assign unselected_option = product.options.first | downcase
+    assign button_label = 'products.product.choose_option' | t: option: unselected_option
     assign button_disabled = true
   elsif variant.available
     assign button_label = 'products.product.add_to_cart' | t

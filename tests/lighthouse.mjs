@@ -12,7 +12,7 @@ import { QA_DIR, parseArgs, slug } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
 const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9400').replace(/\/$/, '');
-const paths = args.paths ? String(args.paths).split(',') : ['/', '/collections/all', '/collections/bed-sheets', '/products/quilted-bed-sheet-set-king', '/products/duvet-comfort-pillow-pack-of-2', '/pages/fabric/cotton-satin', '/pages/fabric-guide', '/blogs/journal'];
+const paths = args.paths ? String(args.paths).split(',') : ['/', '/collections/all', '/products/halo-hoops', '/products/stacking-band', '/cart', '/search?q=ring', '/pages/about'];
 const forms = args.only ? [String(args.only)] : ['mobile', 'desktop'];
 const outDir = path.join(QA_DIR, 'lighthouse'); fs.mkdirSync(outDir, { recursive: true });
 const cached = fs.existsSync('/Users/shad/.npm/_npx') ? fs.readdirSync('/Users/shad/.npm/_npx').map((d) => path.join('/Users/shad/.npm/_npx', d, 'node_modules/.bin/lighthouse')).find(fs.existsSync) : null;

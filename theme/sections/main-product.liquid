@@ -130,7 +130,7 @@
     <div class="pdp__sticky" aria-hidden="true" data-pdp-only data-sticky-atc>
       <button type="button" class="pdp__sticky-button" tabindex="-1" data-sticky-button{% unless current_variant.available %} disabled{% endunless %}>
         <span data-sticky-text>
-          {%- if current_variant == blank -%}{{ 'products.product.choose_option' | t: option: product.options.first | downcase }}
+          {%- if current_variant == blank -%}{%- assign first_option = product.options.first | downcase -%}{{ 'products.product.choose_option' | t: option: first_option }}
           {%- elsif current_variant.available -%}{{ 'products.product.add_to_cart' | t }}
           {%- else -%}{{ 'products.product.sold_out' | t }}{%- endif -%}
         </span>
