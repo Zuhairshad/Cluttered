@@ -17,7 +17,19 @@
       "nav_text": "Navigation and footer text",
       "border_soft": "Soft borders",
       "accent_text": "Text on accent",
-      "highlight": "Highlight"
+      "highlight": "Highlight",
+      "text_shell": "Menu and drawer text",
+      "text_shell_info": "Mega menu, mobile menu and cart drawer text.",
+      "border_faint": "Faint borders",
+      "input_border": "Input borders",
+      "background_image": "Image background",
+      "background_panel": "Panel background",
+      "footer_background": "Footer background",
+      "button_alt": "Secondary button",
+      "button_alt_info": "Quick view, Buy it now, checkout on the cart page, pagination arrows.",
+      "button_alt_text": "Secondary button text",
+      "disabled_background": "Disabled button background",
+      "disabled_text": "Disabled button text"
     },
     "typography": {
       "name": "Typography",
