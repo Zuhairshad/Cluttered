@@ -1,4 +1,4 @@
-/* Global base styles and type scale. Owner: Claude 1 (lead). Tokens: coordination/DESIGN_SYSTEM.md.
+/* Global base styles and type scale. Owner: C1 (lead). Tokens: coordination/DESIGN_SYSTEM.md.
    Breakpoints (reference, Impulse-derived): mobile ≤768, desktop ≥769; nav sub-breakpoints 960 / 1050 / 1140. */
 :root {
   /* Type scale measured on the reference (desktop / ≤768 where different). */
@@ -94,7 +94,7 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 .breadcrumb__divider { padding-inline: 1px; }
 @media (min-width: 769px) { .breadcrumb { margin-bottom: 10px; } }
 
-/* Page header (main-page, blog): breadcrumb + caps title. Measured on /pages/about-reference:
+/* Page header (main-page, blog): breadcrumb + caps title. Measured on the reference about page:
    padding 40/40 ≤768 and 75/0 desktop; breadcrumb pulled up 25px; title margin-bottom 30 ≤768 / 50 desktop. */
 .page-header { padding-block: 40px; text-align: center; }
 .page-header .breadcrumb { margin-top: -25px; }

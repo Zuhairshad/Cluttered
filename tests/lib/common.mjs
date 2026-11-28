@@ -1,5 +1,5 @@
 /**
- * Shared helpers for the QA scripts. Owner: Claude 1 (lead).
+ * Shared helpers for the QA scripts. Owner: C1 (lead).
  * Reference captures: <repo>/reference/screenshots/<class>/ (+ reference/geometry/*.json)
  * Local captures, diffs, reports: <repo>/qa/ (gitignored). Override with QA_DIR.
  */
