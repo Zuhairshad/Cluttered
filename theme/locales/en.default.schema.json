@@ -125,7 +125,8 @@
       "name": "FAQ",
       "heading": "Heading",
       "question": "Question",
-      "answer": "Answer"
+      "answer": "Answer",
+      "heading_level": "Heading level"
     },
     "rich_text": {
       "name": "Rich text",

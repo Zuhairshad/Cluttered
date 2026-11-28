@@ -2,7 +2,11 @@
 {{ 'page.css' | asset_url | stylesheet_tag }}
 <div class="page-width content-section faq" data-faq>
   {%- if section.settings.heading != blank -%}
-    <h2 class="content-section__title faq__title">{{ section.settings.heading | escape }}</h2>
+    {%- if section.settings.heading_level == 'h1' -%}
+      <h1 class="content-section__title faq__title">{{ section.settings.heading | escape }}</h1>
+    {%- else -%}
+      <h2 class="content-section__title faq__title">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
   {%- endif -%}
   {%- for block in section.blocks -%}
     <div class="faq__item" {{ block.shopify_attributes }}>
@@ -24,7 +28,10 @@
   "name": "t:sections.faq.name",
   "tag": "section",
   "class": "section",
-  "settings": [ { "type": "text", "id": "heading", "label": "t:sections.faq.heading", "default": "Frequently asked questions" } ],
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.faq.heading", "default": "Frequently asked questions" },
+    { "type": "select", "id": "heading_level", "label": "t:sections.faq.heading_level", "default": "h2", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] }
+  ],
   "blocks": [
     { "type": "question", "name": "t:sections.faq.question", "settings": [
       { "type": "text", "id": "question", "label": "t:sections.faq.question", "default": "Question" },

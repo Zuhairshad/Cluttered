@@ -1,16 +1,76 @@
 {
   "sections": {
-    "faq": { "type": "faq", "settings": { "heading": "Frequently asked questions" },
-      "blocks": {
-        "q1": { "type": "question", "settings": { "question": "How long does delivery take?", "answer": "<p>Placeholder answer about delivery times.</p>" } },
-        "q2": { "type": "question", "settings": { "question": "Can I pay online?", "answer": "<p>Placeholder answer about payment methods.</p>" } },
-        "q3": { "type": "question", "settings": { "question": "How do I place an order?", "answer": "<p>Placeholder answer about ordering.</p>" } },
-        "q4": { "type": "question", "settings": { "question": "Do you offer refunds or exchanges?", "answer": "<p>Placeholder answer about returns.</p>" } },
-        "q5": { "type": "question", "settings": { "question": "How do I care for my jewellery?", "answer": "<p>Placeholder answer about care.</p>" } },
-        "q6": { "type": "question", "settings": { "question": "Can I send a gift directly to someone?", "answer": "<p>Placeholder answer about gifting.</p>" } }
+    "faq": {
+      "type": "faq",
+      "settings": {
+        "heading": "Frequently asked questions",
+        "heading_level": "h1"
       },
-      "block_order": ["q1", "q2", "q3", "q4", "q5", "q6"] },
-    "policy": { "type": "rich-text", "settings": { "heading": "Privacy policy", "heading_level": "h2", "alignment": "left", "text": "<p>Placeholder policy text. Replace it with your own privacy policy summary or link to the full policy page.</p>" } }
+      "blocks": {
+        "q1": {
+          "type": "question",
+          "settings": {
+            "question": "How long does delivery take?",
+            "answer": "<p>Placeholder answer about delivery times.</p>"
+          }
+        },
+        "q2": {
+          "type": "question",
+          "settings": {
+            "question": "Can I pay online?",
+            "answer": "<p>Placeholder answer about payment methods.</p>"
+          }
+        },
+        "q3": {
+          "type": "question",
+          "settings": {
+            "question": "How do I place an order?",
+            "answer": "<p>Placeholder answer about ordering.</p>"
+          }
+        },
+        "q4": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer refunds or exchanges?",
+            "answer": "<p>Placeholder answer about returns.</p>"
+          }
+        },
+        "q5": {
+          "type": "question",
+          "settings": {
+            "question": "How do I care for my jewellery?",
+            "answer": "<p>Placeholder answer about care.</p>"
+          }
+        },
+        "q6": {
+          "type": "question",
+          "settings": {
+            "question": "Can I send a gift directly to someone?",
+            "answer": "<p>Placeholder answer about gifting.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "q1",
+        "q2",
+        "q3",
+        "q4",
+        "q5",
+        "q6"
+      ]
+    },
+    "policy": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Privacy policy",
+        "heading_level": "h2",
+        "alignment": "left",
+        "text": "<p>Placeholder policy text. Replace it with your own privacy policy summary or link to the full policy page.</p>"
+      }
+    }
   },
-  "order": ["faq", "policy"]
+  "order": [
+    "faq",
+    "policy"
+  ]
 }
