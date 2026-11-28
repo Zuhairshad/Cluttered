@@ -19,7 +19,9 @@ All numbers are measured on the local LiquidJS preview (`npm run preview`, port 
 
 ## Visual fidelity
 `tests/build-report.mjs` → `qa/report/index.html`: 13 templates × 1440/390, reference left / ours right, with pixel diff overlays.
-Similarity (image areas masked) is 90.5–98.6%. Ink similarity (non-background pixels only, much stricter) is 2–66%, and it's dominated by content differences by design (product names, copy, photography, catalogue size: 28 placeholder products vs 532, so collections are much shorter).
+Reference captures taken at 2× DPR are scaled to CSS pixels before comparing (an earlier run compared 2× vs 1× at 390 and was invalid; corrected).
+Similarity (image areas masked) is 90.5–98.6% (1440: 91.3–98.6%, 390: 90.5–96.9%). Ink similarity (non-background pixels only, much stricter) is 2–66%, and it's dominated by content differences by design (product names, copy, photography, catalogue size: 28 placeholder products vs 532, so collections and search are much shorter).
+Best static pages at 1440: stores 98.6%, 404 98.4%, PDP 98.3%, contact 98.2%, blog 97.7%, home 97.6%.
 Structural fidelity is checked with live `compare-layout` specs (bounding boxes + computed type/spacing/colour per component):
 - **Pixel-exact boxes or within 1–4px:** about, stores, 404 (390 fully, 1440 except a 4px card-title offset), FAQ, contact, header and both footers, PDP gallery and meta, cart drawer, card/collection (47/48 rows across 8 viewports).
 - **Known, documented gaps:** search page (C2R1–R7 assigned to C3); mobile SEND button 12px narrower (B7); PDP at exactly 390 (the reference shrinks its main image only at that width, so not replicated).
@@ -34,4 +36,4 @@ The 98% structural similarity target is met on comparable static regions (header
 - Lighthouse on Shopify's CDN (the preview has no compression or HTTP/2).
 
 ## Open items
-See `BUG_TRACKER.md`. At time of writing: C3 search-page fixes (C2R1–R7) + list-collections template; C4 de-duplicating "Popular picks" onto `product-grid`; B7 minor.
+See `BUG_TRACKER.md`. At time of writing: C3 search-page fixes (C2R1–R7) + list-collections template; B7 minor.
