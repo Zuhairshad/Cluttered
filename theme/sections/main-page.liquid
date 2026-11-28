@@ -1,7 +1,23 @@
-<div class="page-width main-page">
-  <h1 class="main-page__title">{{ page.title | escape }}</h1>
-  <div class="main-page__content rte">{{ page.content }}</div>
+{%- comment -%} Page header (breadcrumb + caps title) and, optionally, the page content. Owner: C1. {%- endcomment -%}
+<div class="page-width page-header">
+  {%- if section.settings.show_breadcrumb -%}{% render 'breadcrumb', current: page.title %}{%- endif -%}
+  <h1 class="title-caps">{{ page.title | escape }}</h1>
 </div>
+{%- if section.settings.show_content and page.content != blank -%}
+  <div class="page-width{% if section.settings.content_width == 'narrow' %} page-width--narrow{% endif %} main-page__content">
+    <div class="rte">{{ page.content }}</div>
+  </div>
+{%- endif -%}
 {% schema %}
-{ "name": "t:sections.main_page.name", "tag": "section", "class": "section" }
+{
+  "name": "t:sections.main_page.name",
+  "tag": "section",
+  "class": "section section--main-page",
+  "settings": [
+    { "type": "checkbox", "id": "show_breadcrumb", "label": "t:sections.main_page.show_breadcrumb", "default": true },
+    { "type": "checkbox", "id": "show_content", "label": "t:sections.main_page.show_content", "info": "t:sections.main_page.show_content_info", "default": true },
+    { "type": "select", "id": "content_width", "label": "t:sections.main_page.content_width", "default": "narrow",
+      "options": [ { "value": "narrow", "label": "t:sections.main_page.narrow" }, { "value": "full", "label": "t:sections.main_page.full" } ] }
+  ]
+}
 {% endschema %}

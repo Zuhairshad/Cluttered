@@ -1,0 +1,9 @@
+/* Content pages: image-with-rich-text, FAQ, stores, contact, blog. Owner: C1. */
+.image-rich-text { display: grid; gap: 22px; }
+.image-rich-text__media img, .image-rich-text__media svg { width: 100%; height: auto; }
+@media (min-width: 769px) {
+  /* Reference grid: columns are thirds of (width + 22px) minus the 22px gutter → 445 / 913 at 1440. */
+  .image-rich-text { grid-template-columns: calc((100% + 22px) / 3 - 22px) minmax(0, 1fr); align-items: start; }
+  .image-rich-text--half { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .image-rich-text--reverse .image-rich-text__media { order: 2; }
+}

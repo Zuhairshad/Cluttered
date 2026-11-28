@@ -57,7 +57,13 @@
   },
   "sections": {
     "main_page": {
-      "name": "Page"
+      "name": "Page",
+      "show_breadcrumb": "Show breadcrumb",
+      "show_content": "Show page content",
+      "show_content_info": "Turn off when another section on this template shows the page content.",
+      "content_width": "Content width",
+      "narrow": "Narrow",
+      "full": "Full"
     },
     "main_404": {
       "name": "404 page"
@@ -98,6 +104,22 @@
     "main_password": {
       "name": "Password page",
       "heading": "Heading"
+    },
+    "image_with_rich_text": {
+      "name": "Image with rich text",
+      "image": "Image",
+      "image_width": "Image width",
+      "third": "One third",
+      "half": "Half",
+      "image_position": "Image position",
+      "left": "Left",
+      "right": "Right",
+      "heading": "Heading",
+      "content": "Content",
+      "use_page_content": "Use page content",
+      "use_page_content_info": "On page templates, shows the page's own content instead of the text above.",
+      "padding_top": "Top padding",
+      "padding_bottom": "Bottom padding"
     }
   }
 }
