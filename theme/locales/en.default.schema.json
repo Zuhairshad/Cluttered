@@ -502,6 +502,10 @@
         },
         "button_link": {
           "label": "Button link"
+        },
+        "extra_height": {
+          "label": "Extra height",
+          "info": "Added to the standard hero height on every screen size."
         }
       },
       "presets": {

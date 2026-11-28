@@ -16,7 +16,8 @@
         "overlay_opacity": 35,
         "heading": "The Atelier Edit.",
         "button_label": "Explore the new pieces",
-        "button_link": "/collections/new-arrivals"
+        "button_link": "/collections/new-arrivals",
+        "extra_height": 100
       }
     },
     "category-grid": {
