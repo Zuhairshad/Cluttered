@@ -1,0 +1,53 @@
+# Theme Editor guide
+
+How a merchant changes the storefront without touching code. Everything below is in **Online Store → Themes → Customize**.
+
+## Theme settings (gear icon)
+| Group | What it controls |
+|---|---|
+| Colors | Page/soft/panel/footer backgrounds, body text (`#241B1D`), menu and drawer text, headings, muted text, borders, accent (announcement bar, primary buttons), secondary "slate" button (quick view, Buy it now, cart checkout), disabled button, sale price, highlight. |
+| Typography | Heading font (default Bodoni Moda), body font (default Roboto), and "Use Roboto Flex for body text" (bundled, on by default). |
+| Layout | Maximum page width and side padding for desktop and mobile. |
+| Brand | Favicon. |
+| Cart | Drawer or page. |
+
+## Header group (every page)
+- **Announcement bar**: add one block per message. They rotate on an interval (seconds). Each has optional uppercase text and a link.
+- **Header**: logo image and width (desktop and mobile), menu (choose a navigation menu; split around the logo when "Split menu" is on), social links for the mobile drawer. The mega menu comes from second-level and third-level links in the chosen menu.
+
+## Footer group
+- **Footer (editorial)**: shown on the homepage by default ("Show on" setting). Blocks: brand (logo, tagline, link, newsletter), menu columns.
+- **Footer (standard)**: shown on every other page by default. Blocks: newsletter + social, customer-care menu, menu columns (one column per top-level link of the chosen menu, children listed below).
+- In the editor, a footer hidden on the current template still renders faded so it stays selectable.
+
+## Homepage (templates/index.json)
+Sections can be added, removed and reordered:
+- **Category bar**: a menu of category links under the header.
+- **Hero banner**: desktop and mobile images, focal point, overlay opacity, heading, button label and link.
+- **Category grid / Category row**: blocks per category (collection, image, title, link label, style).
+- **Featured collection**: heading, link label, collection, product count.
+- **Collection showcase**: paired editorial image + product rows ("chapters"). Blocks set the collection, image, heading and link label.
+- **Info strip**: delivery/payment lines with optional links.
+- **Rich text**, **Image with rich text**, **Product grid** and **FAQ** can also be added on any page template.
+
+## Collections, search and product
+- **Collection page**: products per page, sort visibility, optional filtering (Shopify Search & Discovery filters, sidebar or drawer; off by default, as on the reference), and collection description.
+- **Search page**: filters (sidebar on desktop, drawer on mobile) come from Search & Discovery.
+- **Product page (main-product)**: block order (title, price, variant picker, buy buttons, sales points, description, accordions such as delivery/care, share). Gallery image ratio is portrait 2:3 (default) or natural. Accordion content can use dynamic sources (product metafields such as `custom.care`).
+- **Product recommendations**: Shopify's related products plus "Recently viewed".
+- **Quick view** uses the `product.quick-view` template, so edit its blocks there.
+
+## Content pages
+Create a page in **Online Store → Pages**, then choose its template:
+- `page` (default): breadcrumb, caps title, page content.
+- `page.about`: header plus image-with-rich-text that can show the page's own content ("Use page content").
+- `page.faq`: FAQ accordion (one block per question) plus rich text.
+- `page.contact`: centred rich text plus the contact form (submissions go to the store email).
+- `page.stores`: store locations (one block per store: image, name, address lines, directions link).
+
+## 404 and cart
+- **404**: message, then a Product grid ("Popular picks", choose a collection).
+- **Cart**: cart drawer settings (discount field) in the overlay group, the cart page, and recently viewed / popular picks below it.
+
+## Menus to create in Navigation
+`main-menu` (with nested mega-menu columns), `footer-shop` (footer link columns), `customer-care`, and the category bar menu. All menus are jewellery-only by default.
