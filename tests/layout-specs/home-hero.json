@@ -1,0 +1,65 @@
+{
+  "name": "home-hero",
+  "refUrl": "https://reference.example/",
+  "localPath": "/",
+  "yAnchor": {
+    "ref": "#MainContent",
+    "local": "#MainContent"
+  },
+  "pairs": [
+    {
+      "label": "category bar",
+      "ref": ".nh-category-nav",
+      "local": ".category-nav",
+      "props": [
+        "borderTopColor",
+        "borderBottomColor"
+      ],
+      "tolerance": 2
+    },
+    {
+      "label": "category bar link",
+      "ref": ".nh-category-nav a",
+      "local": ".category-nav__link",
+      "props": [
+        "fontSize",
+        "color",
+        "height"
+      ],
+      "tolerance": 2
+    },
+    {
+      "label": "hero (height is +100px by design: extra_height 100, user decision)",
+      "ref": ".nh-campaign",
+      "local": ".hero",
+      "props": [],
+      "tolerance": 2
+    },
+    {
+      "label": "hero h1 (y +50px desktop / +100px ≤767 by design: centred in, or bottom-anchored to, the taller hero)",
+      "ref": ".nh-campaign-message h1",
+      "local": ".hero__heading",
+      "props": [
+        "fontSize",
+        "lineHeight",
+        "letterSpacing",
+        "color",
+        "marginBottom"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "hero button (y +50px desktop / +100px ≤767 by design: centred in, or bottom-anchored to, the taller hero)",
+      "ref": ".nh-campaign-message a",
+      "local": ".hero__button",
+      "props": [
+        "fontSize",
+        "letterSpacing",
+        "paddingLeft",
+        "backgroundColor",
+        "borderTopColor"
+      ],
+      "tolerance": 3
+    }
+  ]
+}
