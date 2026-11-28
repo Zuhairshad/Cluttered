@@ -29,7 +29,7 @@
   <div class="page-width pdp__wrap">
     <div class="pdp__grid">
       <div class="pdp__media">
-        {% render 'product-gallery', product: product, variant: current_variant, section_id: section.id, enable_zoom: section.settings.enable_zoom %}
+        {% render 'product-gallery', product: product, variant: current_variant, section_id: section.id, enable_zoom: section.settings.enable_zoom, ratio: section.settings.gallery_ratio %}
       </div>
 
       <div class="pdp__info">
@@ -162,6 +162,10 @@
     { "type": "select", "id": "preselect", "label": "t:sections.main_product.settings.preselect.label", "info": "t:sections.main_product.settings.preselect.info", "default": "first_if_available", "options": [
       { "value": "first_if_available", "label": "t:sections.main_product.settings.preselect.first_if_available" },
       { "value": "first_available", "label": "t:sections.main_product.settings.preselect.first_available" }
+    ] },
+    { "type": "select", "id": "gallery_ratio", "label": "t:sections.main_product.settings.gallery_ratio.label", "info": "t:sections.main_product.settings.gallery_ratio.info", "default": "portrait", "options": [
+      { "value": "portrait", "label": "t:sections.main_product.settings.gallery_ratio.portrait" },
+      { "value": "natural", "label": "t:sections.main_product.settings.gallery_ratio.natural" }
     ] },
     { "type": "checkbox", "id": "enable_zoom", "label": "t:sections.main_product.settings.enable_zoom", "default": true },
     { "type": "checkbox", "id": "enable_sticky_atc", "label": "t:sections.main_product.settings.enable_sticky_atc", "info": "t:sections.main_product.settings.enable_sticky_atc_info", "default": true },

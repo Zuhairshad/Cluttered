@@ -80,7 +80,8 @@
         "preselect": "first_if_available",
         "enable_zoom": false,
         "enable_sticky_atc": false,
-        "update_url": false
+        "update_url": false,
+        "gallery_ratio": "portrait"
       }
     }
   },

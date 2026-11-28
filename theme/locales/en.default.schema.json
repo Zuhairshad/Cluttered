@@ -178,7 +178,13 @@
         "enable_zoom": "Enable image zoom",
         "enable_sticky_atc": "Show sticky add-to-cart bar on mobile",
         "enable_sticky_atc_info": "Appears after the main button scrolls out of view.",
-        "update_url": "Update the URL when a variant is selected"
+        "update_url": "Update the URL when a variant is selected",
+        "gallery_ratio": {
+          "label": "Gallery image ratio",
+          "info": "Portrait shows every image in a 2:3 frame (the reference look) regardless of the photo's shape.",
+          "portrait": "Portrait (2:3)",
+          "natural": "Natural (first image)"
+        }
       },
       "blocks": {
         "price": {
@@ -231,7 +237,12 @@
         "heading": "Heading",
         "products_to_show": "Products to show",
         "show_recently_viewed": "Show recently viewed products",
-        "recently_viewed_heading": "Recently viewed heading"
+        "recently_viewed_heading": "Recently viewed heading",
+        "collection_header": "Products from a collection",
+        "collection": "Collection",
+        "collection_info": "Shown below recently viewed, e.g. \"Popular picks\" on the cart page.",
+        "collection_heading": "Collection heading",
+        "collection_link_label": "View all label"
       }
     },
     "cart_drawer": {

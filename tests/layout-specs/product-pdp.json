@@ -4,13 +4,13 @@
   "localPath": "/products/lune-studs",
   "yAnchor": {
     "ref": ".product__main-photos",
-    "local": ".pdp-gallery__main"
+    "local": ".pdp-gallery__viewport"
   },
   "pairs": [
     {
       "label": "gallery main image",
       "ref": ".product__main-photos",
-      "local": ".pdp-gallery__main",
+      "local": ".pdp-gallery__viewport",
       "props": [
         "display"
       ],

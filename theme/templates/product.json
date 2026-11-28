@@ -3,15 +3,52 @@
     "main": {
       "type": "main-product",
       "blocks": {
-        "price": { "type": "price" },
-        "divider": { "type": "divider" },
-        "variant_picker": { "type": "variant_picker" },
-        "buy_buttons": { "type": "buy_buttons", "settings": { "show_buy_now": true } },
-        "sales_point_1": { "type": "sales_point", "settings": { "icon": "truck", "text": "Delivered in 2 to 5 business days across the country" } },
-        "sales_point_2": { "type": "sales_point", "settings": { "icon": "check", "text": "Cash on delivery available on eligible orders" } },
-        "sales_point_3": { "type": "sales_point", "settings": { "icon": "gift", "text": "Free shipping on prepaid orders and orders above the threshold" } },
-        "sales_point_4": { "type": "sales_point", "settings": { "icon": "heart", "text": "Try pieces on at our partner stores before you buy" } },
-        "description": { "type": "description" },
+        "price": {
+          "type": "price"
+        },
+        "divider": {
+          "type": "divider"
+        },
+        "variant_picker": {
+          "type": "variant_picker"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_buy_now": true
+          }
+        },
+        "sales_point_1": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "truck",
+            "text": "Delivered in 2 to 5 business days across the country"
+          }
+        },
+        "sales_point_2": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "check",
+            "text": "Cash on delivery available on eligible orders"
+          }
+        },
+        "sales_point_3": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "gift",
+            "text": "Free shipping on prepaid orders and orders above the threshold"
+          }
+        },
+        "sales_point_4": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "heart",
+            "text": "Try pieces on at our partner stores before you buy"
+          }
+        },
+        "description": {
+          "type": "description"
+        },
         "tab_delivery": {
           "type": "collapsible_tab",
           "settings": {
@@ -28,15 +65,44 @@
             "metafield": "custom.care"
           }
         },
-        "share": { "type": "share" }
+        "share": {
+          "type": "share"
+        }
       },
-      "block_order": ["price", "divider", "variant_picker", "buy_buttons", "sales_point_1", "sales_point_2", "sales_point_3", "sales_point_4", "description", "tab_delivery", "tab_care", "share"],
-      "settings": { "preselect": "first_if_available", "enable_zoom": true, "enable_sticky_atc": true, "update_url": true }
+      "block_order": [
+        "price",
+        "divider",
+        "variant_picker",
+        "buy_buttons",
+        "sales_point_1",
+        "sales_point_2",
+        "sales_point_3",
+        "sales_point_4",
+        "description",
+        "tab_delivery",
+        "tab_care",
+        "share"
+      ],
+      "settings": {
+        "preselect": "first_if_available",
+        "enable_zoom": true,
+        "enable_sticky_atc": true,
+        "update_url": true,
+        "gallery_ratio": "portrait"
+      }
     },
     "recommendations": {
       "type": "product-recommendations",
-      "settings": { "heading": "You may also like", "products_to_show": 4, "show_recently_viewed": true, "recently_viewed_heading": "Recently viewed" }
+      "settings": {
+        "heading": "You may also like",
+        "products_to_show": 4,
+        "show_recently_viewed": true,
+        "recently_viewed_heading": "Recently viewed"
+      }
     }
   },
-  "order": ["main", "recommendations"]
+  "order": [
+    "main",
+    "recommendations"
+  ]
 }

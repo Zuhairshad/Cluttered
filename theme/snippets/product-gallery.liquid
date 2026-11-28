@@ -1,5 +1,6 @@
 {%- comment -%}
-  Product gallery. Owner: C4. Params: product (required), variant, section_id, enable_zoom (default true).
+  Product gallery. Owner: C4. Params: product (required), variant, section_id, enable_zoom (default true),
+  ratio: 'portrait' (default; 2:3 frame, images contained, as on the reference) | 'natural' (first image's own ratio).
   Desktop (≥769): vertical thumbs (80px) left of the main slider; the main image is capped at ~69vh (reference measurement).
   Mobile: full-width scroll-snap slider with dots. One track serves both; product.js drives thumbs, dots and zoom.
 {%- endcomment -%}
@@ -7,12 +8,15 @@
   assign media_list = product.media
   assign media_count = media_list.size
   assign active_media = variant.featured_media | default: product.featured_media
-  assign ratio = product.featured_media.aspect_ratio | default: 0.6667
-  if ratio > 1.5 or ratio < 0.4
-    assign ratio = 0.6667
+  assign frame_ratio = 0.6667
+  if ratio == 'natural'
+    assign frame_ratio = product.featured_media.aspect_ratio | default: 0.6667
+    if frame_ratio > 1.5 or frame_ratio < 0.4
+      assign frame_ratio = 0.6667
+    endif
   endif
 -%}
-<div class="pdp-gallery{% if media_count > 1 %} pdp-gallery--multiple{% endif %}" style="--media-ratio: {{ ratio }};" data-gallery>
+<div class="pdp-gallery pdp-gallery--{{ ratio | default: 'portrait' }}{% if media_count > 1 %} pdp-gallery--multiple{% endif %}" style="--media-ratio: {{ frame_ratio }};" data-gallery>
   {%- if media_count > 1 -%}
     <div class="pdp-gallery__thumbs" data-thumbs>
       {%- for media in media_list -%}
