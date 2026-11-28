@@ -7,25 +7,53 @@
   const reducedMotion = () => window.Theme?.prefersReducedMotion?.() ?? false;
   const announce = (id) => document.dispatchEvent(new CustomEvent('overlay:open', { detail: { id } }));
 
-  /* ---- Mega menu: CSS opens on :hover / :focus-within; JS mirrors aria-expanded and closes on Escape ---- */
+  /* ---- Mega menu: CSS opens on :hover / :focus-within; JS mirrors aria-expanded, closes on Escape and makes
+     click/tap on the trigger toggle instead of navigating (the reference trigger never navigates). ---- */
   const initMega = (root) => {
-    root.querySelectorAll('[data-mega]').forEach((item) => {
+    const items = [...root.querySelectorAll('[data-mega]')];
+    items.forEach((item) => {
       const trigger = item.querySelector('.header__menu-link');
+      let suppressFocusOpen = false;
+      let pointerType = 'mouse';
+      let openAtPointerDown = false;
+      const isOpen = () => item.classList.contains('is-open') && !item.classList.contains('is-closed');
       const set = (open) => {
         trigger.setAttribute('aria-expanded', String(open));
         item.classList.toggle('is-open', open);
-        if (open) item.classList.remove('is-closed');
+        item.classList.toggle('is-closed', !open);
+        if (open) items.forEach((other) => { if (other !== item && other.classList.contains('is-open')) other.dispatchEvent(new CustomEvent('mega:close')); });
       };
-      item.addEventListener('mouseenter', () => set(true));
-      item.addEventListener('mouseleave', () => { set(false); item.classList.remove('is-closed'); });
-      item.addEventListener('focusin', () => set(true));
-      item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) set(false); });
-      item.addEventListener('keydown', (e) => {
-        if (e.key !== 'Escape') return;
+      item.addEventListener('mega:close', () => set(false));
+      item.addEventListener('mouseenter', () => { if (pointerType === 'mouse') set(true); });
+      item.addEventListener('mouseleave', () => {
+        if (pointerType !== 'mouse') return;
         set(false);
-        item.classList.add('is-closed');
+        item.classList.remove('is-closed');
+      });
+      item.addEventListener('focusin', () => {
+        if (suppressFocusOpen) { suppressFocusOpen = false; return; }
+        if (pointerType === 'mouse') set(true);
+      });
+      item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) set(false); });
+      trigger.addEventListener('pointerdown', (e) => { pointerType = e.pointerType || 'mouse'; openAtPointerDown = isOpen(); });
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        if (pointerType === 'mouse' && e.detail !== 0) { set(true); return; }
+        /* Touch / pen tap, or keyboard Enter (detail 0): toggle. */
+        set(e.detail === 0 ? !isOpen() : !openAtPointerDown);
+        pointerType = 'mouse';
+      });
+      item.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape' || !isOpen()) return;
+        e.stopPropagation();
+        set(false);
+        suppressFocusOpen = true;
         trigger.focus();
       });
+    });
+    /* A tap or click outside closes any open menu. */
+    document.addEventListener('click', (e) => {
+      items.forEach((item) => { if (!item.contains(e.target) && item.classList.contains('is-open')) item.dispatchEvent(new CustomEvent('mega:close')); });
     });
   };
 
