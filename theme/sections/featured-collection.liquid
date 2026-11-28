@@ -20,7 +20,7 @@
       <a href="{{ collection.url | default: routes.all_products_collection_url }}" class="home-link">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
     {%- endif -%}
   </div>
-  <ul class="featured__list home-products" id="{{ list_id }}" role="list" data-featured-track tabindex="-1">
+  <ul class="featured__list" id="{{ list_id }}" role="list" data-featured-track tabindex="-1">
     {%- if collection != blank and collection.products.size > 0 -%}
       {%- for product in collection.products limit: limit -%}
         <li class="featured__item">
@@ -57,7 +57,7 @@
       "type": "text",
       "id": "link_label",
       "label": "t:sections.featured_collection.settings.link_label.label",
-      "default": "Shop the edit"
+      "default": "Shop all"
     },
     {
       "type": "collection",

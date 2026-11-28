@@ -394,7 +394,8 @@
   }
   if (!customElements.get('product-recommendations')) customElements.define('product-recommendations', ProductRecommendations);
 
-  /* Recently viewed: handles from localStorage → /products/<handle>.js → light cards using C3's card classes. */
+  /* Recently viewed: handles from localStorage → /products/<handle>.js → light cards using C3's card classes. Hidden until there is
+     history (reference: theme.RecentlyViewed adds .hide when the list is empty). */
   class RecentlyViewed extends HTMLElement {
     async connectedCallback() {
       if (this.dataset.loaded) return;

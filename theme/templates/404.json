@@ -1,1 +1,7 @@
-{ "sections": { "main": { "type": "main-404", "settings": {} } }, "order": ["main"] }
+{
+  "sections": {
+    "main": { "type": "main-404", "settings": {} },
+    "picks": { "type": "product-grid", "settings": { "heading": "Popular picks", "collection": "new-arrivals", "limit": 4, "show_view_all": true } }
+  },
+  "order": ["main", "picks"]
+}

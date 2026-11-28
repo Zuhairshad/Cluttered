@@ -29,7 +29,7 @@
   <div class="page-width pdp__wrap">
     <div class="pdp__grid">
       <div class="pdp__media">
-        {% render 'product-gallery', product: product, variant: current_variant, section_id: section.id, enable_zoom: section.settings.enable_zoom %}
+        {% render 'product-gallery', product: product, variant: current_variant, section_id: section.id, enable_zoom: section.settings.enable_zoom, ratio: section.settings.gallery_ratio %}
       </div>
 
       <div class="pdp__info">
@@ -163,6 +163,10 @@
       { "value": "first_if_available", "label": "t:sections.main_product.settings.preselect.first_if_available" },
       { "value": "first_available", "label": "t:sections.main_product.settings.preselect.first_available" }
     ] },
+    { "type": "select", "id": "gallery_ratio", "label": "t:sections.main_product.settings.gallery_ratio.label", "info": "t:sections.main_product.settings.gallery_ratio.info", "default": "portrait", "options": [
+      { "value": "portrait", "label": "t:sections.main_product.settings.gallery_ratio.portrait" },
+      { "value": "natural", "label": "t:sections.main_product.settings.gallery_ratio.natural" }
+    ] },
     { "type": "checkbox", "id": "enable_zoom", "label": "t:sections.main_product.settings.enable_zoom", "default": true },
     { "type": "checkbox", "id": "enable_sticky_atc", "label": "t:sections.main_product.settings.enable_sticky_atc", "info": "t:sections.main_product.settings.enable_sticky_atc_info", "default": true },
     { "type": "checkbox", "id": "update_url", "label": "t:sections.main_product.settings.update_url", "default": true }
@@ -181,11 +185,11 @@
         { "value": "gift", "label": "t:sections.main_product.blocks.sales_point.settings.icon_gift" },
         { "value": "heart", "label": "t:sections.main_product.blocks.sales_point.settings.icon_heart" }
       ] },
-      { "type": "text", "id": "text", "label": "t:sections.main_product.blocks.sales_point.settings.text", "default": "Fast delivery nationwide" }
+      { "type": "text", "id": "text", "label": "t:sections.main_product.blocks.sales_point.settings.text", "default": "Placeholder: sales point" }
     ] },
     { "type": "description", "name": "t:sections.main_product.blocks.description.name", "limit": 1 },
     { "type": "collapsible_tab", "name": "t:sections.main_product.blocks.collapsible_tab.name", "settings": [
-      { "type": "text", "id": "heading", "label": "t:sections.main_product.blocks.collapsible_tab.settings.heading", "default": "Delivery and returns" },
+      { "type": "text", "id": "heading", "label": "t:sections.main_product.blocks.collapsible_tab.settings.heading", "default": "Shipping and returns" },
       { "type": "richtext", "id": "content", "label": "t:sections.main_product.blocks.collapsible_tab.settings.content", "info": "t:sections.main_product.blocks.collapsible_tab.settings.content_info" },
       { "type": "text", "id": "metafield", "label": "t:sections.main_product.blocks.collapsible_tab.settings.metafield", "info": "t:sections.main_product.blocks.collapsible_tab.settings.metafield_info", "placeholder": "custom.care" }
     ] },

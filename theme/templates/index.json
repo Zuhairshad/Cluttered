@@ -15,8 +15,9 @@
         "focal_mobile": "50% 45%",
         "overlay_opacity": 35,
         "heading": "The Atelier Edit.",
-        "button_label": "Discover new arrivals",
-        "button_link": "/collections/new-arrivals"
+        "button_label": "Explore the new pieces",
+        "button_link": "/collections/new-arrivals",
+        "extra_height": 100
       }
     },
     "category-grid": {
@@ -31,7 +32,7 @@
           "settings": {
             "collection": "earrings",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-earrings.webp"
           }
         },
@@ -40,7 +41,7 @@
           "settings": {
             "collection": "necklaces",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-necklaces.webp"
           }
         },
@@ -49,7 +50,7 @@
           "settings": {
             "collection": "rings",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-rings.webp"
           }
         },
@@ -58,7 +59,7 @@
           "settings": {
             "collection": "bracelets",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-bracelets.webp"
           }
         }
@@ -74,7 +75,7 @@
       "type": "featured-collection",
       "settings": {
         "heading": "New arrivals",
-        "link_label": "Shop the edit",
+        "link_label": "Shop all",
         "collection": "new-arrivals",
         "limit": 6
       }
@@ -231,21 +232,21 @@
         "info-1": {
           "type": "item",
           "settings": {
-            "text": "Cash on delivery available",
+            "text": "Pay on delivery",
             "link": "/pages/faq"
           }
         },
         "info-2": {
           "type": "item",
           "settings": {
-            "text": "Nationwide delivery",
+            "text": "Shipping across the country",
             "link": "/pages/shipping"
           }
         },
         "info-3": {
           "type": "item",
           "settings": {
-            "text": "Delivery in 2–7 business days after confirmation",
+            "text": "Dispatched within a week of your order",
             "link": "/pages/shipping"
           }
         }

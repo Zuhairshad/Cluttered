@@ -24,7 +24,7 @@
         </span>
         <h2 class="showcase__title">{{ block.settings.heading_prefix | escape }} {{ name | escape }}</h2>
       </a>
-      <ul class="showcase__products home-products" role="list">
+      <ul class="showcase__products" role="list">
         {%- if collection != blank and collection.products.size > 0 -%}
           {%- for product in collection.products limit: 4 -%}
             <li>{% render 'product-card', product: product, loading: 'lazy', sizes: '(min-width: 1160px) 267px, (min-width: 768px) 23vw, 46vw', show_quick_add: false, show_quick_view: false, show_swatches: false, style: 'editorial' %}</li>

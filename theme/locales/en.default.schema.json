@@ -178,7 +178,13 @@
         "enable_zoom": "Enable image zoom",
         "enable_sticky_atc": "Show sticky add-to-cart bar on mobile",
         "enable_sticky_atc_info": "Appears after the main button scrolls out of view.",
-        "update_url": "Update the URL when a variant is selected"
+        "update_url": "Update the URL when a variant is selected",
+        "gallery_ratio": {
+          "label": "Gallery image ratio",
+          "info": "Portrait shows every image in a 2:3 frame (the reference look) regardless of the photo's shape.",
+          "portrait": "Portrait (2:3)",
+          "natural": "Natural (first image)"
+        }
       },
       "blocks": {
         "price": {
@@ -496,6 +502,10 @@
         },
         "button_link": {
           "label": "Button link"
+        },
+        "extra_height": {
+          "label": "Extra height",
+          "info": "Added to the standard hero height on every screen size."
         }
       },
       "presets": {
@@ -632,6 +642,13 @@
     },
     "quick_view": {
       "name": "Quick view"
+    },
+    "product_grid": {
+      "name": "Product grid",
+      "heading": "Heading",
+      "collection": "Collection",
+      "limit": "Products to show",
+      "show_view_all": "Show \"View all\" button"
     },
     "main_list_collections": {
       "name": "Collections list",

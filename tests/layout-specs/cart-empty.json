@@ -1,0 +1,66 @@
+{
+  "name": "cart-empty",
+  "refUrl": "https://reference.example/cart",
+  "localPath": "/cart",
+  "yAnchor": {
+    "ref": "#MainContent h1",
+    "local": "#MainContent h1"
+  },
+  "pairs": [
+    {
+      "label": "cart title",
+      "ref": "#MainContent h1",
+      "local": "#MainContent h1",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform"
+      ]
+    },
+    {
+      "label": "continue shopping",
+      "ref": "#MainContent a[href*='/collections/all']",
+      "local": "#MainContent .cart-page__continue",
+      "props": [
+        "fontSize"
+      ]
+    },
+    {
+      "label": "picks title",
+      "ref": "#MainContent h2.section-header__title",
+      "local": "#MainContent .product-grid-section__title",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform"
+      ]
+    },
+    {
+      "label": "view all",
+      "ref": "#MainContent a.btn--secondary",
+      "local": "#MainContent .product-grid-section .button-outline",
+      "props": [
+        "fontSize",
+        "letterSpacing"
+      ]
+    },
+    {
+      "label": "first card image box",
+      "ref": "#MainContent .grid-product .grid__image-ratio",
+      "local": "#MainContent .product-grid-section .card__media",
+      "props": [
+        "display"
+      ]
+    },
+    {
+      "label": "first card title",
+      "ref": "#MainContent .grid-product__title",
+      "local": "#MainContent .product-grid-section .card__title",
+      "props": [
+        "fontSize"
+      ]
+    }
+  ]
+}

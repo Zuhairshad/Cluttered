@@ -1,4 +1,4 @@
-/* Shared helpers. Owner: Claude 1 (lead). Contracts: coordination/COMPONENT_CONTRACTS.md */
+/* Shared helpers. Owner: C1 (lead). Contracts: coordination/COMPONENT_CONTRACTS.md */
 (() => {
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   let trapped = null;

@@ -1,0 +1,78 @@
+[
+  {
+    "handle": "earrings",
+    "title": "Earrings",
+    "products": [
+      "halo-hoops",
+      "lune-studs",
+      "drop-pearl-earrings",
+      "twist-huggies",
+      "petal-studs",
+      "orbit-drops",
+      "mini-hoops",
+      "starlit-ear-cuff"
+    ]
+  },
+  {
+    "handle": "necklaces",
+    "title": "Necklaces",
+    "products": [
+      "solitaire-pendant",
+      "herringbone-chain",
+      "pearl-choker",
+      "initial-necklace",
+      "layered-chain",
+      "coin-pendant"
+    ]
+  },
+  {
+    "handle": "rings",
+    "title": "Rings",
+    "products": [
+      "stacking-band",
+      "signet-ring",
+      "halo-ring",
+      "twisted-band",
+      "open-pearl-ring",
+      "dome-ring"
+    ]
+  },
+  {
+    "handle": "bracelets",
+    "title": "Bracelets",
+    "products": [
+      "tennis-bracelet",
+      "cuff-bangle",
+      "paperclip-bracelet",
+      "charm-bracelet",
+      "bead-bracelet"
+    ]
+  },
+  {
+    "handle": "sets",
+    "title": "Sets",
+    "products": [
+      "bridal-set",
+      "everyday-set",
+      "pearl-gift-set"
+    ]
+  },
+  {
+    "handle": "new-arrivals",
+    "title": "New Arrivals",
+    "products": [
+      "halo-hoops",
+      "lune-studs",
+      "drop-pearl-earrings",
+      "twist-huggies",
+      "petal-studs",
+      "orbit-drops",
+      "mini-hoops",
+      "starlit-ear-cuff",
+      "solitaire-pendant",
+      "herringbone-chain",
+      "pearl-choker",
+      "initial-necklace"
+    ]
+  }
+]

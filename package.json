@@ -8,7 +8,8 @@
     "catalogue": "node tools/make-catalogue.mjs",
     "preview": "node tools/preview/server.mjs",
     "check": "shopify theme check --path theme --fail-level error",
-    "package": "cd theme && zip -qr ../qa/theme.zip . -x '.*'"
+    "package": "cd theme && zip -qr ../qa/theme.zip . -x '.*'",
+    "mock:csv": "node tools/export-shopify-csv.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",

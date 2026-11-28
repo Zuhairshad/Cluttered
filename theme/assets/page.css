@@ -94,3 +94,33 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
 .article__image { margin-bottom: 30px; }
 .article__comments { margin-top: 50px; }
 .article__comment { padding: 20px 0; border-bottom: 1px solid var(--color-border); }
+
+/* Product grid section (404 "Popular picks", empty cart). ≤768: horizontal scroller inside the 30px gutter,
+   136px cards on a 152px pitch starting at x46 (measured at 390); ≥769: 4-column grid. */
+.product-grid-section { padding-inline: 30px; }
+@media (max-width: 768px) {
+  .product-grid-section__grid.collection__grid { display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; padding-left: 16px; }
+  .product-grid-section__grid::-webkit-scrollbar { display: none; }
+  .product-grid-section__grid > .collection__item { flex: 0 0 136px; }
+}
+.product-grid-section__header { text-align: center; margin-bottom: 30px; }
+.product-grid-section__title { margin-bottom: 0; text-align: center; }
+@media (min-width: 769px) {
+  .product-grid-section { padding-inline: 24px 28px; }
+  .product-grid-section__header { margin: 0 2px 50px 6px; } /* header on the 30px page gutter (x30 w1380 at 1440), grid on 24/28 */
+}
+/* Outlined caps button (reference .btn--secondary): 12px/400/.3em, 8px 14px, 1px border, 35px tall. */
+.button-outline {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 35px; margin-top: 15px; padding: 8px 14px;
+  border: 1px solid var(--color-border); background: transparent; color: var(--color-text-shell);
+  font-size: 12px; line-height: 1.42; font-weight: 400; letter-spacing: 0.3em; text-transform: uppercase;
+}
+
+/* 404: title 155px below the header at 1440 (75px section + Impulse page padding). */
+.page-404 { padding-top: 120px; text-align: center; }
+/* ≤768 the reference leaves 110px between the 404 link and "Popular picks" (75px from 769px, the content-section default). */
+@media (max-width: 768px) { .template-404 .product-grid-section { padding-top: 108px; } }
+@media (min-width: 769px) { .page-404 { padding-top: 155px; } }
+.page-404__text { margin: 10px 0; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); }
+.page-404__link { font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); text-decoration: underline; text-underline-offset: 3px; }
+.product-grid-section .card__info { padding-inline: 0; }

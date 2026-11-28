@@ -81,10 +81,10 @@
 @media (max-width: 768px) { .qty { height: 28px; } .qty__input, .cart-discount__input { font-size: 16px; } }
 
 /* ------------------------------------------------------------ cart page */
-.cart-page { display: block; padding-top: 75px; padding-bottom: 30px; color: var(--color-text-shell); font-size: 12px; font-weight: 300; letter-spacing: 0.05em; }
+.cart-page { display: block; padding-top: 75px; padding-bottom: 45px; color: var(--color-text-shell); font-size: 12px; font-weight: 300; letter-spacing: 0.05em; }
 .cart-page__header { text-align: center; margin-bottom: 65px; }
 .cart-page__title { margin-bottom: 11px; }
-.cart-page__empty { margin-bottom: 15px; }
+.cart-page__empty { margin-bottom: 6px; }
 .cart-page__continue { text-decoration: underline; text-underline-offset: 3px; }
 .cart-page__grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: 100px; align-items: start; }
 .cart-page__items { list-style: none; margin: 0; padding: 0; }
@@ -101,7 +101,7 @@
 .cart-page__checkout { margin-top: 15px; min-height: 42px; font-size: 13px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; }
 .cart-page__note { margin-top: 18px; font-size: 10.2px; text-align: center; }
 .cart-page__error { margin-bottom: 12px; color: var(--color-accent); }
-.cart-page__inner.is-empty .cart-page__header { padding: 100px 0 120px; margin: 0; }
+.cart-page__inner.is-empty .cart-page__header { padding: 80px 0 0; margin: 0; }
 @media (max-width: 768px) {
   .cart-page { padding-top: 40px; }
   .cart-page__header { margin-bottom: 40px; }
@@ -109,5 +109,11 @@
   .cart-item--page { grid-template-columns: 150px minmax(0, 1fr); }
   .cart-page__summary { padding: 20px; }
   .cart-page__checkout { min-height: 36px; font-size: 11px; }
-  .cart-page__inner.is-empty .cart-page__header { padding: 100px 0 80px; }
+  .cart-page__inner.is-empty .cart-page__header { padding: 80px 0 0; }
 }
+
+/* Empty cart spacing (measured vs the settled reference, recently viewed hidden): Popular picks title 151px (1440) /
+   183px (390) below the CART title. With history, the recently viewed rule sits 45px under "Continue shopping". */
+.cart-page:has(> .cart-page__inner.is-empty) { padding-bottom: 0; }
+body:has(.cart-page__inner.is-empty) .pdp-recs > .pdp-recs__recent:first-child .pdp-recs__rule { margin-top: 45px; }
+@media (max-width: 768px) { .cart-page:has(> .cart-page__inner.is-empty) { padding-bottom: 72px; } }

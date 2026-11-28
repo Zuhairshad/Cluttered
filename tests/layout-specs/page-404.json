@@ -1,0 +1,13 @@
+{
+  "name": "page-404",
+  "refUrl": "https://reference.example/pages/this-does-not-exist-xyz",
+  "localPath": "/this-does-not-exist-xyz",
+  "pairs": [
+    { "label": "404 title", "ref": "#MainContent h1", "local": "#MainContent h1", "props": ["y", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform"] },
+    { "label": "404 text", "ref": "#MainContent h1 + p", "local": "#MainContent .page-404__text", "props": ["y", "fontSize", "fontWeight", "letterSpacing"] },
+    { "label": "picks title", "ref": "#MainContent h2.section-header__title", "local": "#MainContent .product-grid-section__title", "props": ["y", "fontSize", "fontWeight", "letterSpacing", "textTransform"] },
+    { "label": "view all", "ref": "#MainContent a.btn--secondary", "local": "#MainContent .button-outline", "props": ["x", "y", "width", "height", "fontSize", "letterSpacing", "paddingTop", "paddingLeft", "borderTopColor"] },
+    { "label": "first card image box", "ref": "#MainContent .grid-product .grid__image-ratio", "local": "#MainContent .product-grid-section .card__media", "props": ["x", "y", "width"] },
+    { "label": "first card title", "ref": "#MainContent .grid-product__title", "local": "#MainContent .product-grid-section .card__title", "props": ["fontSize", "fontWeight", "color"] }
+  ]
+}

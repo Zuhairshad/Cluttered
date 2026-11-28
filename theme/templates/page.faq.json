@@ -10,43 +10,43 @@
         "q1": {
           "type": "question",
           "settings": {
-            "question": "How long does delivery take?",
-            "answer": "<p>Placeholder answer about delivery times.</p>"
+            "question": "Where do you deliver?",
+            "answer": "<p>Placeholder answer: list the regions you ship to and typical delivery times.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Can I pay online?",
-            "answer": "<p>Placeholder answer about payment methods.</p>"
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>Placeholder answer: describe your card, wallet and cash-on-delivery options.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "How do I place an order?",
-            "answer": "<p>Placeholder answer about ordering.</p>"
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>Placeholder answer: explain how and until when orders can be changed.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "Do you offer refunds or exchanges?",
-            "answer": "<p>Placeholder answer about returns.</p>"
+            "question": "What is your returns policy?",
+            "answer": "<p>Placeholder answer: summarise your returns and exchange terms.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "How do I care for my jewellery?",
-            "answer": "<p>Placeholder answer about care.</p>"
+            "question": "How should I store my jewellery?",
+            "answer": "<p>Placeholder answer: share storage and cleaning tips for each finish.</p>"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
-            "question": "Can I send a gift directly to someone?",
-            "answer": "<p>Placeholder answer about gifting.</p>"
+            "question": "Do you offer gift wrapping?",
+            "answer": "<p>Placeholder answer: describe gift wrapping and gift messages.</p>"
           }
         }
       },
@@ -62,7 +62,7 @@
     "policy": {
       "type": "rich-text",
       "settings": {
-        "heading": "Privacy policy",
+        "heading": "Privacy",
         "heading_level": "h2",
         "alignment": "left",
         "text": "<p>Placeholder policy text. Replace it with your own privacy policy summary or link to the full policy page.</p>"
