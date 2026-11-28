@@ -1,0 +1,100 @@
+{%- comment -%}
+  Cart drawer (overlay group). Owner: C4. Contract: cart events in coordination/COMPONENT_CONTRACTS.md.
+  Reference: right drawer 450px (350 ≤768), translateX .25s cubic-bezier(.165,.84,.44,1), light overlay, unit prices,
+  <details> discount field that hands the code to checkout (GET /checkout?discount=CODE — Shopify validates it there),
+  subtotal, tax note, 42px checkout in the nav colour. No order notes. Re-rendered through the Section Rendering API.
+{%- endcomment -%}
+{{ 'cart.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'cart.js' | asset_url }}" defer></script>
+
+<cart-drawer
+  class="cart-drawer"
+  data-section-id="{{ section.id }}"
+  data-error-message="{{ 'cart.error' | t | escape }}"
+  data-updated-message="{{ 'cart.updated' | t | escape }}"
+  data-cart-drawer
+>
+  <div class="cart-drawer__overlay" data-cart-close></div>
+  <div class="cart-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="CartDrawerTitle-{{ section.id }}" tabindex="-1" data-cart-panel>
+    <div class="cart-drawer__inner{% if cart.item_count == 0 %} is-empty{% endif %}" data-cart-root data-count="{{ cart.item_count }}">
+      <div class="cart-drawer__header">
+        <h2 class="title-caps cart-drawer__title" id="CartDrawerTitle-{{ section.id }}">{{ 'cart.title' | t }}</h2>
+        <button type="button" class="cart-drawer__close" data-cart-close aria-label="{{ 'cart.close' | t }}">{% render 'icons', icon: 'close' %}</button>
+      </div>
+
+      <form class="cart-drawer__form" action="{{ routes.cart_url }}" method="post" id="CartDrawerForm-{{ section.id }}" novalidate>
+        <div class="cart-drawer__body" data-cart-scroll>
+          {%- if cart.item_count > 0 -%}
+            <ul class="cart-drawer__items" role="list">
+              {%- for item in cart.items -%}
+                {% render 'cart-line-item', item: item, context: 'drawer' %}
+              {%- endfor -%}
+            </ul>
+          {%- else -%}
+            <p class="cart-drawer__empty">{{ 'cart.empty' | t }}</p>
+          {%- endif -%}
+        </div>
+
+        {%- if cart.item_count > 0 -%}
+          <div class="cart-drawer__footer">
+            <p class="cart-drawer__error" role="alert" hidden data-cart-error></p>
+            {%- if cart.cart_level_discount_applications.size > 0 -%}
+              <div class="cart-drawer__row cart-drawer__discounts">
+                <span>{{ 'cart.discounts' | t }}</span>
+                <ul role="list">
+                  {%- for discount in cart.cart_level_discount_applications -%}
+                    <li>{{ discount.title | escape }} (−{{ discount.total_allocated_amount | money }})</li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            {%- if section.settings.show_discount -%}
+              <details class="cart-discount">
+                <summary class="cart-discount__toggle"><span>{{ 'cart.discount_toggle' | t }}</span>{% render 'icons', icon: 'chevron-down', class: 'cart-discount__icon' %}</summary>
+                <div class="cart-discount__body">
+                  <label class="visually-hidden" for="CartDiscountInput-{{ section.id }}">{{ 'cart.discount_label' | t }}</label>
+                  <div class="cart-discount__group">
+                    <input
+                      class="cart-discount__input"
+                      type="text"
+                      id="CartDiscountInput-{{ section.id }}"
+                      name="discount"
+                      form="CartDiscount-{{ section.id }}"
+                      placeholder="{{ 'cart.discount_placeholder' | t }}"
+                      autocomplete="off"
+                      autocapitalize="characters"
+                      spellcheck="false"
+                      required
+                    >
+                    <button type="submit" form="CartDiscount-{{ section.id }}" class="button button--secondary cart-discount__apply">{{ 'cart.discount_apply' | t }}</button>
+                  </div>
+                  <p class="cart-discount__help">{{ 'cart.discount_help' | t }}</p>
+                </div>
+              </details>
+            {%- endif -%}
+            <div class="cart-drawer__row cart-drawer__subtotal">
+              <span class="cart-drawer__subtotal-label">{{ 'cart.subtotal' | t }}</span>
+              <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+            </div>
+            <p class="cart-drawer__note">{{ 'cart.taxes_note' | t }}</p>
+            <button type="submit" name="checkout" class="button button--full cart-drawer__checkout">{{ 'cart.checkout' | t }}</button>
+          </div>
+        {%- endif -%}
+      </form>
+      {%- comment -%} Discount hand-off: Shopify applies and validates the code at checkout. Kept outside the cart form (no nested forms). {%- endcomment -%}
+      <form id="CartDiscount-{{ section.id }}" action="{{ routes.root_url }}checkout" method="get" hidden></form>
+    </div>
+  </div>
+  <span class="visually-hidden" aria-live="polite" data-cart-status></span>
+</cart-drawer>
+
+{% schema %}
+{
+  "name": "t:sections.cart_drawer.name",
+  "class": "section section--cart-drawer",
+  "settings": [
+    { "type": "checkbox", "id": "show_discount", "label": "t:sections.cart_drawer.settings.show_discount", "info": "t:sections.cart_drawer.settings.discount_info", "default": true }
+  ],
+  "enabled_on": { "groups": ["custom.overlay"] }
+}
+{% endschema %}

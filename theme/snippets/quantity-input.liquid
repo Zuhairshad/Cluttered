@@ -1,0 +1,24 @@
+{%- comment -%}
+  Quantity stepper. Owner: C4. Params: item (cart line item, required), id_prefix.
+  Bordered box (80×26 drawer / 80×32 page) with − and + over a centred number input; cart.js handles changes.
+{%- endcomment -%}
+<div class="qty" data-qty>
+  <button type="button" class="qty__button qty__button--minus" data-qty-minus aria-label="{{ 'cart.decrease' | t: title: item.product.title | escape }}">
+    {%- render 'icons', icon: 'minus' -%}
+  </button>
+  <input
+    class="qty__input"
+    type="number"
+    inputmode="numeric"
+    id="{{ id_prefix }}Qty-{{ item.index }}"
+    name="updates[]"
+    value="{{ item.quantity }}"
+    min="0"
+    {% if item.variant.inventory_management == 'shopify' and item.variant.inventory_policy == 'deny' and item.variant.inventory_quantity > 0 %}max="{{ item.variant.inventory_quantity }}"{% endif %}
+    aria-label="{{ 'cart.quantity_for' | t: title: item.product.title | escape }}"
+    data-qty-input
+  >
+  <button type="button" class="qty__button qty__button--plus" data-qty-plus aria-label="{{ 'cart.increase' | t: title: item.product.title | escape }}">
+    {%- render 'icons', icon: 'plus' -%}
+  </button>
+</div>

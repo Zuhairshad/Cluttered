@@ -1,10 +1,25 @@
 # Agent 4 status
 
-- Current task:
+- Current task: PDP + cart drawer + cart page READY TO MERGE (stage1/commerce @ HEAD). Waiting on lead review.
 - Completed:
-- Files modified:
-- Dependencies:
+  - Phase 0 reference: `reference/notes/commerce.md` (main checkout).
+  - PDP: `sections/main-product.liquid` (blocks: price, divider, variant picker, buy buttons, sales points, description, collapsible tabs with metafield fallback, share; mobile sticky ATC), `snippets/{product-gallery,variant-picker,product-form}.liquid`, `assets/product.{css,js}`, `templates/product.json`.
+  - Quick view: `templates/product.quick-view.json` (`layout: false`). The contract is recorded in COMPONENT_CONTRACTS.md, and C3 has been told.
+  - Recommendations + recently viewed: `sections/product-recommendations.liquid` (also on the cart template).
+  - Cart drawer: `sections/cart-drawer.liquid` (overlay-group entry), `snippets/{cart-line-item,quantity-input}.liquid`, `assets/cart.{css,js}`.
+  - Cart page: `sections/main-cart.liquid`, `templates/cart.json`.
+- Files modified: the above, plus `locales/en.default*.json` (products.*, cart.*, sections.main_product/product_recommendations/cart_drawer/main_cart), `tools/preview/fixtures/commerce.json`, `tests/commerce-{pdp,cart}.mjs`, `tests/states/commerce-pdp.mjs`, `tests/layout-specs/product-pdp.json`.
+- Dependencies: C2 header must render `[data-cart-toggle]` on the cart link and `[data-cart-count]` for the count. cart.js sets the text and `data-count`; C2 styles the dot. C3 quick view uses `?view=quick-view`.
 - Outstanding issues:
-- Tests performed:
-- Screenshot comparison results:
-- Next task:
+  - The Buy it now button (`{{ form | payment_button }}`) renders nothing in the LiquidJS preview, so local PDP captures are 60px shorter below the ATC than the reference. Styled for Shopify, but UNVERIFIED there.
+  - Checkout hand-off and discount validation are BLOCKED without a dev store. The discount field only submits GET /checkout?discount=CODE and never shows success itself.
+  - The cart page "Popular picks" grid is not built (C2/C3 featured-collection section; the lead can add it to cart.json).
+  - The a11y heading-order (moderate) finding on the PDP comes from the catalogue description's h3, not theme markup.
+- Tests performed: `tests/commerce-pdp.mjs` (33 checks, 1440+390), `tests/commerce-cart.mjs` (41 checks: drawer at 1440+390, plus cart page), all passing with C2's header merged. theme check: 0 offenses in C4 files. test-responsive 32/32 (PDP ×3, cart, 8 viewports). test-a11y: 0 serious/critical.
+- Screenshot comparison results (masked media; footer differs until B5):
+  - product-instock: 1440 98.03% / ink 53.02%; 768 95.85% / ink 21.88%; 390 93.75% / ink 15.4%
+  - product-soldout: 1440 97.94% / ink 51.35%; 390 93.49% / ink 14.62%
+  - product-variants: 1440 98.3% / ink 56.99%; 390 92.01% / ink 12.75% (reference = whoop charms, now out of scope)
+  - compare-layout (tests/layout-specs/product-pdp.json, anchored on the gallery top): 1440 breadcrumb/title/divider/ATC match exactly (x and y). The gallery is centred on the same axis, and its width differs only because the placeholder images are 4:5 vs the reference's 2:3. Sales point and lower are −60px = Buy it now, which the preview doesn't render. 390: every meta element is +79px = the same image-height difference, so internal spacing matches.
+  - The drawer-open, accordion-open and zoom-open states were compared visually against the reference captures and match.
+- Next task: lead review fixes; remaining UNVERIFIED reference items (swipe frames, spinner, 422 styling) once the lead wants them.

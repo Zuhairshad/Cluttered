@@ -1,0 +1,151 @@
+{
+  "name": "product-pdp",
+  "refUrl": "https://reference.example/products/harper-ring",
+  "localPath": "/products/lune-studs",
+  "yAnchor": {
+    "ref": ".product__main-photos",
+    "local": ".pdp-gallery__main"
+  },
+  "pairs": [
+    {
+      "label": "gallery main image",
+      "ref": ".product__main-photos",
+      "local": ".pdp-gallery__main",
+      "props": [
+        "display"
+      ],
+      "tolerance": 4
+    },
+    {
+      "label": "thumb column",
+      "ref": ".product__thumbs",
+      "local": ".pdp-gallery__thumbs",
+      "props": [
+        "display"
+      ],
+      "tolerance": 4
+    },
+    {
+      "label": "first thumb",
+      "ref": ".product__thumb-item .product__thumb",
+      "local": ".pdp-gallery__thumb",
+      "props": [
+        "display"
+      ],
+      "tolerance": 4
+    },
+    {
+      "label": "breadcrumb",
+      "ref": ".product-single__meta .breadcrumb",
+      "local": ".pdp__breadcrumb .breadcrumb",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform",
+        "lineHeight",
+        "color"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "title",
+      "ref": ".product-single__title",
+      "local": ".pdp__title",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform",
+        "lineHeight",
+        "color"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "price",
+      "ref": ".product-single__meta .product__price",
+      "local": ".pdp__price .price",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform",
+        "lineHeight",
+        "color"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "divider",
+      "ref": ".product-single__meta hr",
+      "local": ".pdp__divider",
+      "props": [
+        "display"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "add to cart",
+      "ref": ".product-single__form .add-to-cart",
+      "local": "[data-add-button]",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "color",
+        "backgroundColor",
+        "borderTopWidth",
+        "borderTopColor"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "first sales point",
+      "ref": ".sales-point",
+      "local": ".pdp__sales-point",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "description",
+      "ref": ".product-single__meta .rte",
+      "local": ".pdp__description",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "lineHeight"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "tab trigger",
+      "ref": ".product-block--tab .collapsible-trigger-btn",
+      "local": ".pdp__tab-trigger",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform"
+      ],
+      "tolerance": 3
+    },
+    {
+      "label": "recommendations heading",
+      "ref": "product-recommendations .section-header__title",
+      "local": ".pdp-recs__heading",
+      "props": [
+        "fontSize",
+        "fontWeight",
+        "letterSpacing",
+        "textTransform"
+      ],
+      "tolerance": 3
+    }
+  ]
+}
