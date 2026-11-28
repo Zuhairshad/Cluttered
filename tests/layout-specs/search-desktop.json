@@ -1,0 +1,17 @@
+{
+  "name": "search-desktop",
+  "refUrl": "https://reference.example/search?q=ring",
+  "localPath": "/search?q=ring",
+  "pairs": [
+    { "label": "breadcrumb", "ref": ".breadcrumb", "local": ".breadcrumb", "props": ["fontSize", "letterSpacing"], "tolerance": 2 },
+    { "label": "title", "ref": ".section-header__title", "local": ".collection__title", "props": ["fontSize", "fontWeight", "letterSpacing", "textTransform"], "tolerance": 2 },
+    { "label": "search field", "ref": "main .search__input-wrap", "local": ".search-page__field", "props": [], "tolerance": 2 },
+    { "label": "search input", "ref": "main .search__input", "local": ".search-page__input", "props": ["fontSize", "paddingLeft", "borderTopColor"], "tolerance": 2 },
+    { "label": "sidebar", "ref": ".grid__item--sidebar .collection-sidebar", "local": ".collection__sidebar .facets", "props": [], "tolerance": 3 },
+    { "label": "first filter trigger", "ref": ".collection-sidebar .collapsible-trigger", "local": ".collection__sidebar .facets__trigger", "props": ["fontSize", "fontWeight", "letterSpacing", "textTransform"], "tolerance": 2 },
+    { "label": "results count", "ref": ".collection-filter__item--count", "local": "[data-results-count]", "props": ["fontSize"], "tolerance": 3 },
+    { "label": "sort", "ref": "select#SortBy", "local": ".collection__sort select", "props": ["fontSize", "paddingLeft"], "tolerance": 2 },
+    { "label": "first card image", "ref": ".grid-product .grid__image-ratio", "local": ".product-card .card__media", "props": [], "tolerance": 2 },
+    { "label": "first card title", "ref": ".grid-product__title", "local": ".product-card .card__title", "props": ["fontSize", "fontWeight"], "tolerance": 2 }
+  ]
+}
