@@ -764,7 +764,7 @@ function resolveRoute(url) {
     const results = q ? PRODUCTS.filter((x) => termMatch(`${x.title} ${x.type} ${x.tags.join(' ')} ${x.description}`, q)) : [];
     // Search filters reuse the collection facet builder (Shopify serves search.filters the same way via Search & Discovery).
     const faceted = applyFacets({ products: results, default_sort_by: 'relevance' }, url);
-    const search = { performed: !!q, terms: q, results: faceted.products, results_count: faceted.products.length, types: ['product'], filters: faceted.filters, sort_options: SORT_OPTIONS(), sort_by: url.searchParams.get('sort_by') || 'relevance', default_sort_by: 'relevance' };
+    const search = { performed: !!q, terms: q, results: faceted.products, results_count: faceted.products.length, types: ['product'], filters: faceted.filters, sort_options: [{ value: 'relevance', name: 'Relevance' }, ...SORT_OPTIONS().filter((o) => o.value !== 'manual')], sort_by: url.searchParams.get('sort_by') || 'relevance', default_sort_by: 'relevance' };
     return { name: 'search', ...tplFor('search'), page_type: 'search', title: q ? `Search: ${q}` : 'Search', vars: { search } };
   }
   const account = { '/account': 'account', '/account/login': 'login', '/account/register': 'register', '/account/addresses': 'addresses', '/account/activate': 'activate_account', '/account/reset': 'reset_password' }[p];
