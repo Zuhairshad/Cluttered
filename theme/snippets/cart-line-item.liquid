@@ -3,11 +3,17 @@
   Reference: 100px image, title 15px, options line, qty stepper, UNIT price on the right (not the line total).
   The drawer has no remove link (minus to 0 removes); the cart page shows "Remove" under the stepper.
 {%- endcomment -%}
-{%- assign context = context | default: 'drawer' -%}
+{%- liquid
+  assign context = context | default: 'drawer'
+  assign img_loading = 'lazy'
+  if context == 'page' and item.index <= 2
+    assign img_loading = 'eager'
+  endif
+-%}
 <li class="cart-item cart-item--{{ context }}" data-cart-item data-key="{{ item.key }}" data-index="{{ item.index }}">
   <a class="cart-item__media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
     {%- if item.image -%}
-      {{ item.image | image_url: width: 300 | image_tag: loading: 'lazy', widths: '100,200,300', sizes: '100px', alt: '', class: 'cart-item__image' }}
+      {{ item.image | image_url: width: 300 | image_tag: loading: img_loading, widths: '100,200,300', sizes: '100px', alt: '', class: 'cart-item__image' }}
     {%- else -%}
       {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
     {%- endif -%}
