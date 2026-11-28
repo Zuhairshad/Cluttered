@@ -15,6 +15,7 @@
 .footer__brand-link { font-size: 12px; text-decoration: underline; text-underline-offset: 5px; }
 
 .footer__heading { margin: 0 0 18px; font-family: var(--font-body); font-weight: 400; font-size: 13px; line-height: 1.4; letter-spacing: 0; color: var(--color-text); }
+.footer__links a { display: block; line-height: 1.5; }
 .footer__links { display: flex; flex-direction: column; gap: 10px; font-size: 12px; list-style: none; margin: 0; padding: 0; }
 
 .footer__signup { margin-top: 34px; max-width: 360px; }
@@ -34,6 +35,10 @@
 
 @media (max-width: 1000px) {
   .footer { gap: 35px; padding: 38px 24px; }
+}
+@media (max-width: 768px) {
+  /* 16px input text on touch widths (measured at 768 and 390; also avoids iOS zoom). */
+  .footer__signup-row input { font-size: 16px; }
 }
 @media (max-width: 767px) {
   .footer { grid-template-columns: 1fr 1fr; gap: 30px 24px; padding: 34px 24px; }

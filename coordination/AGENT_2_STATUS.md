@@ -1,13 +1,18 @@
 # Agent 2 status
 
-- Current task: PAUSED (lead request, 2026-11-28). Phase 0 is done; Phase 2 shell implementation has just started.
+- Current task: the shell (announcement, header, mega menu, search bar, menu drawer, footer + newsletter) is MERGE-READY. Next up: the homepage sections.
 - Completed:
-  - Phase 0 reference investigation: reference/notes/homepage.md (main checkout) plus screenshots/components/interactions homepage-* for all 8 viewports, mega menu/drawer/sticky/search states, and header geometry.
-  - Token contradictions sent to the lead (1160px homepage column, 767/1000 breakpoints, footer bg #F6F3F2 and others, non-sticky header, newsletter inside the footer). Awaiting the lead's ruling.
-  - Preview menu fixture rewritten to the reference's structure (tools/preview/fixtures/menus.json): main-menu = Shop (6 mega columns) + About/Stores/Journal/Contact/FAQ (split 3/3 around the logo); plus category-nav, footer, customer-care and about link lists.
-- Files modified: tools/preview/fixtures/menus.json, coordination/AGENT_2_STATUS.md
-- Dependencies: C3 product-card (v1 on stage1/discovery 378ec6f, not yet on main when paused). Use `{% render 'card-assets' %}` + `{% render 'product-card', product:, index:, sizes: %}`.
-- Outstanding issues: the lead still has to rule on the tokens; C3's card is not on main yet.
-- Tests performed: none on theme code yet (no theme code written).
-- Screenshot comparison results: n/a
-- Next task (on resume): `git merge main`. Build sections/announcement-bar.liquid → sections/header.liquid (+ snippets/header-mega-menu.liquid, snippets/menu-drawer.liquid, assets/header.css, assets/header.js) → sections/footer.liquid with the newsletter block (+ assets/footer.css). Then homepage sections in reference order: category-nav, hero-banner, category-grid, featured-collection (new arrivals), collection-showcase (paired chapters), category-row, info-strip → templates/index.json, the header/footer group entries, locale t: keys. Then the compare loop per section (PORT=9401 npm run preview).
+  - Phase 0 reference investigation: reference/notes/homepage.md + homepage-* captures.
+  - Shell: sections/announcement-bar.liquid, header.liquid, footer.liquid; snippets/header-menu-item.liquid, menu-drawer.liquid; assets/header.css, header.js, footer.css; header-group.json + footer-group.json entries; homepage.* storefront strings; preview menu fixture (main-menu with mega columns, category-nav, footer, customer-care, about).
+- Contracts honoured: cart link `[data-cart-toggle]` + `<span data-cart-count>`; overlays use Theme.trapFocus/lockScroll, close on theme:escape, dispatch overlay:open (ids `menu-drawer`, `header-search`). The search form has `[data-predictive-search-input]` and `[data-predictive-search-results]` hooks for C3.
+- Outstanding issues:
+  - Schema labels are still plain English. They'll be converted to t: keys under sections.* when the homepage sections land (one locale pass).
+  - The header icons come from the shared icons.liquid (bag vs the reference's basket, thinner stroke). That's the lead's call.
+  - The footer is 3–4px taller than the reference (445 → 448 at 1440); not yet traced.
+  - At 768 the reference's footer brand column is about 8px wider (min-content effect); not replicated.
+- Tests performed: theme check (0 offenses in C2 files); compare-layout tests/layout-specs/home-shell.json at 1440/768/390 (all matched pairs within tolerance, apart from selectors visible on one side only and y offsets from the missing homepage body); visual check of the mega menu and drawer.
+- Screenshot comparison results (geometry 2/2 at every viewport):
+  - header-shell: 1440 98.45% / ink 24.96%; 768 96.00% / 7.77%; 390 91.96% / 6.55%
+  - home-footer: 1440 98.54% / ink 39.55%; 768 96.61% / 29.92%; 390 95.38% / 24.43%
+  - The low ink scores come from content: placeholder wordmark vs logo image, different labels, the shared icon set and the Bodoni Moda stand-in. Layout matches.
+- Next task: homepage sections in reference order: category-nav, hero-banner, category-grid, featured-collection, collection-showcase, category-row, info-strip → templates/index.json → schema t: keys → compare loop.

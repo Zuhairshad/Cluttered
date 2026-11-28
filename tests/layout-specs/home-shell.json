@@ -1,0 +1,20 @@
+{
+  "name": "home-shell",
+  "refUrl": "https://reference.example/",
+  "localPath": "/",
+  "pairs": [
+    { "label": "announcement bar", "ref": ".announcement-bar", "local": ".announcement", "props": ["fontSize", "fontWeight", "letterSpacing", "lineHeight", "color", "backgroundColor", "paddingTop"], "tolerance": 1 },
+    { "label": "header", "ref": ".site-header", "local": ".header", "props": ["backgroundColor", "paddingTop", "boxShadow"], "tolerance": 1 },
+    { "label": "desktop search icon", "ref": ".site-header .js-search-header", "local": ".header__icon--search", "props": [], "tolerance": 2 },
+    { "label": "first nav link", "ref": ".site-nav__link--underline, .site-header .site-nav__link[href*='collections']", "local": ".header__menu-link", "props": ["fontSize", "fontWeight", "letterSpacing", "lineHeight", "textTransform", "color", "paddingLeft"], "tolerance": 3 },
+    { "label": "logo", "ref": ".site-header__logo-link", "local": ".header__logo-link", "props": [], "tolerance": 6 },
+    { "label": "cart icon", "ref": ".site-header .js-drawer-open-cart, .site-header a[href='/cart']", "local": ".header__icon--cart", "props": [], "tolerance": 2 },
+    { "label": "hamburger", "ref": ".js-drawer-open-nav", "local": ".header__icon--menu", "props": [], "tolerance": 2 },
+    { "label": "footer", "ref": ".nh-footer", "local": ".footer", "props": ["backgroundColor", "paddingTop", "paddingLeft", "columnGap", "rowGap"], "tolerance": 2 },
+    { "label": "footer col heading", "ref": ".nh-footer > div:nth-child(2) h2", "local": ".footer__col .footer__heading", "props": ["fontSize", "lineHeight", "fontWeight", "color"], "tolerance": 2 },
+    { "label": "footer link", "ref": ".nh-footer nav a", "local": ".footer__links a", "props": ["fontSize", "lineHeight", "color"], "tolerance": 2 },
+    { "label": "signup input", "ref": ".nh-signup-row input", "local": ".footer__signup-row input", "props": ["height", "fontSize", "borderTopColor"], "tolerance": 2 },
+    { "label": "signup button", "ref": ".nh-signup-row button", "local": ".footer__signup-row button", "props": ["fontSize", "backgroundColor", "color", "paddingLeft"], "tolerance": 2 },
+    { "label": "footer bottom", "ref": ".nh-footer-bottom", "local": ".footer__bottom", "props": ["fontSize", "color", "paddingTop"], "tolerance": 2 }
+  ]
+}

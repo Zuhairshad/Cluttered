@@ -31,7 +31,7 @@
   position: relative; display: inline-flex; align-items: center; gap: 0; padding: 7.5px 15px;
   font-family: var(--font-body); font-size: var(--fs-nav); font-weight: var(--fw-nav); line-height: 1.1; letter-spacing: var(--ls-nav); text-transform: uppercase; white-space: nowrap; color: var(--color-nav-text);
 }
-.header__menu-chevron { width: 10px; height: 10px; margin-left: 5px; stroke-width: 2; }
+.header__menu-chevron { width: 10px; height: 10px; margin-left: 9px; stroke-width: 2; }
 /* 2px underline under the label (no transition, measured). */
 .header__menu-link::after { content: ""; position: absolute; left: 15px; right: 15px; bottom: 0; height: 2px; background: currentColor; opacity: 0; }
 .header__menu-link:hover::after, .header__menu-link.is-active::after, .header__menu-item--mega:hover > .header__menu-link::after, .header__menu-item--mega.is-open > .header__menu-link::after { opacity: 1; }
@@ -107,6 +107,7 @@
 
 /* ---------- ≤768: 60px header (7px padding), hamburger · logo · search + cart ---------- */
 @media (max-width: 768px) {
+  .announcement { font-size: 10.5px; }
   .header { padding: 7px 0; }
   .header__inner { min-height: 46px; }
   .header__nav, .header__icon--desktop, .header__icon--account { display: none; }
