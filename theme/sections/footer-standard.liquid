@@ -1,0 +1,137 @@
+{%- comment -%}
+  Standard footer (every page except the homepage on the reference): white, 1px top border, newsletter with an
+  underlined input + envelope submit and social icons, a link list on the right, then one column per menu item.
+  Centred and stacked with dividers at ≤768. Owner: C2.
+  Notes: reference/notes/homepage.md#standard-footer-non-home-pages; raw dump reference/notes/homepage-footer-standard-dump.txt
+{%- endcomment -%}
+{%- liquid
+  assign show = true
+  if section.settings.show_on == 'home' and template.name != 'index'
+    assign show = false
+  elsif section.settings.show_on == 'not_home' and template.name == 'index'
+    assign show = false
+  endif
+-%}
+{%- if show or request.design_mode -%}
+{{ 'footer.css' | asset_url | stylesheet_tag }}
+<footer class="sfooter{% unless show %} sfooter--hidden-here{% endunless %}">
+  <div class="page-width">
+    <div class="sfooter__grid">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'newsletter' -%}
+            <div class="sfooter__item sfooter__item--newsletter" {{ block.shopify_attributes }}>
+              {%- if block.settings.heading != blank -%}<p class="sfooter__heading">{{ block.settings.heading | escape }}</p>{%- endif -%}
+              {%- if block.settings.text != blank -%}<p class="sfooter__text">{{ block.settings.text | escape }}</p>{%- endif -%}
+              {%- form 'customer', id: 'StandardFooterNewsletter', class: 'sfooter__form' -%}
+                <input type="hidden" name="contact[tags]" value="newsletter">
+                <div class="sfooter__field">
+                  <label for="StandardFooterEmail-{{ section.id }}" class="visually-hidden">{{ 'homepage.footer.email_label' | t }}</label>
+                  <input type="email" id="StandardFooterEmail-{{ section.id }}" name="contact[email]" required autocomplete="email" placeholder="{{ 'homepage.footer.email_placeholder_standard' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="StandardFooterMsg-{{ section.id }}"{% endif %}>
+                  <button type="submit" class="sfooter__submit">
+                    {% render 'footer-icons', icon: 'envelope' %}
+                    <span class="visually-hidden">{{ 'homepage.footer.subscribe' | t }}</span>
+                  </button>
+                </div>
+                {%- if form.posted_successfully? -%}
+                  <p class="sfooter__note" id="StandardFooterMsg-{{ section.id }}" role="status">{{ 'homepage.footer.newsletter_success' | t }}</p>
+                {%- elsif form.errors -%}
+                  <p class="sfooter__note" id="StandardFooterMsg-{{ section.id }}" role="alert">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+                {%- endif -%}
+              {%- endform -%}
+              {%- liquid
+                assign ig = block.settings.instagram
+                assign fb = block.settings.facebook
+                assign tt = block.settings.tiktok
+              -%}
+              {%- if ig != blank or fb != blank or tt != blank -%}
+                <ul class="sfooter__social" role="list">
+                  {%- if ig != blank -%}<li><a href="{{ ig }}" target="_blank" rel="noopener">{% render 'footer-icons', icon: 'instagram' %}<span class="visually-hidden">Instagram</span></a></li>{%- endif -%}
+                  {%- if fb != blank -%}<li><a href="{{ fb }}" target="_blank" rel="noopener">{% render 'footer-icons', icon: 'facebook' %}<span class="visually-hidden">Facebook</span></a></li>{%- endif -%}
+                  {%- if tt != blank -%}<li><a href="{{ tt }}" target="_blank" rel="noopener">{% render 'footer-icons', icon: 'tiktok' %}<span class="visually-hidden">TikTok</span></a></li>{%- endif -%}
+                </ul>
+              {%- endif -%}
+            </div>
+
+          {%- when 'menu' -%}
+            <div class="sfooter__item sfooter__item--menu" {{ block.shopify_attributes }}>
+              <nav aria-label="{{ block.settings.menu.title | escape }}">
+                <ul class="sfooter__links" role="list">
+                  {%- if block.settings.show_title and block.settings.menu.title != blank -%}
+                    <li><span class="sfooter__link sfooter__link--title">{{ block.settings.menu.title | escape }}</span></li>
+                  {%- endif -%}
+                  {%- for link in block.settings.menu.links -%}
+                    <li><a href="{{ link.url }}" class="sfooter__link">{{ link.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </nav>
+            </div>
+
+          {%- when 'menu_columns' -%}
+            {%- for column in block.settings.menu.links -%}
+              <div class="sfooter__item sfooter__item--column" {% if forloop.first %}{{ block.shopify_attributes }}{% endif %}>
+                <nav aria-label="{{ column.title | escape }}">
+                  <ul class="sfooter__links" role="list">
+                    <li><a href="{{ column.url }}" class="sfooter__link">{{ column.title | escape }}</a></li>
+                    {%- for link in column.links -%}
+                      <li><a href="{{ link.url }}" class="sfooter__link">{{ link.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </nav>
+              </div>
+            {%- endfor -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+    {%- assign year = 'now' | date: '%Y' -%}
+    <p class="sfooter__copyright">{% if section.settings.copyright != blank %}{{ section.settings.copyright | replace: '[year]', year | escape }}{% else %}{{ 'homepage.footer.copyright' | t: year: year, shop: shop.name }}{% endif %}</p>
+  </div>
+</footer>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Footer (standard)",
+  "class": "section-footer-standard",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "select", "id": "show_on", "label": "Show on", "default": "not_home", "options": [
+      { "value": "all", "label": "All pages" },
+      { "value": "not_home", "label": "All pages except the homepage" },
+      { "value": "home", "label": "Homepage only" }
+    ] },
+    { "type": "text", "id": "copyright", "label": "Copyright text", "info": "Use [year] for the current year. Leave empty for Copyright © year store name." }
+  ],
+  "blocks": [
+    {
+      "type": "newsletter",
+      "name": "Newsletter and social",
+      "limit": 1,
+      "settings": [
+        { "type": "text", "id": "heading", "label": "Heading", "default": "Get first access" },
+        { "type": "text", "id": "text", "label": "Text", "default": "New collections and offers, straight to your inbox." },
+        { "type": "url", "id": "instagram", "label": "Instagram link" },
+        { "type": "url", "id": "facebook", "label": "Facebook link" },
+        { "type": "url", "id": "tiktok", "label": "TikTok link" }
+      ]
+    },
+    {
+      "type": "menu",
+      "name": "Menu",
+      "settings": [
+        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
+        { "type": "checkbox", "id": "show_title", "label": "Show the menu title as the first line", "default": true }
+      ]
+    },
+    {
+      "type": "menu_columns",
+      "name": "Menu columns",
+      "limit": 1,
+      "settings": [
+        { "type": "link_list", "id": "menu", "label": "Menu", "info": "One column per top-level item, followed by its child links." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Footer (standard)", "blocks": [{ "type": "newsletter" }, { "type": "menu" }, { "type": "menu_columns" }] }]
+}
+{% endschema %}

@@ -5,14 +5,92 @@
     "footer": {
       "type": "footer",
       "blocks": {
-        "brand": { "type": "brand", "settings": { "logo_width": 112, "tagline": "Jewellery made for every day.", "link_label": "Our story", "link": "/pages/about", "show_newsletter": true, "newsletter_heading": "Get first access", "newsletter_text": "New collections and offers, straight to your inbox", "newsletter_button": "Sign up" } },
-        "menu-explore": { "type": "menu", "settings": { "heading": "Explore", "menu": "footer" } },
-        "menu-care": { "type": "menu", "settings": { "heading": "Customer care", "menu": "customer-care" } },
-        "menu-about": { "type": "menu", "settings": { "heading": "", "menu": "about" } }
+        "brand": {
+          "type": "brand",
+          "settings": {
+            "logo_width": 112,
+            "tagline": "Jewellery made for every day.",
+            "link_label": "Our story",
+            "link": "/pages/about",
+            "show_newsletter": true,
+            "newsletter_heading": "Get first access",
+            "newsletter_text": "New collections and offers, straight to your inbox",
+            "newsletter_button": "Sign up"
+          }
+        },
+        "menu-explore": {
+          "type": "menu",
+          "settings": {
+            "heading": "Explore",
+            "menu": "footer"
+          }
+        },
+        "menu-care": {
+          "type": "menu",
+          "settings": {
+            "heading": "Customer care",
+            "menu": "customer-care"
+          }
+        },
+        "menu-about": {
+          "type": "menu",
+          "settings": {
+            "heading": "",
+            "menu": "about"
+          }
+        }
       },
-      "block_order": ["brand", "menu-explore", "menu-care", "menu-about"],
-      "settings": { "copyright": "", "bottom_text": "Pakistan · PKR" }
+      "block_order": [
+        "brand",
+        "menu-explore",
+        "menu-care",
+        "menu-about"
+      ],
+      "settings": {
+        "copyright": "",
+        "bottom_text": "Pakistan · PKR",
+        "show_on": "home"
+      }
+    },
+    "footer-standard": {
+      "type": "footer-standard",
+      "settings": {
+        "show_on": "not_home",
+        "copyright": ""
+      },
+      "blocks": {
+        "newsletter": {
+          "type": "newsletter",
+          "settings": {
+            "heading": "Get first access",
+            "text": "New collections and offers, straight to your inbox.",
+            "instagram": "https://instagram.com",
+            "facebook": "https://facebook.com"
+          }
+        },
+        "care": {
+          "type": "menu",
+          "settings": {
+            "menu": "customer-care",
+            "show_title": true
+          }
+        },
+        "columns": {
+          "type": "menu_columns",
+          "settings": {
+            "menu": "footer-shop"
+          }
+        }
+      },
+      "block_order": [
+        "newsletter",
+        "care",
+        "columns"
+      ]
     }
   },
-  "order": ["footer"]
+  "order": [
+    "footer",
+    "footer-standard"
+  ]
 }

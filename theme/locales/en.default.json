@@ -37,12 +37,20 @@
       "cart_count": {
         "one": "{{ count }} item",
         "other": "{{ count }} items"
-      }
+      },
+      "search_submit": "Submit search"
     },
     "footer": {
       "email_label": "Email address",
       "email_placeholder": "Your email",
-      "newsletter_success": "Thanks for subscribing."
+      "newsletter_success": "Thanks for subscribing.",
+      "email_placeholder_standard": "Enter your email",
+      "subscribe": "Subscribe",
+      "copyright": "Copyright © {{ year }} {{ shop }}"
+    },
+    "featured": {
+      "previous": "Previous products",
+      "next": "Next products"
     }
   },
   "sections": {

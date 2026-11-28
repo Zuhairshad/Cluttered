@@ -1,0 +1,64 @@
+{%- comment -%}
+  Paired category showcases: 2 columns (1 at ≤767). Each chapter is a 4:5 photo card with an overlaid title,
+  a 2×2 product grid (C3 cards) and a "shop all" link. Owner: C2.
+  Notes: reference/notes/homepage.md#paired-category-showcases-earrings-necklaces-rings-bracelets
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- render 'card-assets' -%}
+<div class="showcase page-width--narrow page-width">
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign collection = block.settings.collection
+      assign name = block.settings.title | default: collection.title | default: 'Collection'
+      assign url = collection.url | default: routes.all_products_collection_url
+      assign image = block.settings.image | default: collection.featured_image
+    -%}
+    <section class="showcase__chapter" aria-label="{{ name | escape }}" {{ block.shopify_attributes }}>
+      <a href="{{ url }}" class="showcase__card">
+        <span class="showcase__photo">
+          {%- if image != blank -%}
+            {% render 'responsive-image', image: image, sizes: '(min-width: 1160px) 548px, (min-width: 768px) 48vw, 100vw', widths: '360,540,720,900,1100', class: 'showcase__img', alt: '' %}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder-svg showcase__img' }}
+          {%- endif -%}
+        </span>
+        <h2 class="showcase__title">{{ block.settings.heading_prefix | escape }} {{ name | escape }}</h2>
+      </a>
+      <ul class="showcase__products home-products" role="list">
+        {%- if collection != blank and collection.products.size > 0 -%}
+          {%- for product in collection.products limit: 4 -%}
+            <li>{% render 'product-card', product: product, loading: 'lazy', sizes: '(min-width: 1160px) 267px, (min-width: 768px) 23vw, 46vw', show_quick_add: false, show_quick_view: false, show_swatches: false, style: 'editorial' %}</li>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..4) -%}<li>{% render 'product-card', product: nil, style: 'editorial' %}</li>{%- endfor -%}
+        {%- endif -%}
+      </ul>
+      {%- if block.settings.link_label != blank -%}
+        <a href="{{ url }}" class="home-link showcase__more">{{ block.settings.link_label | replace: '[collection]', name | downcase | escape }} <span aria-hidden="true">→</span></a>
+      {%- endif -%}
+    </section>
+  {%- endfor -%}
+</div>
+
+{% schema %}
+{
+  "name": "Collection showcase",
+  "class": "section-collection-showcase",
+  "max_blocks": 8,
+  "settings": [],
+  "blocks": [
+    {
+      "type": "chapter",
+      "name": "Collection",
+      "settings": [
+        { "type": "collection", "id": "collection", "label": "Collection" },
+        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 4:5. Uses the collection image when empty." },
+        { "type": "text", "id": "heading_prefix", "label": "Title prefix", "default": "Shop" },
+        { "type": "text", "id": "title", "label": "Title", "info": "Uses the collection title when empty." },
+        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all [collection]", "info": "[collection] is replaced by the title." }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Collection showcase", "blocks": [{ "type": "chapter" }, { "type": "chapter" }] }]
+}
+{% endschema %}

@@ -3,8 +3,17 @@
   The reference has no standalone newsletter section; signup lives here (D-ruling 6). Owner: C2.
   Reference notes: reference/notes/homepage.md#footer-newsletter-lives-here
 {%- endcomment -%}
+{%- liquid
+  assign show = true
+  if section.settings.show_on == 'home' and template.name != 'index'
+    assign show = false
+  elsif section.settings.show_on == 'not_home' and template.name == 'index'
+    assign show = false
+  endif
+-%}
+{%- if show or request.design_mode -%}
 {{ 'footer.css' | asset_url | stylesheet_tag }}
-<footer class="footer">
+<footer class="footer{% unless show %} footer--hidden-here{% endunless %}">
   {%- for block in section.blocks -%}
     {%- case block.type -%}
       {%- when 'brand' -%}
@@ -71,13 +80,19 @@
     {%- if section.settings.bottom_text != blank -%}<span>{{ section.settings.bottom_text | escape }}</span>{%- endif -%}
   </div>
 </footer>
+{%- endif -%}
 
 {% schema %}
 {
-  "name": "Footer",
+  "name": "Footer (editorial)",
   "class": "section-footer",
   "max_blocks": 5,
   "settings": [
+    { "type": "select", "id": "show_on", "label": "Show on", "default": "home", "info": "The reference uses this editorial footer on the homepage and the standard footer elsewhere.", "options": [
+      { "value": "all", "label": "All pages" },
+      { "value": "not_home", "label": "All pages except the homepage" },
+      { "value": "home", "label": "Homepage only" }
+    ] },
     { "type": "text", "id": "copyright", "label": "Copyright text", "info": "Use [year] for the current year. Leave empty for © year and store name." },
     { "type": "text", "id": "bottom_text", "label": "Bottom right text", "default": "Pakistan · PKR" }
   ],
