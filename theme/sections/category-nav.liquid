@@ -13,11 +13,20 @@
 
 {% schema %}
 {
-  "name": "Category bar",
+  "name": "t:sections.category_nav.name",
   "class": "section-category-nav",
   "settings": [
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.category_nav.settings.menu.label",
+      "default": "main-menu"
+    }
   ],
-  "presets": [{ "name": "Category bar" }]
+  "presets": [
+    {
+      "name": "t:sections.category_nav.presets.category_bar"
+    }
+  ]
 }
 {% endschema %}

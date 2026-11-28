@@ -84,45 +84,143 @@
 
 {% schema %}
 {
-  "name": "Footer (editorial)",
+  "name": "t:sections.footer.name",
   "class": "section-footer",
   "max_blocks": 5,
   "settings": [
-    { "type": "select", "id": "show_on", "label": "Show on", "default": "home", "info": "The reference uses this editorial footer on the homepage and the standard footer elsewhere.", "options": [
-      { "value": "all", "label": "All pages" },
-      { "value": "not_home", "label": "All pages except the homepage" },
-      { "value": "home", "label": "Homepage only" }
-    ] },
-    { "type": "text", "id": "copyright", "label": "Copyright text", "info": "Use [year] for the current year. Leave empty for © year and store name." },
-    { "type": "text", "id": "bottom_text", "label": "Bottom right text", "default": "Pakistan · PKR" }
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "t:sections.footer.settings.show_on.label",
+      "default": "home",
+      "info": "t:sections.footer.settings.show_on.info",
+      "options": [
+        {
+          "value": "all",
+          "label": "t:sections.footer.settings.show_on.options.all"
+        },
+        {
+          "value": "not_home",
+          "label": "t:sections.footer.settings.show_on.options.not_home"
+        },
+        {
+          "value": "home",
+          "label": "t:sections.footer.settings.show_on.options.home"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "t:sections.footer.settings.copyright.label",
+      "info": "t:sections.footer.settings.copyright.info"
+    },
+    {
+      "type": "text",
+      "id": "bottom_text",
+      "label": "t:sections.footer.settings.bottom_text.label",
+      "default": "Pakistan · PKR"
+    }
   ],
   "blocks": [
     {
       "type": "brand",
-      "name": "Brand and newsletter",
+      "name": "t:sections.footer.blocks.brand.name",
       "limit": 1,
       "settings": [
-        { "type": "image_picker", "id": "logo", "label": "Logo" },
-        { "type": "range", "id": "logo_width", "label": "Logo width", "min": 60, "max": 240, "step": 2, "unit": "px", "default": 112 },
-        { "type": "text", "id": "tagline", "label": "Tagline", "default": "Jewellery made for every day." },
-        { "type": "text", "id": "link_label", "label": "Link label", "default": "Our story" },
-        { "type": "url", "id": "link", "label": "Link" },
-        { "type": "header", "content": "Newsletter" },
-        { "type": "checkbox", "id": "show_newsletter", "label": "Show newsletter signup", "default": true },
-        { "type": "text", "id": "newsletter_heading", "label": "Heading", "default": "Get first access" },
-        { "type": "text", "id": "newsletter_text", "label": "Text", "default": "New collections and offers, straight to your inbox" },
-        { "type": "text", "id": "newsletter_button", "label": "Button label", "default": "Sign up" }
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "t:sections.footer.blocks.brand.settings.logo.label"
+        },
+        {
+          "type": "range",
+          "id": "logo_width",
+          "label": "t:sections.footer.blocks.brand.settings.logo_width.label",
+          "min": 60,
+          "max": 240,
+          "step": 2,
+          "unit": "px",
+          "default": 112
+        },
+        {
+          "type": "text",
+          "id": "tagline",
+          "label": "t:sections.footer.blocks.brand.settings.tagline.label",
+          "default": "Jewellery made for every day."
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.footer.blocks.brand.settings.link_label.label",
+          "default": "Our story"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.footer.blocks.brand.settings.link.label"
+        },
+        {
+          "type": "header",
+          "content": "t:sections.footer.blocks.brand.settings.newsletter.content"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_newsletter",
+          "label": "t:sections.footer.blocks.brand.settings.show_newsletter.label",
+          "default": true
+        },
+        {
+          "type": "text",
+          "id": "newsletter_heading",
+          "label": "t:sections.footer.blocks.brand.settings.newsletter_heading.label",
+          "default": "Get first access"
+        },
+        {
+          "type": "text",
+          "id": "newsletter_text",
+          "label": "t:sections.footer.blocks.brand.settings.newsletter_text.label",
+          "default": "New collections and offers, straight to your inbox"
+        },
+        {
+          "type": "text",
+          "id": "newsletter_button",
+          "label": "t:sections.footer.blocks.brand.settings.newsletter_button.label",
+          "default": "Sign up"
+        }
       ]
     },
     {
       "type": "menu",
-      "name": "Menu",
+      "name": "t:sections.footer.blocks.menu.name",
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "info": "Uses the menu title when empty." },
-        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer.blocks.menu.settings.heading.label",
+          "info": "t:sections.footer.blocks.menu.settings.heading.info"
+        },
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer.blocks.menu.settings.menu.label",
+          "default": "footer"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Footer", "blocks": [{ "type": "brand" }, { "type": "menu" }] }]
+  "presets": [
+    {
+      "name": "t:sections.footer.presets.footer",
+      "blocks": [
+        {
+          "type": "brand"
+        },
+        {
+          "type": "menu"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

@@ -107,19 +107,72 @@
 
 {% schema %}
 {
-  "name": "Header",
+  "name": "t:sections.header.name",
   "class": "section-header",
   "settings": [
-    { "type": "image_picker", "id": "logo", "label": "Logo" },
-    { "type": "range", "id": "logo_width", "label": "Logo width (desktop)", "min": 60, "max": 300, "step": 2, "unit": "px", "default": 120 },
-    { "type": "image_picker", "id": "logo_mobile", "label": "Mobile logo", "info": "Optional. Uses the main logo when empty." },
-    { "type": "range", "id": "logo_width_mobile", "label": "Logo width (mobile)", "min": 60, "max": 220, "step": 2, "unit": "px", "default": 130 },
-    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu", "info": "Items with child links open a mega menu." },
-    { "type": "checkbox", "id": "split_menu", "label": "Split the menu around the logo", "default": true },
-    { "type": "header", "content": "Mobile menu" },
-    { "type": "url", "id": "social_instagram", "label": "Instagram link" },
-    { "type": "url", "id": "social_facebook", "label": "Facebook link" },
-    { "type": "url", "id": "social_tiktok", "label": "TikTok link" }
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "t:sections.header.settings.logo.label"
+    },
+    {
+      "type": "range",
+      "id": "logo_width",
+      "label": "t:sections.header.settings.logo_width.label",
+      "min": 60,
+      "max": 300,
+      "step": 2,
+      "unit": "px",
+      "default": 120
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_mobile",
+      "label": "t:sections.header.settings.logo_mobile.label",
+      "info": "t:sections.header.settings.logo_mobile.info"
+    },
+    {
+      "type": "range",
+      "id": "logo_width_mobile",
+      "label": "t:sections.header.settings.logo_width_mobile.label",
+      "min": 60,
+      "max": 220,
+      "step": 2,
+      "unit": "px",
+      "default": 130
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "t:sections.header.settings.menu.label",
+      "default": "main-menu",
+      "info": "t:sections.header.settings.menu.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "split_menu",
+      "label": "t:sections.header.settings.split_menu.label",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "t:sections.header.settings.mobile_menu.content"
+    },
+    {
+      "type": "url",
+      "id": "social_instagram",
+      "label": "t:sections.header.settings.social_instagram.label"
+    },
+    {
+      "type": "url",
+      "id": "social_facebook",
+      "label": "t:sections.header.settings.social_facebook.label"
+    },
+    {
+      "type": "url",
+      "id": "social_tiktok",
+      "label": "t:sections.header.settings.social_tiktok.label"
+    }
   ]
 }
 {% endschema %}
