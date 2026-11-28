@@ -632,6 +632,16 @@
     },
     "quick_view": {
       "name": "Quick view"
+    },
+    "main_list_collections": {
+      "name": "Collections list",
+      "settings": {
+        "collections": "Collections",
+        "collections_info": "Leave empty to show every collection.",
+        "per_page": "Collections per page",
+        "tag_background": "Title tag background",
+        "tag_text": "Title tag text"
+      }
     }
   }
 }

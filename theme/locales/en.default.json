@@ -62,7 +62,7 @@
       "from_price_html": "From {{ price }}"
     },
     "card": {
-      "sold_out": "Out of stock",
+      "sold_out": "Sold out",
       "sale": "Sale",
       "quick_add": "Quick add",
       "quick_add_label": "Add to cart: {{ title }}",
@@ -98,12 +98,15 @@
       "title": "Search",
       "placeholder": "Search",
       "submit": "Search",
-      "breadcrumb": "Search: {{ count }} results found for \"{{ terms }}\"",
+      "breadcrumb": {
+        "one": "{{ count }} result for “{{ terms }}”",
+        "other": "{{ count }} results for “{{ terms }}”"
+      },
       "suggestions": "Suggestions",
       "collections": "Collections",
       "products": "Products",
-      "show_all": "Show all results for \"{{ terms }}\"",
-      "search_for": "Search for \"{{ terms }}\"",
+      "show_all": "View all results for “{{ terms }}”",
+      "search_for": "Search the store for “{{ terms }}”",
       "results_status": {
         "one": "{{ count }} product suggestion",
         "other": "{{ count }} product suggestions"
@@ -111,7 +114,10 @@
     },
     "quick_view": {
       "label": "Quick view",
-      "close": "Close (esc)"
+      "close": "Close quick view"
+    },
+    "list_collections": {
+      "title": "Collections"
     }
   },
   "products": {

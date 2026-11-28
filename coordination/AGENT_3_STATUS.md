@@ -15,7 +15,7 @@
   - Sort width at 768 is 349 vs 340 on the reference (the only failing compare-layout row).
   - The preview shims search.filters as [], so the search sidebar can't be exercised locally (collection filters were verified).
   - Sale and quick-view animation timings are UNVERIFIED on the reference.
-  - REFERENCE shows 80 per page; the max here is 48.
+  - The reference shows 80 per page; the max here is 48.
 - Tests performed:
   - compare-layout card-collection: 47/48 rows across 8 viewports.
   - Facets: apply/remove/sort without a reload, drawer focus trap and Escape.
