@@ -1,0 +1,18 @@
+{%- comment -%} Numbered pagination: 1 2 3 … 8 [→]. Param: paginate (required). Owner: C3. {%- endcomment -%}
+<nav class="pagination" aria-label="{{ 'discovery.pagination.label' | t }}">
+  {%- if paginate.previous -%}
+    <a class="pagination__arrow" href="{{ paginate.previous.url }}" aria-label="{{ 'discovery.pagination.previous' | t }}">{% render 'icons', icon: 'chevron-left' %}</a>
+  {%- endif -%}
+  {%- for part in paginate.parts -%}
+    {%- if part.is_link -%}
+      <a class="pagination__page" href="{{ part.url }}" aria-label="{{ 'discovery.pagination.page' | t: number: part.title }}">{{ part.title }}</a>
+    {%- elsif part.title == paginate.current_page -%}
+      <span class="pagination__page pagination__page--current" aria-current="page">{{ part.title }}</span>
+    {%- else -%}
+      <span class="pagination__page pagination__gap">{{ part.title }}</span>
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if paginate.next -%}
+    <a class="pagination__arrow" href="{{ paginate.next.url }}" aria-label="{{ 'discovery.pagination.next' | t }}">{% render 'icons', icon: 'chevron-right' %}</a>
+  {%- endif -%}
+</nav>

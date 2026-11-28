@@ -1,0 +1,70 @@
+/* Collection + search results layout. Owner: C3. Measurements: reference/notes/discovery.md */
+.collection { padding: 15px 14px 0 12px; }
+.collection__header { text-align: center; padding: 0 18px; margin-bottom: 22px; }
+.breadcrumb { font-size: 12px; line-height: 16px; letter-spacing: 0.05em; margin-bottom: 15px; }
+.breadcrumb a { text-decoration: none; }
+.collection__title { font-size: 18.7px; line-height: 1.1; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 300; }
+.collection__description { max-width: 720px; margin: 15px auto 0; font-size: 13px; }
+
+/* Toolbar: sort on the right (desktop), half width on mobile */
+.collection__toolbar { display: flex; align-items: center; gap: 12px; padding: 0 0 15px 17px; }
+.collection__toolbar-count { display: none; font-size: 12px; letter-spacing: 0.05em; }
+.collection__sort { position: relative; flex: 0 0 calc(50% - 6px); margin: 0 auto 0 0; }
+.select {
+  width: 100%;
+  height: 44px;
+  padding: 8px 28px 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 0;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  appearance: none;
+  cursor: pointer;
+}
+.select__chevron { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
+
+/* Grid: 2 columns with a 2px gap on mobile, 4 columns with a 16px gap from 750px */
+.collection__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2px;
+  row-gap: 15px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.collection__results { transition: opacity 0.2s; }
+.collection__results.is-loading { opacity: 0.4; pointer-events: none; }
+.collection__empty { padding: 60px 0; text-align: center; font-size: 13px; }
+
+/* Pagination: 1 2 3 … 8 [→] */
+.pagination { display: flex; justify-content: center; align-items: center; padding: 60px 0; font-size: 12px; letter-spacing: 0.05em; line-height: 1; }
+.pagination__page { display: inline-block; padding: 8px 12px; text-decoration: none; }
+.pagination__page--current { opacity: 0.3; }
+.pagination__arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 35px;
+  height: 42px;
+  margin: 0 10px;
+  background: var(--color-button-bg);
+  color: var(--color-button-text);
+}
+.pagination__arrow .icon { width: 12px; height: 12px; }
+
+@media (min-width: 750px) {
+  .collection { padding: 50px 30px 0 18px; }
+  .collection__header { margin-bottom: 45px; padding: 0 12px; }
+  .breadcrumb { margin-bottom: 10px; }
+  .collection__title { font-size: 22px; letter-spacing: 0.1em; }
+  .collection__toolbar { justify-content: flex-end; padding: 0 0 15px; }
+  .collection__toolbar-count { display: block; }
+  .collection__sort { flex: 0 0 305px; margin: 0 0 0 auto; }
+  .collection__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 16px; row-gap: 30px; }
+  .pagination__arrow { width: 43px; height: 44px; }
+  .pagination__arrow .icon { width: 13px; height: 14px; }
+}

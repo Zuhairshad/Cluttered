@@ -39,6 +39,18 @@
     },
     "main_404": {
       "name": "404 page"
+    },
+    "main_collection": {
+      "name": "Collection products",
+      "settings": {
+        "products_per_page": "Products per page",
+        "show_description": "Show collection description",
+        "show_sort": "Enable sorting",
+        "enable_filtering": "Enable filtering",
+        "filter_layout": "Filter layout on desktop",
+        "filter_sidebar": "Sidebar",
+        "filter_drawer": "Drawer"
+      }
     }
   }
 }

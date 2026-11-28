@@ -1,0 +1,174 @@
+{%- comment -%}
+  Product card. Owner: C3. Used by collection, search, featured-collection (C2) and recommendations (C4).
+  The caller owns the grid and loads the assets once per section: {% render 'card-assets' %}
+
+  {% render 'product-card',
+    product: product,
+    sizes: '(min-width: 750px) 25vw, 50vw',
+    loading: 'lazy',
+    image_ratio: 'portrait',     # portrait (2:3, default) | square | natural
+    show_secondary_image: true,  # desktop hover image + mobile 2nd slide
+    show_quick_add: true,
+    show_quick_view: true,
+    show_swatches: true,
+    index: forloop.index         # optional; the first 4 cards load eagerly when loading is blank
+  %}
+
+  Markup: div.product-card[data-product-card][.product-card--sold-out]
+    > .card__media (.card__badge, .card__slider > .card__slide*, .card__secondary, .card__quick-add, .card__quick-view)
+    > .card__info (a.card__link.card__title, price)
+    > .card__swatches
+  A blank product renders a placeholder card (onboarding).
+{%- endcomment -%}
+{%- liquid
+  assign sizes = sizes | default: '(min-width: 750px) 25vw, 50vw'
+  assign image_ratio = image_ratio | default: 'portrait'
+  if loading == blank
+    assign loading = 'lazy'
+    if index and index <= 4
+      assign loading = 'eager'
+    endif
+  endif
+
+  if product != blank
+    assign first_image = product.featured_media.preview_image | default: product.featured_image
+    assign second_image = nil
+    if show_secondary_image != false and product.media.size > 1
+      assign second_image = product.media[1].preview_image
+    endif
+    assign current_variant = product.selected_or_first_available_variant
+    assign on_sale = false
+    if current_variant.compare_at_price > current_variant.price
+      assign on_sale = true
+    endif
+    assign single_variant = false
+    if product.variants.size == 1
+      assign single_variant = true
+    endif
+  endif
+-%}
+
+{%- if product == blank -%}
+  <div class="product-card product-card--placeholder card--ratio-{{ image_ratio }}">
+    <div class="card__media">
+      <div class="card__slider"><div class="card__slide">{{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}</div></div>
+    </div>
+    <div class="card__info">
+      <span class="card__title">{{ 'discovery.card.placeholder_title' | t }}</span>
+      {% render 'price', product: nil %}
+    </div>
+  </div>
+{%- else -%}
+  <div
+    class="product-card card--ratio-{{ image_ratio }}{% unless product.available %} product-card--sold-out{% endunless %}{% if on_sale %} product-card--on-sale{% endif %}{% if second_image %} product-card--has-secondary{% endif %}"
+    data-product-card
+    data-product-id="{{ product.id }}"
+    data-product-handle="{{ product.handle }}"
+  >
+    <div class="card__media">
+      {%- unless product.available -%}
+        <span class="card__badge card__badge--sold-out">{{ 'discovery.card.sold_out' | t }}</span>
+      {%- else -%}
+        {%- if on_sale -%}<span class="card__badge card__badge--sale">{{ 'discovery.card.sale' | t }}</span>{%- endif -%}
+      {%- endunless -%}
+
+      <div class="card__slider" data-card-slider tabindex="-1">
+        <a class="card__slide" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+          {%- if first_image -%}
+            {% render 'responsive-image', image: first_image, sizes: sizes, loading: loading, class: 'card__image', alt: product.title, widths: '360,540,720,900,1080' %}
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'card__placeholder' }}
+          {%- endif -%}
+        </a>
+        {%- if second_image -%}
+          <a class="card__slide" href="{{ product.url }}" tabindex="-1" aria-hidden="true">
+            <template data-card-deferred>
+              {% render 'responsive-image', image: second_image, sizes: sizes, loading: 'lazy', class: 'card__image', alt: '', widths: '360,540,720,900,1080' %}
+            </template>
+          </a>
+        {%- endif -%}
+      </div>
+      {%- if second_image -%}
+        <div class="card__dots" aria-hidden="true"><span class="card__dot is-active"></span><span class="card__dot"></span></div>
+        <div class="card__secondary" aria-hidden="true">
+          {% render 'responsive-image', image: second_image, sizes: sizes, loading: 'lazy', class: 'card__image', alt: '', widths: '360,540,720,900,1080' %}
+        </div>
+      {%- endif -%}
+
+      {%- if show_quick_add != false and product.available -%}
+        <button
+          type="button"
+          class="card__quick-add"
+          data-card-quick-add
+          {% if single_variant %}data-variant-id="{{ current_variant.id }}"{% endif %}
+          data-product-url="{{ product.url }}"
+          aria-label="{{ 'discovery.card.quick_add_label' | t: title: product.title | escape }}"
+        >
+          <svg class="card__quick-add-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path class="card__quick-add-plus" d="M12 4v16M4 12h16"/><path class="card__quick-add-check" d="m5 12.5 4.5 4.5L19 7.5"/>
+          </svg>
+          <span class="card__quick-add-label">{{ 'discovery.card.quick_add' | t }}</span>
+          <span class="card__quick-add-label card__quick-add-label--added">{{ 'discovery.card.added' | t }}</span>
+        </button>
+      {%- endif -%}
+      {%- if show_quick_view != false -%}
+        <button type="button" class="card__quick-view" data-quick-view-trigger data-product-url="{{ product.url }}" aria-haspopup="dialog">
+          {{- 'discovery.card.quick_view' | t -}}
+          <span class="visually-hidden">: {{ product.title | escape }}</span>
+        </button>
+      {%- endif -%}
+    </div>
+
+    <div class="card__info">
+      <a class="card__link card__title" href="{{ product.url }}">{{ product.title | escape }}</a>
+      {% render 'price', product: product %}
+    </div>
+
+    {%- if show_swatches != false -%}
+      {%- assign color_option = nil -%}
+      {%- for option in product.options_with_values -%}
+        {%- assign option_name = option.name | downcase -%}
+        {%- if option_name == 'color' or option_name == 'colour' -%}
+          {%- assign color_option = option -%}
+          {%- break -%}
+        {%- endif -%}
+      {%- endfor -%}
+      {%- if color_option and color_option.values.size > 1 -%}
+        {%- assign option_key = 'option' | append: color_option.position -%}
+        <ul class="card__swatches" role="list" aria-label="{{ color_option.name | escape }}">
+          {%- for value in color_option.values limit: 5 -%}
+            {%- liquid
+              assign swatch_variant = nil
+              for v in product.variants
+                if v[option_key] == value
+                  assign swatch_variant = v
+                  break
+                endif
+              endfor
+              assign value_handle = value | handle
+              assign swatch_image = swatch_variant.featured_image | default: swatch_variant.image
+            -%}
+            <li>
+              <a
+                class="card__swatch{% if current_variant[option_key] == value %} is-current{% endif %}"
+                href="{{ swatch_variant.url | default: product.url }}"
+                title="{{ value | escape }}"
+                style="--swatch-color: var(--swatch-{{ value_handle }}, #f4f4f4);"
+                {% if current_variant[option_key] == value %}aria-current="true"{% endif %}
+              >
+                {%- if swatch_image -%}
+                  <img src="{{ swatch_image | image_url: width: 80 }}" alt="" width="40" height="40" loading="lazy">
+                {%- endif -%}
+                <span class="visually-hidden">{{ product.title | escape }}: {{ value | escape }}</span>
+              </a>
+            </li>
+          {%- endfor -%}
+          {%- if color_option.values.size > 5 -%}
+            {%- assign more = color_option.values.size | minus: 5 -%}
+            <li class="card__swatch-more">+{{ more }}</li>
+          {%- endif -%}
+        </ul>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+{%- endif -%}

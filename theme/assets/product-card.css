@@ -1,0 +1,253 @@
+/* Product card. Owner: C3. Reference: reference/notes/discovery.md#product-card */
+.product-card {
+  --card-ratio: 2 / 3;
+  --card-text-size: 12px;
+  --card-price-size: 12px;
+  position: relative;
+  text-align: center;
+}
+.product-card.card--ratio-square { --card-ratio: 1 / 1; }
+
+/* Media */
+.card__media {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--card-ratio);
+  background: var(--color-bg);
+}
+.card--ratio-natural .card__media { aspect-ratio: auto; }
+.card__slider {
+  display: flex;
+  height: 100%;
+  overflow: hidden;
+}
+.card__slide { flex: 0 0 100%; display: block; height: 100%; }
+.card__image,
+.card__placeholder {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.card__placeholder { background: var(--color-border); }
+
+/* Desktop hover image */
+.card__secondary {
+  position: absolute;
+  inset: -1px;
+  z-index: 2;
+  opacity: 0;
+  background: var(--color-bg);
+  pointer-events: none;
+}
+
+/* Badges */
+.card__badge {
+  position: absolute;
+  top: 0;
+  z-index: 3;
+  margin-top: 20px;
+  padding: 6px;
+  font-size: 9px;
+  line-height: 1;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: opacity 0.4s;
+}
+.card__badge--sold-out { right: 0; margin-right: 10px; background: var(--color-bg); color: var(--color-text); }
+.card__badge--sale { left: 0; margin-left: 10px; background: var(--color-sale); color: var(--color-bg); }
+
+/* Title and price */
+.card__info { padding: 10px 0 6px; line-height: 1.3; }
+.card__title {
+  display: block;
+  font-size: var(--card-text-size);
+  letter-spacing: 0.05em;
+  color: var(--color-text);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+/* The whole card is clickable through the title link; interactive children sit above it. */
+.card__link::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.product-card .price { margin-top: 5px; font-size: var(--card-price-size); letter-spacing: 0.05em; }
+.price__compare { margin-right: 5px; color: var(--color-text-muted); }
+.price--on-sale .price__sale { color: var(--color-sale); }
+
+/* Swatches: 40x44 hit area with a 22px dot (26px on desktop) */
+.card__swatches {
+  --dot: 22px;
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  margin: 0;
+  padding: 0 0 4px;
+  list-style: none;
+}
+.card__swatch { position: relative; display: block; width: 40px; height: 44px; }
+.card__swatch::before,
+.card__swatch::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--dot);
+  height: var(--dot);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.card__swatch::before { background: var(--swatch-color, #f4f4f4); }
+.card__swatch::after { z-index: 2; box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14); }
+.card__swatch.is-current::after { box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.14), 0 0 0 2px var(--color-bg), 0 0 0 3px var(--color-text); }
+.card__swatch:focus-visible { outline: none; }
+.card__swatch:focus-visible::after { box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-text); }
+.card__swatch img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 1;
+  width: calc(var(--dot) * 1.3);
+  height: calc(var(--dot) * 1.3);
+  max-width: none;
+  object-fit: cover;
+  transform: translate(-50%, -50%);
+  clip-path: circle(38.5% at 50% 50%);
+}
+.card__swatch-more { padding-left: 2px; font-size: 11px; line-height: 44px; opacity: 0.75; }
+
+/* Quick add: round "+" on touch / small screens */
+.card__quick-add {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 1px solid rgb(0 0 0 / 0.16);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.92);
+  color: var(--color-text);
+  box-shadow: 0 1px 4px rgb(50 16 4 / 0.08);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 0.15s, background-color 0.2s, color 0.2s;
+}
+.card__quick-add::after { content: ""; position: absolute; inset: -8px; }
+.card__quick-add:active { transform: scale(0.92); }
+.card__quick-add-icon path { transition: opacity 0.2s; }
+.card__quick-add-check { opacity: 0; }
+.card__quick-add-label { display: none; }
+.card__quick-add.is-loading { pointer-events: none; }
+.card__quick-add.is-loading .card__quick-add-icon { animation: card-pulse 0.8s ease-in-out infinite alternate; }
+.card__quick-add.is-added { background: var(--color-text); color: var(--color-bg); border-color: transparent; }
+.card__quick-add.is-added .card__quick-add-plus { opacity: 0; }
+.card__quick-add.is-added .card__quick-add-check { opacity: 1; }
+@keyframes card-pulse { from { opacity: 1; } to { opacity: 0.35; } }
+
+/* Quick view: desktop hover only */
+.card__quick-view { display: none; }
+
+/* Mobile slider: native scroll-snap, dots inside the image */
+@media (max-width: 749px), (pointer: coarse) {
+  .card__slider {
+    position: relative;
+    z-index: 2;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+  .card__slider::-webkit-scrollbar { display: none; }
+  .card__slide { scroll-snap-align: start; }
+  .card__secondary { display: none; }
+  .card__dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    pointer-events: none;
+  }
+  .card__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text); opacity: 0.2; transition: opacity 0.2s; }
+  .card__dot.is-active { opacity: 0.7; }
+}
+@media (min-width: 750px) and (pointer: fine) { .card__dots { display: none; } }
+
+/* Desktop hover UI */
+@media (min-width: 750px) and (hover: hover) and (pointer: fine) {
+  .product-card { --card-price-size: 12px; }
+  .card__swatches { --dot: 26px; }
+  .card__swatch { width: 44px; }
+  .card__badge { font-size: 12px; padding: 7px 7px 7px 9px; }
+
+  .product-card:hover .card__secondary { animation: card-fade-in 0.2s cubic-bezier(0.26, 0.54, 0.32, 1) forwards; }
+
+  .card__quick-add {
+    left: 10px;
+    right: 10px;
+    bottom: 49px;
+    width: auto;
+    height: 40px;
+    border: 1.5px solid var(--color-text);
+    border-radius: 0;
+    background: rgb(255 255 255 / 0.96);
+    box-shadow: 0 2px 10px rgb(0 0 0 / 0.25);
+    opacity: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    transition: opacity 0.2s, background-color 0.2s, color 0.2s;
+  }
+  .card__quick-add::after { inset: 0; }
+  .card__quick-add:active { transform: none; }
+  .card__quick-add-icon { display: none; }
+  .card__quick-add-label { display: inline; }
+  .card__quick-add-label--added { display: none; }
+  .product-card:hover .card__quick-add,
+  .card__quick-add:focus-visible,
+  .card__quick-add.is-loading,
+  .card__quick-add.is-added { opacity: 1; }
+  .product-card:hover .card__quick-add:hover,
+  .card__quick-add.is-added { background: var(--color-text); color: var(--color-bg); border-color: var(--color-text); }
+  .card__quick-add.is-loading .card__quick-add-label { animation: card-pulse 0.8s ease-in-out infinite alternate; }
+  .card__quick-add.is-added .card__quick-add-label { display: none; }
+  .card__quick-add.is-added .card__quick-add-label--added { display: inline; }
+
+  .card__quick-view {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    z-index: 3;
+    display: block;
+    padding: 8px 5px;
+    border: 0;
+    background: var(--color-button-bg);
+    color: var(--color-button-text);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(5px);
+    transition: opacity 0.25s, transform 0.25s ease-out;
+  }
+  .product-card:hover .card__quick-view,
+  .product-card:focus-within .card__quick-view { opacity: 1; transform: translateY(0); }
+}
+@keyframes card-fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* No JS: the buttons can't work, so hide them */
+.no-js .card__quick-add,
+.no-js .card__quick-view { display: none; }
