@@ -91,47 +91,119 @@
 
 {% schema %}
 {
-  "name": "Footer (standard)",
+  "name": "t:sections.footer_standard.name",
   "class": "section-footer-standard",
   "max_blocks": 6,
   "settings": [
-    { "type": "select", "id": "show_on", "label": "Show on", "default": "not_home", "options": [
-      { "value": "all", "label": "All pages" },
-      { "value": "not_home", "label": "All pages except the homepage" },
-      { "value": "home", "label": "Homepage only" }
-    ] },
-    { "type": "text", "id": "copyright", "label": "Copyright text", "info": "Use [year] for the current year. Leave empty for Copyright © year store name." }
+    {
+      "type": "select",
+      "id": "show_on",
+      "label": "t:sections.footer_standard.settings.show_on.label",
+      "default": "not_home",
+      "options": [
+        {
+          "value": "all",
+          "label": "t:sections.footer_standard.settings.show_on.options.all"
+        },
+        {
+          "value": "not_home",
+          "label": "t:sections.footer_standard.settings.show_on.options.not_home"
+        },
+        {
+          "value": "home",
+          "label": "t:sections.footer_standard.settings.show_on.options.home"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "copyright",
+      "label": "t:sections.footer_standard.settings.copyright.label",
+      "info": "t:sections.footer_standard.settings.copyright.info"
+    }
   ],
   "blocks": [
     {
       "type": "newsletter",
-      "name": "Newsletter and social",
+      "name": "t:sections.footer_standard.blocks.newsletter.name",
       "limit": 1,
       "settings": [
-        { "type": "text", "id": "heading", "label": "Heading", "default": "Get first access" },
-        { "type": "text", "id": "text", "label": "Text", "default": "New collections and offers, straight to your inbox." },
-        { "type": "url", "id": "instagram", "label": "Instagram link" },
-        { "type": "url", "id": "facebook", "label": "Facebook link" },
-        { "type": "url", "id": "tiktok", "label": "TikTok link" }
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "t:sections.footer_standard.blocks.newsletter.settings.heading.label",
+          "default": "Get first access"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.footer_standard.blocks.newsletter.settings.text.label",
+          "default": "New collections and offers, straight to your inbox."
+        },
+        {
+          "type": "url",
+          "id": "instagram",
+          "label": "t:sections.footer_standard.blocks.newsletter.settings.instagram.label"
+        },
+        {
+          "type": "url",
+          "id": "facebook",
+          "label": "t:sections.footer_standard.blocks.newsletter.settings.facebook.label"
+        },
+        {
+          "type": "url",
+          "id": "tiktok",
+          "label": "t:sections.footer_standard.blocks.newsletter.settings.tiktok.label"
+        }
       ]
     },
     {
       "type": "menu",
-      "name": "Menu",
+      "name": "t:sections.footer_standard.blocks.menu.name",
       "settings": [
-        { "type": "link_list", "id": "menu", "label": "Menu", "default": "footer" },
-        { "type": "checkbox", "id": "show_title", "label": "Show the menu title as the first line", "default": true }
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer_standard.blocks.menu.settings.menu.label",
+          "default": "footer"
+        },
+        {
+          "type": "checkbox",
+          "id": "show_title",
+          "label": "t:sections.footer_standard.blocks.menu.settings.show_title.label",
+          "default": true
+        }
       ]
     },
     {
       "type": "menu_columns",
-      "name": "Menu columns",
+      "name": "t:sections.footer_standard.blocks.menu_columns.name",
       "limit": 1,
       "settings": [
-        { "type": "link_list", "id": "menu", "label": "Menu", "info": "One column per top-level item, followed by its child links." }
+        {
+          "type": "link_list",
+          "id": "menu",
+          "label": "t:sections.footer_standard.blocks.menu_columns.settings.menu.label",
+          "info": "t:sections.footer_standard.blocks.menu_columns.settings.menu.info"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Footer (standard)", "blocks": [{ "type": "newsletter" }, { "type": "menu" }, { "type": "menu_columns" }] }]
+  "presets": [
+    {
+      "name": "t:sections.footer_standard.presets.footer_standard",
+      "blocks": [
+        {
+          "type": "newsletter"
+        },
+        {
+          "type": "menu"
+        },
+        {
+          "type": "menu_columns"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

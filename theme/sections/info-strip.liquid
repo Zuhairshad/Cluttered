@@ -16,20 +16,44 @@
 
 {% schema %}
 {
-  "name": "Info strip",
+  "name": "t:sections.info_strip.name",
   "class": "section-info-strip",
   "max_blocks": 5,
   "settings": [],
   "blocks": [
     {
       "type": "item",
-      "name": "Item",
+      "name": "t:sections.info_strip.blocks.item.name",
       "settings": [
-        { "type": "text", "id": "text", "label": "Text", "default": "Nationwide delivery" },
-        { "type": "url", "id": "link", "label": "Link" }
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:sections.info_strip.blocks.item.settings.text.label",
+          "default": "Nationwide delivery"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.info_strip.blocks.item.settings.link.label"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Info strip", "blocks": [{ "type": "item" }, { "type": "item" }, { "type": "item" }] }]
+  "presets": [
+    {
+      "name": "t:sections.info_strip.presets.info_strip",
+      "blocks": [
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        },
+        {
+          "type": "item"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}

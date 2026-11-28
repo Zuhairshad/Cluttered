@@ -50,37 +50,144 @@
 
 {% schema %}
 {
-  "name": "Category grid",
+  "name": "t:sections.category_grid.name",
   "class": "section-category-grid",
   "max_blocks": 12,
   "settings": [
-    { "type": "text", "id": "heading", "label": "Heading", "default": "Shop by category" },
-    { "type": "select", "id": "layout", "label": "Layout", "default": "grid", "options": [
-      { "value": "grid", "label": "Grid (4 across)" },
-      { "value": "row", "label": "Row (8 across, scrolls on mobile)" }
-    ] }
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:sections.category_grid.settings.heading.label",
+      "default": "Shop by category"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "t:sections.category_grid.settings.layout.label",
+      "default": "grid",
+      "options": [
+        {
+          "value": "grid",
+          "label": "t:sections.category_grid.settings.layout.options.grid"
+        },
+        {
+          "value": "row",
+          "label": "t:sections.category_grid.settings.layout.options.row"
+        }
+      ]
+    }
   ],
   "blocks": [
     {
       "type": "category",
-      "name": "Category",
+      "name": "t:sections.category_grid.blocks.category.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Uses the collection image when empty." },
-        { "type": "text", "id": "title", "label": "Title", "info": "Uses the collection title when empty." },
-        { "type": "url", "id": "link", "label": "Link", "info": "Uses the collection link when empty." },
-        { "type": "text", "id": "link_label", "label": "Link label (grid layout)", "default": "Shop now" },
-        { "type": "select", "id": "style", "label": "Tile style", "default": "packshot", "options": [
-          { "value": "packshot", "label": "Product shot" },
-          { "value": "photo", "label": "Photo with overlay" },
-          { "value": "type", "label": "Accent colour with icon" }
-        ] }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.category_grid.blocks.category.settings.collection.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.category_grid.blocks.category.settings.image.label",
+          "info": "t:sections.category_grid.blocks.category.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.category_grid.blocks.category.settings.title.label",
+          "info": "t:sections.category_grid.blocks.category.settings.title.info"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "t:sections.category_grid.blocks.category.settings.link.label",
+          "info": "t:sections.category_grid.blocks.category.settings.link.info"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.category_grid.blocks.category.settings.link_label.label",
+          "default": "Shop now"
+        },
+        {
+          "type": "select",
+          "id": "style",
+          "label": "t:sections.category_grid.blocks.category.settings.style.label",
+          "default": "packshot",
+          "options": [
+            {
+              "value": "packshot",
+              "label": "t:sections.category_grid.blocks.category.settings.style.options.packshot"
+            },
+            {
+              "value": "photo",
+              "label": "t:sections.category_grid.blocks.category.settings.style.options.photo"
+            },
+            {
+              "value": "type",
+              "label": "t:sections.category_grid.blocks.category.settings.style.options.type"
+            }
+          ]
+        }
       ]
     }
   ],
   "presets": [
-    { "name": "Category grid", "settings": { "layout": "grid" }, "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }] },
-    { "name": "Category row", "settings": { "layout": "row", "heading": "Shop other categories" }, "blocks": [{ "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }, { "type": "category" }] }
+    {
+      "name": "t:sections.category_grid.presets.category_grid",
+      "settings": {
+        "layout": "grid"
+      },
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        }
+      ]
+    },
+    {
+      "name": "t:sections.category_grid.presets.category_row",
+      "settings": {
+        "layout": "row",
+        "heading": "Shop other categories"
+      },
+      "blocks": [
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        },
+        {
+          "type": "category"
+        }
+      ]
+    }
   ]
 }
 {% endschema %}

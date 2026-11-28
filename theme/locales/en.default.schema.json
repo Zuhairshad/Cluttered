@@ -245,6 +245,383 @@
       "settings": {
         "show_discount": "Show discount code field"
       }
+    },
+    "announcement_bar": {
+      "name": "Announcement bar",
+      "settings": {
+        "uppercase": {
+          "label": "Uppercase text"
+        },
+        "interval": {
+          "label": "Seconds per message"
+        }
+      },
+      "blocks": {
+        "announcement": {
+          "name": "Announcement",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "announcement_bar": "Announcement bar"
+      }
+    },
+    "header": {
+      "name": "Header",
+      "settings": {
+        "logo": {
+          "label": "Logo"
+        },
+        "logo_width": {
+          "label": "Logo width (desktop)"
+        },
+        "logo_mobile": {
+          "label": "Mobile logo",
+          "info": "Optional. Uses the main logo when empty."
+        },
+        "logo_width_mobile": {
+          "label": "Logo width (mobile)"
+        },
+        "menu": {
+          "label": "Menu",
+          "info": "Items with child links open a mega menu."
+        },
+        "split_menu": {
+          "label": "Split the menu around the logo"
+        },
+        "mobile_menu": {
+          "content": "Mobile menu"
+        },
+        "social_instagram": {
+          "label": "Instagram link"
+        },
+        "social_facebook": {
+          "label": "Facebook link"
+        },
+        "social_tiktok": {
+          "label": "TikTok link"
+        }
+      }
+    },
+    "footer": {
+      "name": "Footer (editorial)",
+      "settings": {
+        "show_on": {
+          "label": "Show on",
+          "info": "The reference uses this editorial footer on the homepage and the standard footer elsewhere.",
+          "options": {
+            "all": "All pages",
+            "not_home": "All pages except the homepage",
+            "home": "Homepage only"
+          }
+        },
+        "copyright": {
+          "label": "Copyright text",
+          "info": "Use [year] for the current year. Leave empty for © year and store name."
+        },
+        "bottom_text": {
+          "label": "Bottom right text"
+        }
+      },
+      "blocks": {
+        "brand": {
+          "name": "Brand and newsletter",
+          "settings": {
+            "logo": {
+              "label": "Logo"
+            },
+            "logo_width": {
+              "label": "Logo width"
+            },
+            "tagline": {
+              "label": "Tagline"
+            },
+            "link_label": {
+              "label": "Link label"
+            },
+            "link": {
+              "label": "Link"
+            },
+            "newsletter": {
+              "content": "Newsletter"
+            },
+            "show_newsletter": {
+              "label": "Show newsletter signup"
+            },
+            "newsletter_heading": {
+              "label": "Heading"
+            },
+            "newsletter_text": {
+              "label": "Text"
+            },
+            "newsletter_button": {
+              "label": "Button label"
+            }
+          }
+        },
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "heading": {
+              "label": "Heading",
+              "info": "Uses the menu title when empty."
+            },
+            "menu": {
+              "label": "Menu"
+            }
+          }
+        }
+      },
+      "presets": {
+        "footer": "Footer"
+      }
+    },
+    "footer_standard": {
+      "name": "Footer (standard)",
+      "settings": {
+        "show_on": {
+          "label": "Show on",
+          "options": {
+            "all": "All pages",
+            "not_home": "All pages except the homepage",
+            "home": "Homepage only"
+          }
+        },
+        "copyright": {
+          "label": "Copyright text",
+          "info": "Use [year] for the current year. Leave empty for Copyright © year store name."
+        }
+      },
+      "blocks": {
+        "newsletter": {
+          "name": "Newsletter and social",
+          "settings": {
+            "heading": {
+              "label": "Heading"
+            },
+            "text": {
+              "label": "Text"
+            },
+            "instagram": {
+              "label": "Instagram link"
+            },
+            "facebook": {
+              "label": "Facebook link"
+            },
+            "tiktok": {
+              "label": "TikTok link"
+            }
+          }
+        },
+        "menu": {
+          "name": "Menu",
+          "settings": {
+            "menu": {
+              "label": "Menu"
+            },
+            "show_title": {
+              "label": "Show the menu title as the first line"
+            }
+          }
+        },
+        "menu_columns": {
+          "name": "Menu columns",
+          "settings": {
+            "menu": {
+              "label": "Menu",
+              "info": "One column per top-level item, followed by its child links."
+            }
+          }
+        }
+      },
+      "presets": {
+        "footer_standard": "Footer (standard)"
+      }
+    },
+    "category_nav": {
+      "name": "Category bar",
+      "settings": {
+        "menu": {
+          "label": "Menu"
+        }
+      },
+      "presets": {
+        "category_bar": "Category bar"
+      }
+    },
+    "hero_banner": {
+      "name": "Hero banner",
+      "settings": {
+        "image": {
+          "label": "Image"
+        },
+        "image_mobile": {
+          "label": "Mobile image",
+          "info": "Portrait 4:5. Uses the main image when empty."
+        },
+        "focal_desktop": {
+          "label": "Image focus (desktop)",
+          "options": {
+            "50_50": "Center",
+            "50_0": "Top",
+            "50_100": "Bottom",
+            "0_50": "Left",
+            "100_50": "Right"
+          }
+        },
+        "focal_mobile": {
+          "label": "Image focus (mobile)",
+          "options": {
+            "50_45": "Center",
+            "50_0": "Top",
+            "50_100": "Bottom"
+          }
+        },
+        "overlay_opacity": {
+          "label": "Bottom shade"
+        },
+        "heading": {
+          "label": "Heading"
+        },
+        "button_label": {
+          "label": "Button label"
+        },
+        "button_link": {
+          "label": "Button link"
+        }
+      },
+      "presets": {
+        "hero_banner": "Hero banner"
+      }
+    },
+    "category_grid": {
+      "name": "Category grid",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "layout": {
+          "label": "Layout",
+          "options": {
+            "grid": "Grid (4 across)",
+            "row": "Row (8 across, scrolls on mobile)"
+          }
+        }
+      },
+      "blocks": {
+        "category": {
+          "name": "Category",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "label": "Image",
+              "info": "Uses the collection image when empty."
+            },
+            "title": {
+              "label": "Title",
+              "info": "Uses the collection title when empty."
+            },
+            "link": {
+              "label": "Link",
+              "info": "Uses the collection link when empty."
+            },
+            "link_label": {
+              "label": "Link label (grid layout)"
+            },
+            "style": {
+              "label": "Tile style",
+              "options": {
+                "packshot": "Product shot",
+                "photo": "Photo with overlay",
+                "type": "Accent colour with icon"
+              }
+            }
+          }
+        }
+      },
+      "presets": {
+        "category_grid": "Category grid",
+        "category_row": "Category row"
+      }
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "settings": {
+        "heading": {
+          "label": "Heading"
+        },
+        "link_label": {
+          "label": "Link label"
+        },
+        "collection": {
+          "label": "Collection"
+        },
+        "limit": {
+          "label": "Products to show"
+        }
+      },
+      "presets": {
+        "featured_collection": "Featured collection"
+      }
+    },
+    "collection_showcase": {
+      "name": "Collection showcase",
+      "blocks": {
+        "chapter": {
+          "name": "Collection",
+          "settings": {
+            "collection": {
+              "label": "Collection"
+            },
+            "image": {
+              "label": "Image",
+              "info": "Portrait 4:5. Uses the collection image when empty."
+            },
+            "heading_prefix": {
+              "label": "Title prefix"
+            },
+            "title": {
+              "label": "Title",
+              "info": "Uses the collection title when empty."
+            },
+            "link_label": {
+              "label": "Link label",
+              "info": "[collection] is replaced by the title."
+            }
+          }
+        }
+      },
+      "presets": {
+        "collection_showcase": "Collection showcase"
+      }
+    },
+    "info_strip": {
+      "name": "Info strip",
+      "blocks": {
+        "item": {
+          "name": "Item",
+          "settings": {
+            "text": {
+              "label": "Text"
+            },
+            "link": {
+              "label": "Link"
+            }
+          }
+        }
+      },
+      "presets": {
+        "info_strip": "Info strip"
+      }
     }
   }
 }

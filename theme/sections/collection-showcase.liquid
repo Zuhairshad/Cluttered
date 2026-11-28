@@ -42,23 +42,60 @@
 
 {% schema %}
 {
-  "name": "Collection showcase",
+  "name": "t:sections.collection_showcase.name",
   "class": "section-collection-showcase",
   "max_blocks": 8,
   "settings": [],
   "blocks": [
     {
       "type": "chapter",
-      "name": "Collection",
+      "name": "t:sections.collection_showcase.blocks.chapter.name",
       "settings": [
-        { "type": "collection", "id": "collection", "label": "Collection" },
-        { "type": "image_picker", "id": "image", "label": "Image", "info": "Portrait 4:5. Uses the collection image when empty." },
-        { "type": "text", "id": "heading_prefix", "label": "Title prefix", "default": "Shop" },
-        { "type": "text", "id": "title", "label": "Title", "info": "Uses the collection title when empty." },
-        { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop all [collection]", "info": "[collection] is replaced by the title." }
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "t:sections.collection_showcase.blocks.chapter.settings.collection.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:sections.collection_showcase.blocks.chapter.settings.image.label",
+          "info": "t:sections.collection_showcase.blocks.chapter.settings.image.info"
+        },
+        {
+          "type": "text",
+          "id": "heading_prefix",
+          "label": "t:sections.collection_showcase.blocks.chapter.settings.heading_prefix.label",
+          "default": "Shop"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "t:sections.collection_showcase.blocks.chapter.settings.title.label",
+          "info": "t:sections.collection_showcase.blocks.chapter.settings.title.info"
+        },
+        {
+          "type": "text",
+          "id": "link_label",
+          "label": "t:sections.collection_showcase.blocks.chapter.settings.link_label.label",
+          "default": "Shop all [collection]",
+          "info": "t:sections.collection_showcase.blocks.chapter.settings.link_label.info"
+        }
       ]
     }
   ],
-  "presets": [{ "name": "Collection showcase", "blocks": [{ "type": "chapter" }, { "type": "chapter" }] }]
+  "presets": [
+    {
+      "name": "t:sections.collection_showcase.presets.collection_showcase",
+      "blocks": [
+        {
+          "type": "chapter"
+        },
+        {
+          "type": "chapter"
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
