@@ -34,8 +34,8 @@ ul.category-nav__list::-webkit-scrollbar { display: none; }
 ul.cat__list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .cat--row ul.cat__list { grid-template-columns: repeat(8, minmax(0, 1fr)); }
 .cat__link { display: block; color: var(--color-text); }
-/* The reference's grid tiles sit in an inline link, which adds the text descender gap (3.5px) under each row; reproduced with inline-block. */
-.cat--grid .cat__link { display: inline-block; width: 100%; vertical-align: baseline; }
+/* Each reference grid row is 3.5px taller than its tile (an inline link adds the text descender gap); measured at 1440 and 390. */
+.cat--grid .cat__item { padding-bottom: 3.5px; }
 .cat__link:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
 .cat__tile { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: var(--color-bg-soft); isolation: isolate; }
 .cat__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
