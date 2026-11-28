@@ -17,10 +17,17 @@
     assign varies = false
   endif
 
-  assign price = target.price | default: 1999
+  if varies
+    # No variant chosen and prices differ: "From" the cheapest price, compared against the lowest compare-at.
+    assign price = product.price_min
+    assign compare_at = product.compare_at_price_min | default: 0
+    assign available = product.available
+  else
+    assign price = target.price | default: 1999
+    assign compare_at = target.compare_at_price | default: 0
+    assign available = target.available
+  endif
   assign money_price = price | money
-  assign compare_at = target.compare_at_price | default: 0
-  assign available = target.available
   if product == blank
     assign available = true
   endif

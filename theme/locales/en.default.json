@@ -76,8 +76,6 @@
       "error": "Couldn't add to cart"
     },
     "collection": {
-      "breadcrumb": "Breadcrumbs",
-      "home": "Home",
       "sort_label": "Sort",
       "empty": "No products found.",
       "filter": "Filter",
@@ -91,6 +89,33 @@
       "previous": "Previous page",
       "next": "Next page",
       "page": "Page {{ number }}"
+    },
+    "facets": {
+      "title": "Filter",
+      "remove": "Remove filter",
+      "clear_all": "Clear all filters",
+      "from": "From",
+      "to": "To",
+      "apply": "Apply"
+    },
+    "search": {
+      "title": "Search",
+      "placeholder": "Search",
+      "submit": "Search",
+      "breadcrumb": "Search: {{ count }} results found for \"{{ terms }}\"",
+      "suggestions": "Suggestions",
+      "collections": "Collections",
+      "products": "Products",
+      "show_all": "Show all results for \"{{ terms }}\"",
+      "search_for": "Search for \"{{ terms }}\"",
+      "results_status": {
+        "one": "{{ count }} product suggestion",
+        "other": "{{ count }} product suggestions"
+      }
+    },
+    "quick_view": {
+      "label": "Quick view",
+      "close": "Close (esc)"
     }
   },
   "products": {

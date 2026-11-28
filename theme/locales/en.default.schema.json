@@ -623,6 +623,15 @@
       "presets": {
         "info_strip": "Info strip"
       }
+    },
+    "main_search": {
+      "name": "Search results"
+    },
+    "predictive_search": {
+      "name": "Predictive search"
+    },
+    "quick_view": {
+      "name": "Quick view"
     }
   }
 }

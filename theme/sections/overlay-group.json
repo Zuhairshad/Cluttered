@@ -2,14 +2,8 @@
   "type": "custom.overlay",
   "name": "overlay group",
   "sections": {
-    "cart-drawer": {
-      "type": "cart-drawer",
-      "settings": {
-        "show_discount": true
-      }
-    }
+    "cart-drawer": { "type": "cart-drawer", "settings": { "show_discount": true } },
+    "quick-view": { "type": "quick-view", "settings": {} }
   },
-  "order": [
-    "cart-drawer"
-  ]
+  "order": ["cart-drawer", "quick-view"]
 }

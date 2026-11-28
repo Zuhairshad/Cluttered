@@ -1,0 +1,14 @@
+{
+  "name": "card-collection",
+  "refUrl": "https://reference.example/collections/all-earrings",
+  "localPath": "/collections/earrings",
+  "yAnchor": { "ref": "#MainContent", "local": "#MainContent" },
+  "pairs": [
+    { "label": "breadcrumb", "ref": ".breadcrumb", "local": ".breadcrumb", "props": ["fontSize", "lineHeight", "letterSpacing", "color"], "tolerance": 2 },
+    { "label": "collection title", "ref": ".section-header__title", "local": ".collection__title", "props": ["fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform", "color"], "tolerance": 2 },
+    { "label": "sort select", "ref": "select#SortBy", "local": ".collection__sort select", "props": ["fontSize", "paddingTop", "paddingLeft", "borderTopColor"], "tolerance": 2 },
+    { "label": "first card image box", "ref": ".grid-product .grid__image-ratio", "local": ".product-card .card__media", "props": [], "tolerance": 2 },
+    { "label": "first card title", "ref": ".grid-product__title", "local": ".product-card .card__title", "props": ["fontSize", "lineHeight", "fontWeight", "letterSpacing", "color"], "tolerance": 1 },
+    { "label": "first card price", "ref": ".grid-product__price", "local": ".product-card .price", "props": ["fontSize", "fontWeight"], "tolerance": 1 }
+  ]
+}

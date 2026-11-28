@@ -1,0 +1,64 @@
+{%- comment -%} Search results page: breadcrumb, title, search form, filters (sidebar/drawer), sort, results grid, pagination. Owner: C3. {%- endcomment -%}
+{% render 'card-assets' %}
+{{ 'collection.css' | asset_url | stylesheet_tag }}
+{{ 'search.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign terms = search.terms | escape
+  if search.performed
+    assign crumb = 'discovery.search.breadcrumb' | t: count: search.results_count, terms: search.terms
+  endif
+-%}
+<div class="collection search-page" data-section-id="{{ section.id }}">
+  <header class="collection__header">
+    {% render 'breadcrumb', current: crumb %}
+    <h1 class="collection__title title-caps">{{ 'discovery.search.title' | t }}</h1>
+  </header>
+
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search-page__form">
+    <div class="search-page__field">
+      <label for="SearchPageInput-{{ section.id }}" class="visually-hidden">{{ 'discovery.search.title' | t }}</label>
+      <input class="search-page__input" id="SearchPageInput-{{ section.id }}" type="search" name="q" value="{{ terms }}" placeholder="{{ 'discovery.search.placeholder' | t }}" autocomplete="off">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button class="search-page__submit" type="submit">
+        {% render 'icons', icon: 'search' %}
+        <span class="visually-hidden">{{ 'discovery.search.submit' | t }}</span>
+      </button>
+    </div>
+  </form>
+
+  {%- if search.performed -%}
+    <hr class="search-page__rule">
+    {%- if search.results_count > 0 or search.filters.size > 0 -%}
+      {%- paginate search.results by section.settings.results_per_page -%}
+        {% render 'facets-layout',
+          results: search,
+          items: search.results,
+          paginate: paginate,
+          section: section,
+          enable_filtering: section.settings.enable_filtering,
+          filter_layout: section.settings.filter_layout,
+          show_sort: section.settings.show_sort
+        %}
+      {%- endpaginate -%}
+    {%- endif -%}
+  {%- endif -%}
+</div>
+
+<script src="{{ 'facets.js' | asset_url }}" defer></script>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "class": "section section--search",
+  "settings": [
+    { "type": "range", "id": "results_per_page", "label": "t:sections.main_collection.settings.products_per_page", "min": 8, "max": 48, "step": 4, "default": 28 },
+    { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_collection.settings.show_sort", "default": true },
+    { "type": "checkbox", "id": "enable_filtering", "label": "t:sections.main_collection.settings.enable_filtering", "default": true },
+    { "type": "select", "id": "filter_layout", "label": "t:sections.main_collection.settings.filter_layout", "default": "sidebar", "options": [
+      { "value": "sidebar", "label": "t:sections.main_collection.settings.filter_sidebar" },
+      { "value": "drawer", "label": "t:sections.main_collection.settings.filter_drawer" }
+    ] }
+  ]
+}
+{% endschema %}

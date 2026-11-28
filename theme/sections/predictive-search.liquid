@@ -1,0 +1,96 @@
+{%- comment -%}
+  Predictive search results, fetched by search.js from
+  /search/suggest?q=…&resources[type]=query,collection,product&resources[limit]=3&resources[limit_scope]=each&section_id=predictive-search
+  and inserted into the header's [data-predictive-search-results]. Owner: C3.
+{%- endcomment -%}
+{%- liquid
+  assign res = predictive_search.resources
+  assign terms = predictive_search.terms | escape
+  assign has_left = false
+  if res.queries.size > 0 or res.collections.size > 0
+    assign has_left = true
+  endif
+  assign option_index = 0
+-%}
+<div class="predictive" id="PredictiveSearchResults" data-predictive-terms="{{ terms }}">
+  {%- if predictive_search.performed -%}
+    {%- if has_left or res.products.size > 0 -%}
+      <div class="predictive__columns">
+        {%- if has_left -%}
+          <div class="predictive__column predictive__column--side">
+            {%- if res.queries.size > 0 -%}
+              <div class="predictive__group">
+                <h3 class="predictive__heading" id="predictive-queries">{{ 'discovery.search.suggestions' | t }}</h3>
+                <ul class="predictive__list" role="listbox" aria-labelledby="predictive-queries">
+                  {%- for query in res.queries -%}
+                    {%- assign option_index = option_index | plus: 1 -%}
+                    <li role="option" id="predictive-option-{{ option_index }}" aria-selected="false">
+                      <a class="predictive__query" href="{{ query.url }}" tabindex="-1">{{ query.styled_text }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+            {%- if res.collections.size > 0 -%}
+              <div class="predictive__group">
+                <h3 class="predictive__heading" id="predictive-collections">{{ 'discovery.search.collections' | t }}</h3>
+                <ul class="predictive__list" role="listbox" aria-labelledby="predictive-collections">
+                  {%- for collection in res.collections -%}
+                    {%- assign option_index = option_index | plus: 1 -%}
+                    <li role="option" id="predictive-option-{{ option_index }}" aria-selected="false">
+                      <a class="predictive__link" href="{{ collection.url }}" tabindex="-1">{{ collection.title | escape }}</a>
+                    </li>
+                  {%- endfor -%}
+                </ul>
+              </div>
+            {%- endif -%}
+          </div>
+        {%- endif -%}
+
+        {%- if res.products.size > 0 -%}
+          <div class="predictive__column predictive__column--products">
+            <div class="predictive__group">
+              <h3 class="predictive__heading" id="predictive-products">{{ 'discovery.search.products' | t }}</h3>
+              <ul class="predictive__list" role="listbox" aria-labelledby="predictive-products">
+                {%- for product in res.products -%}
+                  {%- assign option_index = option_index | plus: 1 -%}
+                  <li role="option" id="predictive-option-{{ option_index }}" aria-selected="false">
+                    <a class="predictive__product" href="{{ product.url }}" tabindex="-1">
+                      <span class="predictive__thumb">
+                        {%- if product.featured_image -%}
+                          {{ product.featured_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '', width: 80, height: 80 }}
+                        {%- else -%}
+                          {{ 'product-1' | placeholder_svg_tag: 'placeholder-svg' }}
+                        {%- endif -%}
+                      </span>
+                      <span class="predictive__product-info">
+                        <span class="predictive__product-title">{{ product.title | escape }}</span>
+                        {% render 'price', product: product, show_compare: true %}
+                      </span>
+                    </a>
+                  </li>
+                {%- endfor -%}
+              </ul>
+            </div>
+          </div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    {%- assign option_index = option_index | plus: 1 -%}
+    <div role="option" id="predictive-option-{{ option_index }}" aria-selected="false" class="predictive__footer">
+      <a class="predictive__all" href="{{ routes.search_url }}?q={{ predictive_search.terms | url_encode }}&options%5Bprefix%5D=last" tabindex="-1">
+        {%- if has_left or res.products.size > 0 -%}
+          {{ 'discovery.search.show_all' | t: terms: terms }}
+        {%- else -%}
+          {{ 'discovery.search.search_for' | t: terms: terms }}
+        {%- endif %} <span aria-hidden="true">&rarr;</span>
+      </a>
+    </div>
+    <p class="visually-hidden" role="status" data-predictive-status>{{ 'discovery.search.results_status' | t: count: res.products.size }}</p>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{ "name": "t:sections.predictive_search.name" }
+{% endschema %}
