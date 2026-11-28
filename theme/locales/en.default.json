@@ -93,8 +93,63 @@
       "page": "Page {{ number }}"
     }
   },
-  "products": {},
-  "cart": {},
+  "products": {
+    "product": {
+      "breadcrumb": "Breadcrumbs",
+      "home": "Home",
+      "add_to_cart": "Add to cart",
+      "sold_out": "Out of stock",
+      "choose_option": "Choose a {{ option }}",
+      "added": "Added to your cart",
+      "error": "Couldn't add to cart. Please try again.",
+      "value_sold_out": "(sold out)",
+      "gallery": "Product images",
+      "show_image": "Show image {{ index }}",
+      "image_of": "Image {{ index }} of {{ count }}",
+      "zoom": "Zoom image",
+      "close_zoom": "Close (esc)",
+      "previous_image": "Previous image",
+      "next_image": "Next image",
+      "share": "Share",
+      "pin_it": "Pin it",
+      "share_facebook": "Share on Facebook",
+      "share_x": "Share on X",
+      "share_pinterest": "Pin on Pinterest"
+    },
+    "recently_viewed": {
+      "from_price": "from {{ price }}"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "close": "Close cart",
+    "empty": "Your cart is currently empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "discounts": "Discounts",
+    "taxes_note": "Shipping, taxes, and discount codes calculated at checkout.",
+    "checkout": "Check out",
+    "discount_toggle": "Have a discount code?",
+    "discount_label": "Discount or voucher code",
+    "discount_placeholder": "Enter your discount or voucher code",
+    "discount_apply": "Apply",
+    "discount_help": "Gift cards are entered at checkout.",
+    "remove": "Remove",
+    "remove_label": "Remove {{ title }}",
+    "quantity": "Quantity",
+    "quantity_for": "Quantity for {{ title }}",
+    "increase": "Increase quantity for {{ title }}",
+    "decrease": "Decrease quantity for {{ title }}",
+    "price": "Price",
+    "product": "Product",
+    "total": "Total",
+    "error": "Couldn't update your cart. Please try again.",
+    "updated": "Cart updated",
+    "item_count": {
+      "one": "{{ count }} item",
+      "other": "{{ count }} items"
+    }
+  },
   "customer": {
     "errors": {
       "title": "Please adjust the following:"

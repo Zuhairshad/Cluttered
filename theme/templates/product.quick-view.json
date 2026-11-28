@@ -1,0 +1,90 @@
+{
+  "layout": false,
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "price": {
+          "type": "price"
+        },
+        "divider": {
+          "type": "divider"
+        },
+        "variant_picker": {
+          "type": "variant_picker"
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_buy_now": true
+          }
+        },
+        "sales_point_1": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "truck",
+            "text": "Delivered in 2 to 5 business days across the country"
+          }
+        },
+        "sales_point_2": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "check",
+            "text": "Cash on delivery available on eligible orders"
+          }
+        },
+        "sales_point_3": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "gift",
+            "text": "Free shipping on prepaid orders and orders above the threshold"
+          }
+        },
+        "sales_point_4": {
+          "type": "sales_point",
+          "settings": {
+            "icon": "heart",
+            "text": "Try pieces on at our partner stores before you buy"
+          }
+        },
+        "tab_delivery": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Delivery, payment and returns",
+            "content": "<p>Orders ship within 2 to 5 business days of confirmation. Peak seasons can take longer, and we will let you know if yours is delayed.</p><p>Pay by card, bank transfer or cash on delivery. Prepaid orders ship free.</p><p>If a piece arrives damaged, contact us within 48 hours and we will make it right.</p>",
+            "metafield": "custom.delivery"
+          }
+        },
+        "tab_care": {
+          "type": "collapsible_tab",
+          "settings": {
+            "heading": "Material and care",
+            "content": "",
+            "metafield": "custom.care"
+          }
+        }
+      },
+      "block_order": [
+        "price",
+        "divider",
+        "variant_picker",
+        "buy_buttons",
+        "sales_point_1",
+        "sales_point_2",
+        "sales_point_3",
+        "sales_point_4",
+        "tab_delivery",
+        "tab_care"
+      ],
+      "settings": {
+        "preselect": "first_if_available",
+        "enable_zoom": false,
+        "enable_sticky_atc": false,
+        "update_url": false
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

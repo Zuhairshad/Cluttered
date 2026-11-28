@@ -125,7 +125,8 @@
       "name": "FAQ",
       "heading": "Heading",
       "question": "Question",
-      "answer": "Answer"
+      "answer": "Answer",
+      "heading_level": "Heading level"
     },
     "rich_text": {
       "name": "Rich text",
@@ -164,6 +165,87 @@
     "main_article": {
       "name": "Article",
       "show_image": "Show featured image"
+    },
+    "main_product": {
+      "name": "Product information",
+      "settings": {
+        "preselect": {
+          "label": "Variant selection",
+          "info": "When the first variant is sold out, the reference store selects nothing and asks shoppers to choose.",
+          "first_if_available": "Select the first variant only if it is available",
+          "first_available": "Always select the first available variant"
+        },
+        "enable_zoom": "Enable image zoom",
+        "enable_sticky_atc": "Show sticky add-to-cart bar on mobile",
+        "enable_sticky_atc_info": "Appears after the main button scrolls out of view.",
+        "update_url": "Update the URL when a variant is selected"
+      },
+      "blocks": {
+        "price": {
+          "name": "Price"
+        },
+        "divider": {
+          "name": "Divider"
+        },
+        "variant_picker": {
+          "name": "Variant picker"
+        },
+        "buy_buttons": {
+          "name": "Buy buttons",
+          "settings": {
+            "show_buy_now": "Show dynamic checkout button"
+          }
+        },
+        "sales_point": {
+          "name": "Sales point",
+          "settings": {
+            "icon": "Icon",
+            "icon_truck": "Delivery",
+            "icon_check": "Check",
+            "icon_gift": "Gift",
+            "icon_heart": "Heart",
+            "text": "Text"
+          }
+        },
+        "description": {
+          "name": "Description"
+        },
+        "collapsible_tab": {
+          "name": "Collapsible tab",
+          "settings": {
+            "heading": "Heading",
+            "content": "Content",
+            "content_info": "Connect a dynamic source to use a product metafield.",
+            "metafield": "Fallback metafield",
+            "metafield_info": "namespace.key used when Content is empty, e.g. custom.care"
+          }
+        },
+        "share": {
+          "name": "Share buttons"
+        }
+      }
+    },
+    "product_recommendations": {
+      "name": "Product recommendations",
+      "settings": {
+        "heading": "Heading",
+        "products_to_show": "Products to show",
+        "show_recently_viewed": "Show recently viewed products",
+        "recently_viewed_heading": "Recently viewed heading"
+      }
+    },
+    "cart_drawer": {
+      "name": "Cart drawer",
+      "settings": {
+        "show_discount": "Show discount code field",
+        "discount_info": "The code is applied and validated at checkout (/checkout?discount=CODE)."
+      }
+    },
+    "main_cart": {
+      "name": "Cart",
+      "settings": {
+        "show_discount": "Show discount code field"
+      }
     },
     "announcement_bar": {
       "name": "Announcement bar",

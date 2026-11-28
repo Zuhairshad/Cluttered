@@ -35,8 +35,16 @@ Params (all optional except `product`): `sizes` (default `(min-width: 769px) 25v
 - Quick add, single variant: POST `/cart/add.js` with `sections: 'cart-drawer,header'`, then dispatches `cart:updated` ({cart, source:'product-card', sections}) and `cart:open`. Multi-variant: same as quick view.
 - Quick view: dispatches a cancelable `quick-view:open` on document with `detail: { url, trigger }`. C3's quick-view.js claims it with `preventDefault()`. Unclaimed, it navigates to the PDP.
 
-### `snippets/product-form.liquid` (C4, used by the PDP and C3's quick view)
-`{% render 'product-form', product: product, section_id: section.id, context: 'pdp' | 'quick-view' %}`. Native `{% form 'product' %}`, enhanced by `product.js`.
+### `snippets/product-form.liquid` (C4, used by the PDP and C3's quick view) — v1 (approved by lead)
+`{% render 'product-form', product: product, variant: current_variant, section_id: section.id, context: 'pdp' | 'quick-view', show_buy_now: true %}`. Native `{% form 'product' %}` (id `ProductForm-<section_id>`), enhanced by `product.js`.
+- `variant` blank means nothing is selected: a disabled "Choose a <option>". A sold-out variant gives a disabled "Out of stock" and hides Buy it now.
+- On submit it POSTs `/cart/add.js` `{items:[{id,quantity:1}], sections:<cart-drawer section id>, sections_url}`, then GETs `/cart.js`, then dispatches `cart:updated` `{cart, source:'product-form', sections}` followed by `cart:open`. A 422 shows the description inline in `[data-form-error]` and fires `cart:error`.
+
+### Quick view ↔ main-product (C3 ↔ C4) — v1 (approved by lead)
+- C3 fetches `${product.url}?section_id=<main-product section id>`. The response is self-contained: the gallery, picker, form and accordions, plus its own `product.css`/`product.js` tags. Recommendations, recently viewed and the sticky bar are separate sections, or are `[data-pdp-only]`.
+- Root: `<product-info data-section data-url data-product-handle>`. It's a custom element that boots in `connectedCallback`, so inserting it into the modal is enough. It also exposes `window.ProductInfo.init(rootEl)` and emits `product:ready` `{detail:{root}}` (bubbles). Variant changes emit `product:variant-change` `{variant, root}`.
+- In a modal (an ancestor matching `[data-quick-view]`, `dialog` or `.quick-view`) it does not update the URL or history, does not show the sticky bar and does not record recently viewed. `[data-pdp-only]` (breadcrumb, share, sticky bar) is hidden by `product.css` under `[data-quick-view]`/`.quick-view`.
+- **Fetch URL: `${product.url}?view=quick-view`.** `templates/product.quick-view.json` (C4) has `"layout": false` and a modal-tuned block set: no share or description, zoom/sticky/URL updates off. Parse the response and take `querySelector('product-info')`. That works both on Shopify (bare section) and in the LiquidJS preview (which still wraps the layout). On Shopify the template section id is `template--<id>__main`, so don't build `section_id` URLs from a card.
 
 ### Cart events (C4 owns them, everyone may listen or dispatch)
 - After any successful cart mutation, dispatch `document.dispatchEvent(new CustomEvent('cart:updated', { detail: { cart, source } }))`.
