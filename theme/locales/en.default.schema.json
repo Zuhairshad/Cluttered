@@ -121,6 +121,50 @@
       "padding_top": "Top padding",
       "padding_bottom": "Bottom padding"
     },
+    "faq": {
+      "name": "FAQ",
+      "heading": "Heading",
+      "question": "Question",
+      "answer": "Answer"
+    },
+    "rich_text": {
+      "name": "Rich text",
+      "heading": "Heading",
+      "heading_level": "Heading level",
+      "text": "Text",
+      "alignment": "Alignment",
+      "left": "Left",
+      "center": "Center",
+      "underline_links": "Underline links"
+    },
+    "contact_form": {
+      "name": "Contact form",
+      "heading": "Heading",
+      "show_phone": "Show phone field"
+    },
+    "store_locations": {
+      "name": "Store locations",
+      "heading": "Heading",
+      "heading_level": "Heading level",
+      "intro": "Intro",
+      "store": "Store",
+      "image": "Image",
+      "store_name": "Name",
+      "address": "Address",
+      "address_info": "One line per row.",
+      "directions_url": "Directions link"
+    },
+    "main_blog": {
+      "name": "Blog posts",
+      "per_page": "Articles per page",
+      "show_date": "Show date",
+      "show_author": "Show author",
+      "show_excerpt": "Show excerpt"
+    },
+    "main_article": {
+      "name": "Article",
+      "show_image": "Show featured image"
+    },
     "main_product": {
       "name": "Product information",
       "settings": {

@@ -1,0 +1,80 @@
+{%- comment -%}
+  Mobile menu drawer (left). Params: menu (linklist), section (header section, for social links).
+  The first top-level item and its first child start expanded (as measured). Owner: C2.
+{%- endcomment -%}
+<div class="menu-drawer" id="MenuDrawer" data-menu-drawer role="dialog" aria-modal="true" aria-label="{{ 'homepage.header.menu' | t }}" tabindex="-1" hidden>
+  <div class="menu-drawer__overlay" data-drawer-close></div>
+  <div class="menu-drawer__panel">
+    <div class="menu-drawer__top">
+      <button type="button" class="menu-drawer__close" data-drawer-close>
+        {% render 'icons', icon: 'close' %}
+        <span class="visually-hidden">{{ 'homepage.header.close_menu' | t }}</span>
+      </button>
+    </div>
+    <nav class="menu-drawer__nav" aria-label="{{ 'homepage.header.primary_nav' | t }}">
+      <ul class="menu-drawer__list" role="list">
+        {%- for link in menu.links -%}
+          {%- assign l1_open = forloop.first -%}
+          <li class="menu-drawer__item">
+            {%- if link.links.size > 0 -%}
+              {%- assign l1_id = 'MenuDrawer-' | append: forloop.index -%}
+              <div class="menu-drawer__row">
+                <a href="{{ link.url }}" class="menu-drawer__link menu-drawer__link--top">{{ link.title | escape }}</a>
+                <button type="button" class="menu-drawer__toggle" aria-expanded="{{ l1_open }}" aria-controls="{{ l1_id }}" data-collapsible-toggle>
+                  {% render 'icons', icon: 'chevron-down' %}
+                  <span class="visually-hidden">{{ link.title | escape }}</span>
+                </button>
+              </div>
+              <ul class="menu-drawer__sub" id="{{ l1_id }}" role="list"{% unless l1_open %} hidden{% endunless %}>
+                {%- for child in link.links -%}
+                  {%- assign l2_open = false -%}
+                  {%- if l1_open and forloop.first -%}{%- assign l2_open = true -%}{%- endif -%}
+                  <li class="menu-drawer__item">
+                    {%- if child.links.size > 0 -%}
+                      {%- capture l2_id -%}{{ l1_id }}-{{ forloop.index }}{%- endcapture -%}
+                      <div class="menu-drawer__row">
+                        <a href="{{ child.url }}" class="menu-drawer__link menu-drawer__link--top">{{ child.title | escape }}</a>
+                        <button type="button" class="menu-drawer__toggle menu-drawer__toggle--circle" aria-expanded="{{ l2_open }}" aria-controls="{{ l2_id }}" data-collapsible-toggle>
+                          {% render 'icons', icon: 'chevron-down' %}
+                          <span class="visually-hidden">{{ child.title | escape }}</span>
+                        </button>
+                      </div>
+                      <ul class="menu-drawer__grand" id="{{ l2_id }}" role="list"{% unless l2_open %} hidden{% endunless %}>
+                        {%- for grandchild in child.links -%}
+                          <li><a href="{{ grandchild.url }}" class="menu-drawer__link menu-drawer__link--sub">{{ grandchild.title | escape }}</a></li>
+                        {%- endfor -%}
+                      </ul>
+                    {%- else -%}
+                      <a href="{{ child.url }}" class="menu-drawer__link menu-drawer__link--top">{{ child.title | escape }}</a>
+                    {%- endif -%}
+                  </li>
+                {%- endfor -%}
+              </ul>
+            {%- else -%}
+              <a href="{{ link.url }}" class="menu-drawer__link menu-drawer__link--top"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- if shop.customer_accounts_enabled -%}
+          <li class="menu-drawer__item menu-drawer__item--account">
+            <a href="{% if customer %}{{ routes.account_url }}{% else %}{{ routes.account_login_url }}{% endif %}" class="menu-drawer__link menu-drawer__link--account">
+              {%- if customer -%}{{ 'homepage.header.account' | t }}{%- else -%}{{ 'homepage.header.log_in' | t }}{%- endif -%}
+            </a>
+          </li>
+        {%- endif -%}
+      </ul>
+    </nav>
+    {%- liquid
+      assign ig = section.settings.social_instagram
+      assign fb = section.settings.social_facebook
+      assign tt = section.settings.social_tiktok
+    -%}
+    {%- if ig != blank or fb != blank or tt != blank -%}
+      <ul class="menu-drawer__social" role="list">
+        {%- if ig != blank -%}<li><a href="{{ ig }}" target="_blank" rel="noopener">Instagram</a></li>{%- endif -%}
+        {%- if fb != blank -%}<li><a href="{{ fb }}" target="_blank" rel="noopener">Facebook</a></li>{%- endif -%}
+        {%- if tt != blank -%}<li><a href="{{ tt }}" target="_blank" rel="noopener">TikTok</a></li>{%- endif -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</div>
