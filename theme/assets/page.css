@@ -107,7 +107,7 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
 .product-grid-section__title { margin-bottom: 0; text-align: center; }
 @media (min-width: 769px) {
   .product-grid-section { padding-inline: 24px 28px; }
-  .product-grid-section__header { margin-bottom: 50px; }
+  .product-grid-section__header { margin: 0 2px 50px 6px; } /* header on the 30px page gutter (x30 w1380 at 1440), grid on 24/28 */
 }
 /* Outlined caps button (reference .btn--secondary): 12px/400/.3em, 8px 14px, 1px border, 35px tall. */
 .button-outline {

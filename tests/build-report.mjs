@@ -43,8 +43,13 @@ for (const [key, label, url, ref1440, ref390] of PAGES) {
     const refSrc = path.join(REF_DIR, 'screenshots', cls, `${refStem}.png`);
     if (!fs.existsSync(refSrc)) { console.warn(`missing reference ${refSrc}`); continue; }
     // compare-screenshots expects <name>-<vp>.png; link the reference capture (and its geometry, when one exists) under the report name.
+    // Some Phase 0 captures were taken at 2× DPR (e.g. 780px wide for 390). Normalise to the CSS viewport width so pixels compare 1:1.
     const refLink = path.join(REF_DIR, 'screenshots', cls, `${name}-${vp}.png`);
-    fs.rmSync(refLink, { force: true }); fs.symlinkSync(refSrc, refLink);
+    fs.rmSync(refLink, { force: true });
+    const refMeta = await sharp(refSrc).metadata();
+    if (refMeta.width !== Number(vp)) await sharp(refSrc).resize({ width: Number(vp) }).png().toFile(refLink);
+    else fs.symlinkSync(refSrc, refLink);
+    const refScale = refMeta.width / Number(vp);
     const geoSrc = path.join(REF_DIR, 'geometry', `${refStem}.json`);
     const geoLink = path.join(REF_DIR, 'geometry', `${name}-${vp}.json`);
     fs.rmSync(geoLink, { force: true }); if (fs.existsSync(geoSrc)) fs.symlinkSync(geoSrc, geoLink);
@@ -55,7 +60,7 @@ for (const [key, label, url, ref1440, ref390] of PAGES) {
     const local = path.join(QA_DIR, 'local', cls, `${name}-${vp}.png`);
     const W = vp === '1440' ? 560 : 260;
     const CAP = 2600;
-    const [a, b] = await Promise.all([refSrc, local].map(async (f) => {
+    const [a, b] = await Promise.all([refLink, local].map(async (f) => {
       const r = await sharp(f).resize({ width: W }).toBuffer({ resolveWithObject: true });
       return r.info.height <= CAP ? r : sharp(r.data).extract({ left: 0, top: 0, width: r.info.width, height: CAP }).toBuffer({ resolveWithObject: true });
     }));
@@ -66,7 +71,7 @@ for (const [key, label, url, ref1440, ref390] of PAGES) {
       .jpeg({ quality: 72 }).toFile(path.join(OUT, img));
     fs.copyFileSync(path.join(QA_DIR, 'diff', name, `${vp}-diff.png`), path.join(OUT, `${key}-${vp}-diff.png`));
     rows.push({ key, label, url, vp, img, diff: `${key}-${vp}-diff.png`, sim: report.similarityPct, ink: report.inkSimilarityPct, masked: report.maskedPct,
-      refH: report.size.reference[1], locH: report.size.local[1], refStem });
+      refH: report.size.reference[1], locH: report.size.local[1], refStem, refScale });
   }
 }
 
@@ -86,9 +91,9 @@ td.num{text-align:right}section{margin:0 0 48px}h2{font-size:18px;margin:0 0 4px
 </style></head><body><main>
 <h1>Stage 1 comparison report</h1>
 <p class="lead">Reference (left) vs our theme on the local preview (right). Generated ${new Date().toISOString().slice(0, 16).replace('T', ' ')} UTC by tests/build-report.mjs.
-Similarity = 100 − pixel mismatch % with image areas masked (our placeholder art differs by design). Ink similarity counts only non-background pixels, so it is much stricter.
+Reference captures taken at 2× pixel density are scaled to CSS pixels first. Similarity = 100 − pixel mismatch % with image areas masked (our placeholder art differs by design). Ink similarity counts only non-background pixels, so it is much stricter.
 Content (product names, copy, photography) differs by design. Layout, type and spacing are what is being recreated.</p>
-<table><thead><tr><th>Page</th><th>Viewport</th><th class="num">Similarity</th><th class="num">Ink similarity</th><th class="num">Masked</th><th class="num">Page height (ref / ours)</th></tr></thead><tbody>
+<table><thead><tr><th>Page</th><th>Viewport</th><th class="num">Similarity</th><th class="num">Ink similarity</th><th class="num">Masked</th><th class="num">Page height, CSS px (ref / ours)</th></tr></thead><tbody>
 ${rows.map((r) => `<tr><td><a href="#${r.key}">${esc(r.label)}</a></td><td>${r.vp}</td><td class="num">${r.sim}%</td><td class="num">${r.ink}%</td><td class="num">${r.masked}%</td><td class="num">${r.refH} / ${r.locH}</td></tr>`).join('\n')}
 </tbody></table>
 ${PAGES.map(([key, label, url]) => { const rs = rows.filter((r) => r.key === key); if (!rs.length) return ''; return `<section id="${key}"><h2>${esc(label)}</h2><p class="meta">Ours: ${esc(url)}</p>
