@@ -12,15 +12,22 @@
         "heading": "",
         "products_to_show": 4,
         "show_recently_viewed": true,
-        "recently_viewed_heading": "Recently viewed",
+        "recently_viewed_heading": "Recently viewed"
+      }
+    },
+    "popular-picks": {
+      "type": "product-grid",
+      "settings": {
+        "heading": "Popular picks",
         "collection": "bracelets",
-        "collection_heading": "Popular picks",
-        "collection_link_label": "View all"
+        "limit": 4,
+        "show_view_all": true
       }
     }
   },
   "order": [
     "main",
-    "recently-viewed"
+    "recently-viewed",
+    "popular-picks"
   ]
 }

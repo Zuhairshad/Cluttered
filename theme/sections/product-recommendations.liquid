@@ -50,28 +50,6 @@
       </div>
     </recently-viewed>
   {%- endif -%}
-  {%- assign picks = section.settings.collection -%}
-  {%- if picks != blank and picks.products.size > 0 -%}
-    <div class="pdp-recs__picks">
-      <div class="page-width pdp-recs__picks-header">
-        <h2 class="pdp-recs__heading">{{ section.settings.collection_heading | escape }}</h2>
-        {%- if section.settings.collection_link_label != blank -%}
-          <a class="button button--secondary pdp-recs__view-all" href="{{ picks.url }}">{{ section.settings.collection_link_label | escape }}</a>
-        {%- endif -%}
-      </div>
-      <div class="page-width pdp-recs__scroller">
-        <ul class="pdp-recs__grid" role="list" style="--recs-count: {{ limit }};">
-          {%- for p in picks.products limit: limit -%}
-            <li class="pdp-recs__item">{% render 'product-card', product: p, index: forloop.index, loading: 'lazy', sizes: '(min-width: 769px) 25vw, 45vw' %}</li>
-          {%- endfor -%}
-          {%- if section.settings.collection_link_label != blank -%}
-            <li class="pdp-recs__item pdp-recs__item--view-all"><a class="button button--secondary pdp-recs__view-all" href="{{ picks.url }}">{{ section.settings.collection_link_label | escape }}</a></li>
-          {%- endif -%}
-        </ul>
-      </div>
-    </div>
-  {%- endif -%}
-
 </div>
 
 {% schema %}
@@ -82,11 +60,7 @@
     { "type": "text", "id": "heading", "label": "t:sections.product_recommendations.settings.heading", "default": "You may also like" },
     { "type": "range", "id": "products_to_show", "label": "t:sections.product_recommendations.settings.products_to_show", "min": 2, "max": 8, "step": 1, "default": 4 },
     { "type": "checkbox", "id": "show_recently_viewed", "label": "t:sections.product_recommendations.settings.show_recently_viewed", "default": true },
-    { "type": "text", "id": "recently_viewed_heading", "label": "t:sections.product_recommendations.settings.recently_viewed_heading", "default": "Recently viewed" },
-    { "type": "header", "content": "t:sections.product_recommendations.settings.collection_header" },
-    { "type": "collection", "id": "collection", "label": "t:sections.product_recommendations.settings.collection", "info": "t:sections.product_recommendations.settings.collection_info" },
-    { "type": "text", "id": "collection_heading", "label": "t:sections.product_recommendations.settings.collection_heading", "default": "Popular picks" },
-    { "type": "text", "id": "collection_link_label", "label": "t:sections.product_recommendations.settings.collection_link_label", "default": "View all" }
+    { "type": "text", "id": "recently_viewed_heading", "label": "t:sections.product_recommendations.settings.recently_viewed_heading", "default": "Recently viewed" }
   ],
   "presets": [{ "name": "t:sections.product_recommendations.name" }],
   "enabled_on": { "templates": ["product", "cart"] }
