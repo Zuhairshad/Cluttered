@@ -1,0 +1,7 @@
+<div class="page-width main-page">
+  <h1 class="main-page__title">{{ page.title | escape }}</h1>
+  <div class="main-page__content rte">{{ page.content }}</div>
+</div>
+{% schema %}
+{ "name": "t:sections.main_page.name", "tag": "section", "class": "section" }
+{% endschema %}

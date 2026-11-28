@@ -1,0 +1,18 @@
+{
+ "linklists": {
+  "main-menu": { "title": "Main menu", "links": [
+   { "title": "New Arrivals", "url": "/collections/new-arrivals" },
+   { "title": "Earrings", "url": "/collections/earrings" },
+   { "title": "Necklaces", "url": "/collections/necklaces" },
+   { "title": "Rings", "url": "/collections/rings" },
+   { "title": "Bracelets", "url": "/collections/bracelets" },
+   { "title": "Sets", "url": "/collections/sets" },
+   { "title": "Shop All", "url": "/collections/all" }
+  ]},
+  "footer": { "title": "Footer", "links": [
+   { "title": "About", "url": "/pages/about" },
+   { "title": "Contact", "url": "/pages/contact" },
+   { "title": "Search", "url": "/search" }
+  ]}
+ }
+}

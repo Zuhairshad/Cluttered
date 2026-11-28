@@ -1,0 +1,20 @@
+{%- comment -%}
+  Shared responsive <img>. Params:
+  - image (required): image object
+  - sizes: sizes attribute (default 100vw)
+  - widths: comma list (default 360,540,720,900,1080,1296,1512,1728,2048)
+  - loading: 'lazy' (default) or 'eager'; eager also sets fetchpriority=high
+  - class, alt (defaults to image.alt)
+{%- endcomment -%}
+{%- liquid
+  assign widths = widths | default: '360,540,720,900,1080,1296,1512,1728,2048'
+  assign sizes = sizes | default: '100vw'
+  assign loading = loading | default: 'lazy'
+  assign alt_text = alt | default: image.alt | escape
+  if loading == 'eager'
+    assign priority = 'high'
+  else
+    assign priority = 'auto'
+  endif
+-%}
+{{ image | image_url: width: 2048 | image_tag: widths: widths, sizes: sizes, loading: loading, fetchpriority: priority, class: class, alt: alt_text }}

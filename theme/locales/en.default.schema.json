@@ -1,0 +1,44 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "background": "Background",
+      "text": "Text",
+      "text_muted": "Muted text",
+      "accent": "Accent",
+      "border": "Borders",
+      "sale": "Sale price",
+      "button": "Button",
+      "button_text": "Button text"
+    },
+    "typography": {
+      "name": "Typography",
+      "heading_font": "Heading font",
+      "body_font": "Body font"
+    },
+    "layout": {
+      "name": "Layout",
+      "page_width": "Page width",
+      "gutter_desktop": "Side padding (desktop)",
+      "gutter_mobile": "Side padding (mobile)"
+    },
+    "brand": {
+      "name": "Brand",
+      "favicon": "Favicon"
+    },
+    "cart": {
+      "name": "Cart",
+      "type": "Cart type",
+      "drawer": "Drawer",
+      "page": "Page"
+    }
+  },
+  "sections": {
+    "main_page": {
+      "name": "Page"
+    },
+    "main_404": {
+      "name": "404 page"
+    }
+  }
+}

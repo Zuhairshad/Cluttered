@@ -1,0 +1,9 @@
+{
+  "general": { "meta": { "tags": "Tagged \"{{ tags }}\"", "page": "Page {{ page }}" }, "404": { "title": "Page not found", "subtext": "The page you were looking for does not exist.", "link": "Continue shopping" } },
+  "accessibility": { "skip_to_content": "Skip to content", "close": "Close", "loading": "Loading" },
+  "homepage": {},
+  "sections": {},
+  "discovery": {},
+  "products": {},
+  "cart": {}
+}

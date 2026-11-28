@@ -1,0 +1,7 @@
+node_modules/
+qa/
+.DS_Store
+reference/screenshots/**/*.png
+reference/components/**/*.png
+reference/interactions/**/*.png
+reference/interactions/**/*.webm

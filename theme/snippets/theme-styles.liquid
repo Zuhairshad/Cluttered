@@ -1,0 +1,28 @@
+{%- comment -%} Global design tokens. Values come from Theme settings; see coordination/DESIGN_SYSTEM.md. {%- endcomment -%}
+{%- liquid
+  assign body_font = settings.type_body_font
+  assign heading_font = settings.type_heading_font
+-%}
+<style>
+  {{ body_font | font_face: font_display: 'swap' }}
+  {{ heading_font | font_face: font_display: 'swap' }}
+  :root {
+    --font-body: {{ body_font.family }}, {{ body_font.fallback_families }};
+    --font-body-weight: {{ body_font.weight }};
+    --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading-weight: {{ heading_font.weight }};
+
+    --color-bg: {{ settings.color_background }};
+    --color-text: {{ settings.color_text }};
+    --color-text-muted: {{ settings.color_text_muted }};
+    --color-accent: {{ settings.color_accent }};
+    --color-border: {{ settings.color_border }};
+    --color-sale: {{ settings.color_sale }};
+    --color-button-bg: {{ settings.color_button }};
+    --color-button-text: {{ settings.color_button_text }};
+
+    --page-width: {{ settings.page_width }}px;
+    --page-gutter: {{ settings.page_gutter_desktop }}px;
+    --page-gutter-mobile: {{ settings.page_gutter_mobile }}px;
+  }
+</style>

@@ -1,0 +1,3354 @@
+{
+ "snapshotOf": "placeholder",
+ "takenAt": "2026-11-28T07:39:46.613Z",
+ "products": [
+  {
+   "id": "gid://shopify/Product/9000000000000",
+   "handle": "halo-hoops",
+   "title": "Halo Hoops",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Halo Hoops is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Halo Hoops is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-29T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/halo-hoops-gold-1.webp",
+    "altText": "Halo Hoops in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/halo-hoops-gold-1.webp",
+      "altText": "Halo Hoops in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/halo-hoops-gold-2.webp",
+      "altText": "Halo Hoops in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/halo-hoops-silver-1.webp",
+      "altText": "Halo Hoops in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/halo-hoops-silver-2.webp",
+      "altText": "Halo Hoops in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000000",
+      "title": "Gold",
+      "availableForSale": true,
+      "price": {
+       "amount": "2490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/halo-hoops-gold-1.webp",
+       "altText": "Halo Hoops in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000001",
+      "title": "Silver",
+      "availableForSale": true,
+      "price": {
+       "amount": "2490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/halo-hoops-silver-1.webp",
+       "altText": "Halo Hoops in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000001",
+   "handle": "lune-studs",
+   "title": "Lune Studs",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Lune Studs is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Lune Studs is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-28T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/lune-studs-rose-1.webp",
+    "altText": "Lune Studs in rose",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/lune-studs-rose-1.webp",
+      "altText": "Lune Studs in rose",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/lune-studs-rose-2.webp",
+      "altText": "Lune Studs in rose, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000002",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "2990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/lune-studs-rose-1.webp",
+       "altText": "Lune Studs in rose",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000002",
+   "handle": "drop-pearl-earrings",
+   "title": "Drop Pearl Earrings",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Drop Pearl Earrings is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Drop Pearl Earrings is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-27T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/drop-pearl-earrings-pearl-1.webp",
+    "altText": "Drop Pearl Earrings in pearl",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/drop-pearl-earrings-pearl-1.webp",
+      "altText": "Drop Pearl Earrings in pearl",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/drop-pearl-earrings-pearl-2.webp",
+      "altText": "Drop Pearl Earrings in pearl, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000003",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "3490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/drop-pearl-earrings-pearl-1.webp",
+       "altText": "Drop Pearl Earrings in pearl",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000003",
+   "handle": "twist-huggies",
+   "title": "Twist Huggies",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Twist Huggies is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Twist Huggies is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-26T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/twist-huggies-gold-1.webp",
+    "altText": "Twist Huggies in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/twist-huggies-gold-1.webp",
+      "altText": "Twist Huggies in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/twist-huggies-gold-2.webp",
+      "altText": "Twist Huggies in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/twist-huggies-silver-1.webp",
+      "altText": "Twist Huggies in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/twist-huggies-silver-2.webp",
+      "altText": "Twist Huggies in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000004",
+      "title": "Gold",
+      "availableForSale": true,
+      "price": {
+       "amount": "2490"
+      },
+      "compareAtPrice": {
+       "amount": "3490"
+      },
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/twist-huggies-gold-1.webp",
+       "altText": "Twist Huggies in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000005",
+      "title": "Silver",
+      "availableForSale": true,
+      "price": {
+       "amount": "2490"
+      },
+      "compareAtPrice": {
+       "amount": "3490"
+      },
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/twist-huggies-silver-1.webp",
+       "altText": "Twist Huggies in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000004",
+   "handle": "petal-studs",
+   "title": "Petal Studs",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Petal Studs is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Petal Studs is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-25T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/petal-studs-silver-1.webp",
+    "altText": "Petal Studs in silver",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/petal-studs-silver-1.webp",
+      "altText": "Petal Studs in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/petal-studs-silver-2.webp",
+      "altText": "Petal Studs in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000006",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "2990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/petal-studs-silver-1.webp",
+       "altText": "Petal Studs in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000005",
+   "handle": "orbit-drops",
+   "title": "Orbit Drops",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Orbit Drops is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Orbit Drops is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-24T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/orbit-drops-rose-1.webp",
+    "altText": "Orbit Drops in rose",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/orbit-drops-rose-1.webp",
+      "altText": "Orbit Drops in rose",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/orbit-drops-rose-2.webp",
+      "altText": "Orbit Drops in rose, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000007",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "3490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/orbit-drops-rose-1.webp",
+       "altText": "Orbit Drops in rose",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000006",
+   "handle": "mini-hoops",
+   "title": "Mini Hoops",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Mini Hoops is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Mini Hoops is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-23T00:00:00.000Z",
+   "availableForSale": false,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/mini-hoops-gold-1.webp",
+    "altText": "Mini Hoops in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/mini-hoops-gold-1.webp",
+      "altText": "Mini Hoops in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/mini-hoops-gold-2.webp",
+      "altText": "Mini Hoops in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/mini-hoops-silver-1.webp",
+      "altText": "Mini Hoops in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/mini-hoops-silver-2.webp",
+      "altText": "Mini Hoops in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000008",
+      "title": "Gold",
+      "availableForSale": false,
+      "price": {
+       "amount": "2490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/mini-hoops-gold-1.webp",
+       "altText": "Mini Hoops in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000009",
+      "title": "Silver",
+      "availableForSale": false,
+      "price": {
+       "amount": "2490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/mini-hoops-silver-1.webp",
+       "altText": "Mini Hoops in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000007",
+   "handle": "starlit-ear-cuff",
+   "title": "Starlit Ear Cuff",
+   "vendor": "Atelier",
+   "productType": "earring",
+   "tags": [
+    "earrings",
+    "new"
+   ],
+   "description": " Starlit Ear Cuff is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Starlit Ear Cuff is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-22T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/starlit-ear-cuff-gold-1.webp",
+    "altText": "Starlit Ear Cuff in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/starlit-ear-cuff-gold-1.webp",
+      "altText": "Starlit Ear Cuff in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/starlit-ear-cuff-gold-2.webp",
+      "altText": "Starlit Ear Cuff in gold, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000010",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "2990"
+      },
+      "compareAtPrice": {
+       "amount": "4190"
+      },
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/starlit-ear-cuff-gold-1.webp",
+       "altText": "Starlit Ear Cuff in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "earrings",
+      "title": "earrings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000008",
+   "handle": "solitaire-pendant",
+   "title": "Solitaire Pendant",
+   "vendor": "Atelier",
+   "productType": "necklace",
+   "tags": [
+    "necklaces",
+    "new"
+   ],
+   "description": " Solitaire Pendant is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Solitaire Pendant is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-21T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/solitaire-pendant-gold-1.webp",
+    "altText": "Solitaire Pendant in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/solitaire-pendant-gold-1.webp",
+      "altText": "Solitaire Pendant in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/solitaire-pendant-gold-2.webp",
+      "altText": "Solitaire Pendant in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/solitaire-pendant-silver-1.webp",
+      "altText": "Solitaire Pendant in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/solitaire-pendant-silver-2.webp",
+      "altText": "Solitaire Pendant in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000011",
+      "title": "Gold",
+      "availableForSale": true,
+      "price": {
+       "amount": "3990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/solitaire-pendant-gold-1.webp",
+       "altText": "Solitaire Pendant in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000012",
+      "title": "Silver",
+      "availableForSale": true,
+      "price": {
+       "amount": "3990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/solitaire-pendant-silver-1.webp",
+       "altText": "Solitaire Pendant in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "necklaces",
+      "title": "necklaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000009",
+   "handle": "herringbone-chain",
+   "title": "Herringbone Chain",
+   "vendor": "Atelier",
+   "productType": "necklace",
+   "tags": [
+    "necklaces",
+    "new"
+   ],
+   "description": " Herringbone Chain is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Herringbone Chain is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-20T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/herringbone-chain-rose-1.webp",
+    "altText": "Herringbone Chain in rose",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/herringbone-chain-rose-1.webp",
+      "altText": "Herringbone Chain in rose",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/herringbone-chain-rose-2.webp",
+      "altText": "Herringbone Chain in rose, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000013",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "4490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/herringbone-chain-rose-1.webp",
+       "altText": "Herringbone Chain in rose",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "necklaces",
+      "title": "necklaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000010",
+   "handle": "pearl-choker",
+   "title": "Pearl Choker",
+   "vendor": "Atelier",
+   "productType": "necklace",
+   "tags": [
+    "necklaces",
+    "core"
+   ],
+   "description": " Pearl Choker is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Pearl Choker is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-19T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/pearl-choker-pearl-1.webp",
+    "altText": "Pearl Choker in pearl",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/pearl-choker-pearl-1.webp",
+      "altText": "Pearl Choker in pearl",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/pearl-choker-pearl-2.webp",
+      "altText": "Pearl Choker in pearl, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000014",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "4990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/pearl-choker-pearl-1.webp",
+       "altText": "Pearl Choker in pearl",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "necklaces",
+      "title": "necklaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000011",
+   "handle": "initial-necklace",
+   "title": "Initial Necklace",
+   "vendor": "Atelier",
+   "productType": "necklace",
+   "tags": [
+    "necklaces",
+    "core"
+   ],
+   "description": " Initial Necklace is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Initial Necklace is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-18T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/initial-necklace-gold-1.webp",
+    "altText": "Initial Necklace in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/initial-necklace-gold-1.webp",
+      "altText": "Initial Necklace in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/initial-necklace-gold-2.webp",
+      "altText": "Initial Necklace in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/initial-necklace-silver-1.webp",
+      "altText": "Initial Necklace in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/initial-necklace-silver-2.webp",
+      "altText": "Initial Necklace in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000015",
+      "title": "Gold",
+      "availableForSale": true,
+      "price": {
+       "amount": "3990"
+      },
+      "compareAtPrice": {
+       "amount": "5590"
+      },
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/initial-necklace-gold-1.webp",
+       "altText": "Initial Necklace in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000016",
+      "title": "Silver",
+      "availableForSale": true,
+      "price": {
+       "amount": "3990"
+      },
+      "compareAtPrice": {
+       "amount": "5590"
+      },
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/initial-necklace-silver-1.webp",
+       "altText": "Initial Necklace in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "necklaces",
+      "title": "necklaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000012",
+   "handle": "layered-chain",
+   "title": "Layered Chain",
+   "vendor": "Atelier",
+   "productType": "necklace",
+   "tags": [
+    "necklaces",
+    "core"
+   ],
+   "description": " Layered Chain is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Layered Chain is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-17T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/layered-chain-silver-1.webp",
+    "altText": "Layered Chain in silver",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/layered-chain-silver-1.webp",
+      "altText": "Layered Chain in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/layered-chain-silver-2.webp",
+      "altText": "Layered Chain in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000017",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "4490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/layered-chain-silver-1.webp",
+       "altText": "Layered Chain in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "necklaces",
+      "title": "necklaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000013",
+   "handle": "coin-pendant",
+   "title": "Coin Pendant",
+   "vendor": "Atelier",
+   "productType": "necklace",
+   "tags": [
+    "necklaces",
+    "core"
+   ],
+   "description": " Coin Pendant is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Coin Pendant is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-16T00:00:00.000Z",
+   "availableForSale": false,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/coin-pendant-rose-1.webp",
+    "altText": "Coin Pendant in rose",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/coin-pendant-rose-1.webp",
+      "altText": "Coin Pendant in rose",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/coin-pendant-rose-2.webp",
+      "altText": "Coin Pendant in rose, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000018",
+      "title": "Default Title",
+      "availableForSale": false,
+      "price": {
+       "amount": "4990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/coin-pendant-rose-1.webp",
+       "altText": "Coin Pendant in rose",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "necklaces",
+      "title": "necklaces"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000014",
+   "handle": "stacking-band",
+   "title": "Stacking Band",
+   "vendor": "Atelier",
+   "productType": "ring",
+   "tags": [
+    "rings",
+    "core"
+   ],
+   "description": " Stacking Band is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Stacking Band is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-15T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    },
+    {
+     "name": "Size",
+     "optionValues": [
+      {
+       "name": "6",
+       "swatch": null
+      },
+      {
+       "name": "7",
+       "swatch": null
+      },
+      {
+       "name": "8",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/stacking-band-gold-1.webp",
+    "altText": "Stacking Band in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/stacking-band-gold-1.webp",
+      "altText": "Stacking Band in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/stacking-band-gold-2.webp",
+      "altText": "Stacking Band in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/stacking-band-silver-1.webp",
+      "altText": "Stacking Band in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/stacking-band-silver-2.webp",
+      "altText": "Stacking Band in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000019",
+      "title": "Gold / 6",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       },
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/stacking-band-gold-1.webp",
+       "altText": "Stacking Band in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000020",
+      "title": "Gold / 7",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       },
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/stacking-band-gold-1.webp",
+       "altText": "Stacking Band in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000021",
+      "title": "Gold / 8",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       },
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/stacking-band-gold-1.webp",
+       "altText": "Stacking Band in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000022",
+      "title": "Silver / 6",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       },
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/stacking-band-silver-1.webp",
+       "altText": "Stacking Band in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000023",
+      "title": "Silver / 7",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       },
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/stacking-band-silver-1.webp",
+       "altText": "Stacking Band in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000024",
+      "title": "Silver / 8",
+      "availableForSale": false,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       },
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/stacking-band-silver-1.webp",
+       "altText": "Stacking Band in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "rings",
+      "title": "rings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000015",
+   "handle": "signet-ring",
+   "title": "Signet Ring",
+   "vendor": "Atelier",
+   "productType": "ring",
+   "tags": [
+    "rings",
+    "core"
+   ],
+   "description": " Signet Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Signet Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-14T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Size",
+     "optionValues": [
+      {
+       "name": "6",
+       "swatch": null
+      },
+      {
+       "name": "7",
+       "swatch": null
+      },
+      {
+       "name": "8",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/signet-ring-gold-1.webp",
+    "altText": "Signet Ring in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/signet-ring-gold-1.webp",
+      "altText": "Signet Ring in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/signet-ring-gold-2.webp",
+      "altText": "Signet Ring in gold, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000025",
+      "title": "6",
+      "availableForSale": true,
+      "price": {
+       "amount": "2790"
+      },
+      "compareAtPrice": {
+       "amount": "3910"
+      },
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/signet-ring-gold-1.webp",
+       "altText": "Signet Ring in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000026",
+      "title": "7",
+      "availableForSale": true,
+      "price": {
+       "amount": "2790"
+      },
+      "compareAtPrice": {
+       "amount": "3910"
+      },
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/signet-ring-gold-1.webp",
+       "altText": "Signet Ring in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000027",
+      "title": "8",
+      "availableForSale": false,
+      "price": {
+       "amount": "2790"
+      },
+      "compareAtPrice": {
+       "amount": "3910"
+      },
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/signet-ring-gold-1.webp",
+       "altText": "Signet Ring in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "rings",
+      "title": "rings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000016",
+   "handle": "halo-ring",
+   "title": "Halo Ring",
+   "vendor": "Atelier",
+   "productType": "ring",
+   "tags": [
+    "rings",
+    "core"
+   ],
+   "description": " Halo Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Halo Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-13T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Size",
+     "optionValues": [
+      {
+       "name": "6",
+       "swatch": null
+      },
+      {
+       "name": "7",
+       "swatch": null
+      },
+      {
+       "name": "8",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/halo-ring-silver-1.webp",
+    "altText": "Halo Ring in silver",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/halo-ring-silver-1.webp",
+      "altText": "Halo Ring in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/halo-ring-silver-2.webp",
+      "altText": "Halo Ring in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000028",
+      "title": "6",
+      "availableForSale": true,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/halo-ring-silver-1.webp",
+       "altText": "Halo Ring in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000029",
+      "title": "7",
+      "availableForSale": true,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/halo-ring-silver-1.webp",
+       "altText": "Halo Ring in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000030",
+      "title": "8",
+      "availableForSale": false,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/halo-ring-silver-1.webp",
+       "altText": "Halo Ring in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "rings",
+      "title": "rings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000017",
+   "handle": "twisted-band",
+   "title": "Twisted Band",
+   "vendor": "Atelier",
+   "productType": "ring",
+   "tags": [
+    "rings",
+    "core"
+   ],
+   "description": " Twisted Band is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Twisted Band is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-12T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    },
+    {
+     "name": "Size",
+     "optionValues": [
+      {
+       "name": "6",
+       "swatch": null
+      },
+      {
+       "name": "7",
+       "swatch": null
+      },
+      {
+       "name": "8",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/twisted-band-gold-1.webp",
+    "altText": "Twisted Band in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/twisted-band-gold-1.webp",
+      "altText": "Twisted Band in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/twisted-band-gold-2.webp",
+      "altText": "Twisted Band in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/twisted-band-silver-1.webp",
+      "altText": "Twisted Band in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/twisted-band-silver-2.webp",
+      "altText": "Twisted Band in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000031",
+      "title": "Gold / 6",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       },
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/twisted-band-gold-1.webp",
+       "altText": "Twisted Band in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000032",
+      "title": "Gold / 7",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       },
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/twisted-band-gold-1.webp",
+       "altText": "Twisted Band in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000033",
+      "title": "Gold / 8",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       },
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/twisted-band-gold-1.webp",
+       "altText": "Twisted Band in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000034",
+      "title": "Silver / 6",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       },
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/twisted-band-silver-1.webp",
+       "altText": "Twisted Band in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000035",
+      "title": "Silver / 7",
+      "availableForSale": true,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       },
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/twisted-band-silver-1.webp",
+       "altText": "Twisted Band in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000036",
+      "title": "Silver / 8",
+      "availableForSale": false,
+      "price": {
+       "amount": "2290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       },
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/twisted-band-silver-1.webp",
+       "altText": "Twisted Band in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "rings",
+      "title": "rings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000018",
+   "handle": "open-pearl-ring",
+   "title": "Open Pearl Ring",
+   "vendor": "Atelier",
+   "productType": "ring",
+   "tags": [
+    "rings",
+    "core"
+   ],
+   "description": " Open Pearl Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Open Pearl Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-11T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Size",
+     "optionValues": [
+      {
+       "name": "6",
+       "swatch": null
+      },
+      {
+       "name": "7",
+       "swatch": null
+      },
+      {
+       "name": "8",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/open-pearl-ring-pearl-1.webp",
+    "altText": "Open Pearl Ring in pearl",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/open-pearl-ring-pearl-1.webp",
+      "altText": "Open Pearl Ring in pearl",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/open-pearl-ring-pearl-2.webp",
+      "altText": "Open Pearl Ring in pearl, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000037",
+      "title": "6",
+      "availableForSale": true,
+      "price": {
+       "amount": "2790"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/open-pearl-ring-pearl-1.webp",
+       "altText": "Open Pearl Ring in pearl",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000038",
+      "title": "7",
+      "availableForSale": true,
+      "price": {
+       "amount": "2790"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/open-pearl-ring-pearl-1.webp",
+       "altText": "Open Pearl Ring in pearl",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000039",
+      "title": "8",
+      "availableForSale": false,
+      "price": {
+       "amount": "2790"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/open-pearl-ring-pearl-1.webp",
+       "altText": "Open Pearl Ring in pearl",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "rings",
+      "title": "rings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000019",
+   "handle": "dome-ring",
+   "title": "Dome Ring",
+   "vendor": "Atelier",
+   "productType": "ring",
+   "tags": [
+    "rings",
+    "core"
+   ],
+   "description": " Dome Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Dome Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-10T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Size",
+     "optionValues": [
+      {
+       "name": "6",
+       "swatch": null
+      },
+      {
+       "name": "7",
+       "swatch": null
+      },
+      {
+       "name": "8",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/dome-ring-gold-1.webp",
+    "altText": "Dome Ring in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/dome-ring-gold-1.webp",
+      "altText": "Dome Ring in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/dome-ring-gold-2.webp",
+      "altText": "Dome Ring in gold, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000040",
+      "title": "6",
+      "availableForSale": true,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": {
+       "amount": "4610"
+      },
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "6"
+       }
+      ],
+      "image": {
+       "url": "/images/dome-ring-gold-1.webp",
+       "altText": "Dome Ring in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000041",
+      "title": "7",
+      "availableForSale": true,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": {
+       "amount": "4610"
+      },
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "7"
+       }
+      ],
+      "image": {
+       "url": "/images/dome-ring-gold-1.webp",
+       "altText": "Dome Ring in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000042",
+      "title": "8",
+      "availableForSale": false,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": {
+       "amount": "4610"
+      },
+      "selectedOptions": [
+       {
+        "name": "Size",
+        "value": "8"
+       }
+      ],
+      "image": {
+       "url": "/images/dome-ring-gold-1.webp",
+       "altText": "Dome Ring in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "rings",
+      "title": "rings"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000020",
+   "handle": "tennis-bracelet",
+   "title": "Tennis Bracelet",
+   "vendor": "Atelier",
+   "productType": "bracelet",
+   "tags": [
+    "bracelets",
+    "core"
+   ],
+   "description": " Tennis Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Tennis Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-09T00:00:00.000Z",
+   "availableForSale": false,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/tennis-bracelet-gold-1.webp",
+    "altText": "Tennis Bracelet in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/tennis-bracelet-gold-1.webp",
+      "altText": "Tennis Bracelet in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/tennis-bracelet-gold-2.webp",
+      "altText": "Tennis Bracelet in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/tennis-bracelet-silver-1.webp",
+      "altText": "Tennis Bracelet in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/tennis-bracelet-silver-2.webp",
+      "altText": "Tennis Bracelet in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000043",
+      "title": "Gold",
+      "availableForSale": false,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/tennis-bracelet-gold-1.webp",
+       "altText": "Tennis Bracelet in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000044",
+      "title": "Silver",
+      "availableForSale": false,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/tennis-bracelet-silver-1.webp",
+       "altText": "Tennis Bracelet in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "bracelets",
+      "title": "bracelets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000021",
+   "handle": "cuff-bangle",
+   "title": "Cuff Bangle",
+   "vendor": "Atelier",
+   "productType": "bracelet",
+   "tags": [
+    "bracelets",
+    "core"
+   ],
+   "description": " Cuff Bangle is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Cuff Bangle is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-08T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/cuff-bangle-rose-1.webp",
+    "altText": "Cuff Bangle in rose",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/cuff-bangle-rose-1.webp",
+      "altText": "Cuff Bangle in rose",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/cuff-bangle-rose-2.webp",
+      "altText": "Cuff Bangle in rose, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000045",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "3790"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/cuff-bangle-rose-1.webp",
+       "altText": "Cuff Bangle in rose",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "bracelets",
+      "title": "bracelets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000022",
+   "handle": "paperclip-bracelet",
+   "title": "Paperclip Bracelet",
+   "vendor": "Atelier",
+   "productType": "bracelet",
+   "tags": [
+    "bracelets",
+    "core"
+   ],
+   "description": " Paperclip Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Paperclip Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-07T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/paperclip-bracelet-pearl-1.webp",
+    "altText": "Paperclip Bracelet in pearl",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/paperclip-bracelet-pearl-1.webp",
+      "altText": "Paperclip Bracelet in pearl",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/paperclip-bracelet-pearl-2.webp",
+      "altText": "Paperclip Bracelet in pearl, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000046",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "4290"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/paperclip-bracelet-pearl-1.webp",
+       "altText": "Paperclip Bracelet in pearl",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "bracelets",
+      "title": "bracelets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000023",
+   "handle": "charm-bracelet",
+   "title": "Charm Bracelet",
+   "vendor": "Atelier",
+   "productType": "bracelet",
+   "tags": [
+    "bracelets",
+    "core"
+   ],
+   "description": " Charm Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Charm Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-06T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Color",
+     "optionValues": [
+      {
+       "name": "Gold",
+       "swatch": null
+      },
+      {
+       "name": "Silver",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/charm-bracelet-gold-1.webp",
+    "altText": "Charm Bracelet in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/charm-bracelet-gold-1.webp",
+      "altText": "Charm Bracelet in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/charm-bracelet-gold-2.webp",
+      "altText": "Charm Bracelet in gold, detail",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/charm-bracelet-silver-1.webp",
+      "altText": "Charm Bracelet in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/charm-bracelet-silver-2.webp",
+      "altText": "Charm Bracelet in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000047",
+      "title": "Gold",
+      "availableForSale": true,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": {
+       "amount": "4610"
+      },
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Gold"
+       }
+      ],
+      "image": {
+       "url": "/images/charm-bracelet-gold-1.webp",
+       "altText": "Charm Bracelet in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     },
+     {
+      "id": "gid://shopify/ProductVariant/50000000000048",
+      "title": "Silver",
+      "availableForSale": true,
+      "price": {
+       "amount": "3290"
+      },
+      "compareAtPrice": {
+       "amount": "4610"
+      },
+      "selectedOptions": [
+       {
+        "name": "Color",
+        "value": "Silver"
+       }
+      ],
+      "image": {
+       "url": "/images/charm-bracelet-silver-1.webp",
+       "altText": "Charm Bracelet in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "bracelets",
+      "title": "bracelets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000024",
+   "handle": "bead-bracelet",
+   "title": "Bead Bracelet",
+   "vendor": "Atelier",
+   "productType": "bracelet",
+   "tags": [
+    "bracelets",
+    "core"
+   ],
+   "description": " Bead Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Bead Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-05T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/bead-bracelet-silver-1.webp",
+    "altText": "Bead Bracelet in silver",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/bead-bracelet-silver-1.webp",
+      "altText": "Bead Bracelet in silver",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/bead-bracelet-silver-2.webp",
+      "altText": "Bead Bracelet in silver, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000049",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "3790"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/bead-bracelet-silver-1.webp",
+       "altText": "Bead Bracelet in silver",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "bracelets",
+      "title": "bracelets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000025",
+   "handle": "bridal-set",
+   "title": "Bridal Set",
+   "vendor": "Atelier",
+   "productType": "set",
+   "tags": [
+    "sets",
+    "core"
+   ],
+   "description": " Bridal Set is a placeholder set for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Bridal Set is a placeholder set for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-04T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/bridal-set-gold-1.webp",
+    "altText": "Bridal Set in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/bridal-set-gold-1.webp",
+      "altText": "Bridal Set in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/bridal-set-gold-2.webp",
+      "altText": "Bridal Set in gold, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000050",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "6990"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/bridal-set-gold-1.webp",
+       "altText": "Bridal Set in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "sets",
+      "title": "sets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000026",
+   "handle": "everyday-set",
+   "title": "Everyday Set",
+   "vendor": "Atelier",
+   "productType": "set",
+   "tags": [
+    "sets",
+    "core"
+   ],
+   "description": " Everyday Set is a placeholder set for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Everyday Set is a placeholder set for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-03T00:00:00.000Z",
+   "availableForSale": true,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/everyday-set-gold-1.webp",
+    "altText": "Everyday Set in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/everyday-set-gold-1.webp",
+      "altText": "Everyday Set in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/everyday-set-gold-2.webp",
+      "altText": "Everyday Set in gold, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000051",
+      "title": "Default Title",
+      "availableForSale": true,
+      "price": {
+       "amount": "7490"
+      },
+      "compareAtPrice": null,
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/everyday-set-gold-1.webp",
+       "altText": "Everyday Set in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "sets",
+      "title": "sets"
+     }
+    ]
+   }
+  },
+  {
+   "id": "gid://shopify/Product/9000000000027",
+   "handle": "pearl-gift-set",
+   "title": "Pearl Gift Set",
+   "vendor": "Atelier",
+   "productType": "set",
+   "tags": [
+    "sets",
+    "core"
+   ],
+   "description": " Pearl Gift Set is a placeholder set for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
+   "descriptionHtml": "<p>Pearl Gift Set is a placeholder set for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "createdAt": "2026-11-02T00:00:00.000Z",
+   "availableForSale": false,
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "options": [
+    {
+     "name": "Title",
+     "optionValues": [
+      {
+       "name": "Default Title",
+       "swatch": null
+      }
+     ]
+    }
+   ],
+   "featuredImage": {
+    "url": "/images/pearl-gift-set-gold-1.webp",
+    "altText": "Pearl Gift Set in gold",
+    "width": 1000,
+    "height": 1250
+   },
+   "images": {
+    "nodes": [
+     {
+      "url": "/images/pearl-gift-set-gold-1.webp",
+      "altText": "Pearl Gift Set in gold",
+      "width": 1000,
+      "height": 1250
+     },
+     {
+      "url": "/images/pearl-gift-set-gold-2.webp",
+      "altText": "Pearl Gift Set in gold, detail",
+      "width": 1000,
+      "height": 1250
+     }
+    ]
+   },
+   "variants": {
+    "nodes": [
+     {
+      "id": "gid://shopify/ProductVariant/50000000000052",
+      "title": "Default Title",
+      "availableForSale": false,
+      "price": {
+       "amount": "7990"
+      },
+      "compareAtPrice": {
+       "amount": "11190"
+      },
+      "selectedOptions": [
+       {
+        "name": "Title",
+        "value": "Default Title"
+       }
+      ],
+      "image": {
+       "url": "/images/pearl-gift-set-gold-1.webp",
+       "altText": "Pearl Gift Set in gold",
+       "width": 1000,
+       "height": 1250
+      }
+     }
+    ]
+   },
+   "collections": {
+    "nodes": [
+     {
+      "handle": "sets",
+      "title": "sets"
+     }
+    ]
+   }
+  }
+ ],
+ "collections": [
+  {
+   "id": "gid://shopify/Collection/600008",
+   "handle": "earrings",
+   "title": "Earrings",
+   "description": "",
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "image": null,
+   "productHandles": [
+    "halo-hoops",
+    "lune-studs",
+    "drop-pearl-earrings",
+    "twist-huggies",
+    "petal-studs",
+    "orbit-drops",
+    "mini-hoops",
+    "starlit-ear-cuff"
+   ]
+  },
+  {
+   "id": "gid://shopify/Collection/600009",
+   "handle": "necklaces",
+   "title": "Necklaces",
+   "description": "",
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "image": null,
+   "productHandles": [
+    "solitaire-pendant",
+    "herringbone-chain",
+    "pearl-choker",
+    "initial-necklace",
+    "layered-chain",
+    "coin-pendant"
+   ]
+  },
+  {
+   "id": "gid://shopify/Collection/600005",
+   "handle": "rings",
+   "title": "Rings",
+   "description": "",
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "image": null,
+   "productHandles": [
+    "stacking-band",
+    "signet-ring",
+    "halo-ring",
+    "twisted-band",
+    "open-pearl-ring",
+    "dome-ring"
+   ]
+  },
+  {
+   "id": "gid://shopify/Collection/600009",
+   "handle": "bracelets",
+   "title": "Bracelets",
+   "description": "",
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "image": null,
+   "productHandles": [
+    "tennis-bracelet",
+    "cuff-bangle",
+    "paperclip-bracelet",
+    "charm-bracelet",
+    "bead-bracelet"
+   ]
+  },
+  {
+   "id": "gid://shopify/Collection/600004",
+   "handle": "sets",
+   "title": "Sets",
+   "description": "",
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "image": null,
+   "productHandles": [
+    "bridal-set",
+    "everyday-set",
+    "pearl-gift-set"
+   ]
+  },
+  {
+   "id": "gid://shopify/Collection/600900",
+   "handle": "new-arrivals",
+   "title": "New Arrivals",
+   "description": "",
+   "descriptionHtml": "",
+   "seo": {
+    "title": null,
+    "description": null
+   },
+   "image": null,
+   "productHandles": [
+    "halo-hoops",
+    "lune-studs",
+    "drop-pearl-earrings",
+    "twist-huggies",
+    "petal-studs",
+    "orbit-drops",
+    "mini-hoops",
+    "starlit-ear-cuff",
+    "solitaire-pendant",
+    "herringbone-chain",
+    "pearl-choker",
+    "initial-necklace"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "gid://shopify/Page/1",
+   "handle": "about",
+   "title": "About",
+   "body": "<p>Placeholder about page.</p>",
+   "bodySummary": "",
+   "seo": {
+    "title": null,
+    "description": null
+   }
+  },
+  {
+   "id": "gid://shopify/Page/2",
+   "handle": "contact",
+   "title": "Contact",
+   "body": "",
+   "bodySummary": "",
+   "seo": {
+    "title": null,
+    "description": null
+   }
+  }
+ ],
+ "blogs": [
+  {
+   "handle": "news",
+   "title": "News",
+   "articles": []
+  }
+ ]
+}
