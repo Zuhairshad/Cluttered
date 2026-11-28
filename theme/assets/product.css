@@ -77,9 +77,9 @@
 @media (max-width: 768px) { .pdp-zoom__arrow { display: none; } .pdp-zoom__close { top: 12px; right: 12px; } }
 
 /* ------------------------------------------------------------ meta column */
-.pdp__breadcrumb { display: flex; gap: 0.3em; font-size: 11.9px; line-height: 16px; letter-spacing: 0.05em; margin-bottom: 10px; }
-.pdp__breadcrumb a:hover { text-decoration: underline; }
-@media (max-width: 768px) { .pdp__breadcrumb { justify-content: center; } }
+/* Shared breadcrumb ("Home /" only, as on the reference PDP); left-aligned on desktop. */
+@media (min-width: 769px) { .pdp__breadcrumb .breadcrumb { text-align: left; } }
+@media (max-width: 768px) { .pdp__breadcrumb .breadcrumb { margin-bottom: 10px; } }
 .pdp__title { font-size: 18.7px; line-height: 1.1; }
 @media (max-width: 768px) { .pdp__title { font-size: 16.06px; } }
 
@@ -132,7 +132,6 @@
 .pdp__sales-icon { flex: none; width: 22px; height: 22px; }
 .pdp__description { margin-top: 20px; line-height: 16px; }
 .pdp__description ul { margin: 0; padding-left: 30px; }
-.rte.pdp__description > * + * { margin-top: 25px; }
 
 .pdp__tab { border: 1px solid var(--color-border); }
 .pdp__description + .pdp__tab, .pdp__sales-point + .pdp__tab, .pdp__buy + .pdp__tab { margin-top: 25px; }

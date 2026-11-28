@@ -34,10 +34,7 @@
 
       <div class="pdp__info">
         <div class="pdp__header">
-          <nav class="pdp__breadcrumb" aria-label="{{ 'products.product.breadcrumb' | t }}" data-pdp-only>
-            <a href="{{ routes.root_url }}">{{ 'products.product.home' | t }}</a>
-            <span aria-hidden="true">/</span>
-          </nav>
+          <div class="pdp__breadcrumb" data-pdp-only>{% render 'breadcrumb' %}</div>
           <h1 class="title-caps pdp__title">{{ product.title | escape }}</h1>
         </div>
 
