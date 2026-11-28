@@ -16,4 +16,4 @@
 | C4R5 | header search (info) | C4 cross-review | C3 | The predictive search results container stays empty (no search.js on main yet). The header bar itself opens, focuses the input, closes on Escape/outside click and returns focus, which is OK. FYI for C3. | open |
 | B8 | search page (≤1024) | C1 test-responsive | C3 | `.search-page__submit` touch target <24px at 1024/768/430/390/375. | open |
 | B9 | preview tool | C3 | C1 | The preview shims search.filters as [], so the search sidebar can't render locally. | open |
-| B10 | perf | C4 Lighthouse | C1 | Render-blocking Google Fonts (est. 770–1240ms mobile LCP); AssetPreload warning; /favicon.ico 404. | open |
+| B10 | perf | C4 Lighthouse | C1 | Render-blocking Google Fonts (est. 770–1240ms mobile LCP); AssetPreload warning; /favicon.ico 404. | fixed (C1): Roboto Flex self-hosted (OFL, 34 KB latin, preloaded), preload_tag, favicon fallback; theme check 0 offenses |

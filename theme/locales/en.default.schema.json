@@ -36,7 +36,7 @@
       "heading_font": "Heading font",
       "body_font": "Body font",
       "roboto_flex": "Use Roboto Flex for body text",
-      "roboto_flex_info": "Loads Roboto Flex from Google Fonts and falls back to the body font above."
+      "roboto_flex_info": "Uses the theme's bundled Roboto Flex (Open Font License). Turn off to use the body font above."
     },
     "layout": {
       "name": "Layout",
