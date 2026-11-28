@@ -23,15 +23,15 @@ Tests: `tests/<area>-*.mjs` belong to their area owner. `tests/lib/*` and the sh
 {%- render 'card-assets' -%}  {%- comment -%} once per section, at the top {%- endcomment -%}
 <ul class="your-grid" role="list">
   {%- for product in collection.products limit: 8 -%}
-    <li>{% render 'product-card', product: product, index: forloop.index, sizes: '(min-width: 750px) 25vw, 50vw' %}</li>
+    <li>{% render 'product-card', product: product, index: forloop.index, sizes: '(min-width: 769px) 25vw, 50vw' %}</li>
   {%- endfor -%}
 </ul>
 ```
-Params (all optional except `product`): `sizes` (default `(min-width: 750px) 25vw, 50vw`), `loading` (`lazy`/`eager`; blank → eager for `index` ≤ 4), `index`, `image_ratio` (`portrait` 2:3 default | `square` | `natural`), `show_secondary_image`, `show_quick_add`, `show_quick_view`, `show_swatches` (all default true; pass `false` to hide).
+Params (all optional except `product`): `sizes` (default `(min-width: 769px) 25vw, 50vw`), `loading` (`lazy`/`eager`; blank → eager for `index` ≤ 4), `index`, `image_ratio` (`portrait` 2:3 default | `square` | `natural`), `show_secondary_image`, `show_quick_add`, `show_quick_view`, `show_swatches` (all default true; pass `false` to hide).
 - Renders `div.product-card[data-product-card]` (`.product-card--sold-out`, `--on-sale`, `--has-secondary`) > `.card__media` (badge, slider, secondary hover image, quick add, quick view) > `.card__info` (`a.card__link.card__title` + `price`) > `ul.card__swatches`. No grid/wrapper: the caller owns the grid. The title link's `::after` makes the whole card clickable (`.product-card` is `position: relative`, so wrappers need nothing).
 - `product` blank → placeholder card.
 - Assets: `{% render 'card-assets' %}` emits `product-card.css` + `product-card.js` (a capture guard can't work across `render`, so each section includes it once; duplicates are harmless).
-- Behaviour: desktop (≥750px + fine pointer) hover shows the 2nd image (0.2s fade) plus "QUICK ADD" and "Quick view" bars. Touch/mobile gets a scroll-snap image slider with dots and a round "+" quick add.
+- Behaviour: desktop (≥769px + fine pointer) hover shows the 2nd image (0.2s fade) plus "QUICK ADD" and "Quick view" bars. Touch/mobile gets a scroll-snap image slider with dots and a round "+" quick add.
 - Quick add, single variant: POST `/cart/add.js` with `sections: 'cart-drawer,header'`, then dispatches `cart:updated` ({cart, source:'product-card', sections}) and `cart:open`. Multi-variant: same as quick view.
 - Quick view: dispatches a cancelable `quick-view:open` on document with `detail: { url, trigger }`. C3's quick-view.js claims it with `preventDefault()`. Unclaimed, it navigates to the PDP.
 

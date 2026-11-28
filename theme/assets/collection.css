@@ -3,7 +3,7 @@
 .collection__header { text-align: center; padding: 0 18px; margin-bottom: 22px; }
 .breadcrumb { font-size: 12px; line-height: 16px; letter-spacing: 0.05em; margin-bottom: 15px; }
 .breadcrumb a { text-decoration: none; }
-.collection__title { font-size: 18.7px; line-height: 1.1; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 300; }
+.collection__title { font-family: var(--font-body); color: var(--color-text); font-size: 18.7px; line-height: 1.1; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 300; }
 .collection__description { max-width: 720px; margin: 15px auto 0; font-size: 13px; }
 
 /* Toolbar: sort on the right (desktop), half width on mobile */
@@ -26,7 +26,7 @@
 }
 .select__chevron { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); pointer-events: none; }
 
-/* Grid: 2 columns with a 2px gap on mobile, 4 columns with a 16px gap from 750px */
+/* Grid: 2 columns with a 2px gap on mobile, 4 columns with a 16px gap from 769px */
 .collection__grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -51,12 +51,12 @@
   width: 35px;
   height: 42px;
   margin: 0 10px;
-  background: var(--color-button-bg);
-  color: var(--color-button-text);
+  background: var(--color-button-alt, var(--color-button-bg));
+  color: var(--color-button-alt-text, var(--color-button-text));
 }
 .pagination__arrow .icon { width: 12px; height: 12px; }
 
-@media (min-width: 750px) {
+@media (min-width: 769px) {
   .collection { padding: 50px 30px 0 18px; }
   .collection__header { margin-bottom: 45px; padding: 0 12px; }
   .breadcrumb { margin-bottom: 10px; }

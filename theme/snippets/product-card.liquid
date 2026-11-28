@@ -4,7 +4,7 @@
 
   {% render 'product-card',
     product: product,
-    sizes: '(min-width: 750px) 25vw, 50vw',
+    sizes: '(min-width: 769px) 25vw, 50vw',
     loading: 'lazy',
     image_ratio: 'portrait',     # portrait (2:3, default) | square | natural
     show_secondary_image: true,  # desktop hover image + mobile 2nd slide
@@ -21,7 +21,7 @@
   A blank product renders a placeholder card (onboarding).
 {%- endcomment -%}
 {%- liquid
-  assign sizes = sizes | default: '(min-width: 750px) 25vw, 50vw'
+  assign sizes = sizes | default: '(min-width: 769px) 25vw, 50vw'
   assign image_ratio = image_ratio | default: 'portrait'
   if loading == blank
     assign loading = 'lazy'

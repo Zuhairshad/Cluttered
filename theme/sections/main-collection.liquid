@@ -38,7 +38,7 @@
         <ul class="collection__grid" role="list">
           {%- for product in collection.products -%}
             <li class="collection__item">
-              {% render 'product-card', product: product, index: forloop.index, sizes: '(min-width: 750px) calc(25vw - 24px), calc(50vw - 18px)' %}
+              {% render 'product-card', product: product, index: forloop.index, sizes: '(min-width: 769px) calc(25vw - 24px), calc(50vw - 18px)' %}
             </li>
           {%- endfor -%}
         </ul>

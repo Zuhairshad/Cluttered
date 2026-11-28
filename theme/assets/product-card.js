@@ -34,7 +34,7 @@
   }, { passive: true, capture: true });
 
   // Hydrate visible sliders when idle so the second slide is ready before the first swipe.
-  const touchLayout = window.matchMedia('(max-width: 749px), (pointer: coarse)');
+  const touchLayout = window.matchMedia('(max-width: 768px), (pointer: coarse)');
   if (touchLayout.matches && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
       if (!entry.isIntersecting) return;

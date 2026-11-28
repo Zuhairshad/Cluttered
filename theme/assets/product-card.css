@@ -156,7 +156,7 @@
 .card__quick-view { display: none; }
 
 /* Mobile slider: native scroll-snap, dots inside the image */
-@media (max-width: 749px), (pointer: coarse) {
+@media (max-width: 768px), (pointer: coarse) {
   .card__slider {
     position: relative;
     z-index: 2;
@@ -182,10 +182,10 @@
   .card__dot { width: 6px; height: 6px; border-radius: 50%; background: var(--color-text); opacity: 0.2; transition: opacity 0.2s; }
   .card__dot.is-active { opacity: 0.7; }
 }
-@media (min-width: 750px) and (pointer: fine) { .card__dots { display: none; } }
+@media (min-width: 769px) and (pointer: fine) { .card__dots { display: none; } }
 
 /* Desktop hover UI */
-@media (min-width: 750px) and (hover: hover) and (pointer: fine) {
+@media (min-width: 769px) and (hover: hover) and (pointer: fine) {
   .product-card { --card-price-size: 12px; }
   .card__swatches { --dot: 26px; }
   .card__swatch { width: 44px; }
@@ -234,8 +234,8 @@
     display: block;
     padding: 8px 5px;
     border: 0;
-    background: var(--color-button-bg);
-    color: var(--color-button-text);
+    background: var(--color-button-alt, var(--color-button-bg));
+    color: var(--color-button-alt-text, var(--color-button-text));
     font-size: 12px;
     letter-spacing: 0.05em;
     cursor: pointer;
