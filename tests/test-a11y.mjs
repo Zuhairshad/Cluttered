@@ -1,16 +1,16 @@
 #!/usr/bin/env node
 /**
  * Accessibility audit (axe-core via Playwright) for the theme preview or `shopify theme dev` URL.
- * Usage: node scripts/test-a11y.mjs --base http://localhost:9292 [--paths /,/collections/all] [--viewports 1440,390] [--open mobile-nav,cart-drawer]
+ * Usage: node tests/test-a11y.mjs --base http://localhost:9400 [--paths /,/collections/all] [--viewports 1440,390] [--open mobile-nav,cart-drawer]
  * Reports serious/critical violations (and moderate as warnings). Exit 1 on serious/critical.
- * Writes /Users/shad/sakooon-qa/theme/a11y-report.json
+ * Writes qa/theme/a11y-report.json
  */
 import path from 'node:path';
 import { AxeBuilder } from '@axe-core/playwright';
 import { QA_DIR, pickViewports, launch, newPage, gotoPolite, writeJson, parseArgs, sleep } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
-const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9292').replace(/\/$/, '');
+const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9400').replace(/\/$/, '');
 const paths = args.paths ? String(args.paths).split(',') : ['/', '/collections/all', '/collections/bed-sheets', '/products/quilted-bed-sheet-set-king', '/products/duvet-comfort-pillow-pack-of-2', '/cart', '/search?q=duvet', '/pages/about', '/pages/faq', '/pages/fabric/cotton-satin', '/pages/fabric-guide', '/pages/size-guide', '/blogs/journal', '/account/login', '/nope'];
 const viewports = pickViewports(args.viewports ? String(args.viewports).split(',') : ['1440', '390']);
 const openers = args.open ? String(args.open).split(',') : [];

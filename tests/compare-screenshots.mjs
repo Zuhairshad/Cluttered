@@ -1,75 +1,93 @@
 #!/usr/bin/env node
 /**
- * Compare a reference capture with a theme capture: pixel diff (informational) + geometry report (pass criterion).
- * Usage:
- *   node scripts/compare-screenshots.mjs --ref parachute/home --theme home [--viewports 1440,390] [--tolerance 2]
- * Reads  /Users/shad/sakooon-qa/references/<ref>/<vp>-full.png + -geometry.json
- *        /Users/shad/sakooon-qa/theme/<theme>/<vp>-full.png + -geometry.json
- * Writes /Users/shad/sakooon-qa/diff/<ref>__<theme>/<vp>-diff.png, <vp>-side-by-side.png, <vp>-report.json, summary.md
- * Never alters the input screenshots.
+ * Compare reference vs local captures of the same name: diff overlay, side-by-side, similarity, geometry checks.
+ *   node tests/compare-screenshots.mjs --name home [--local-name home] [--viewports 1440,390] [--mask-media] [--tolerance 2]
+ * Reads  reference/screenshots/<cls>/<name>-<vp>.png + reference/geometry/<name>-<vp>.json
+ *        qa/local/<cls>/<local-name>-<vp>.png + qa/local/geometry/<local-name>-<vp>.json
+ * Writes qa/diff/<name>/<vp>-diff.png, <vp>-side-by-side.png, <vp>-report.json, summary.md
+ *
+ * Similarity = 100 - pixel mismatch % over the compared area. With --mask-media, every image/video/iframe box from BOTH captures is
+ * painted neutral grey in both images first (placeholder art differs by design); the masked share of the area is reported.
+ * Ink similarity only counts pixels that are non-background in either image: report it next to similarity, because a
+ * mostly-white page scores high on plain similarity even when empty. Geometry checks are the structural pass criterion. Numbers are measured, never estimated.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { PNG } from 'pngjs';
 import pixelmatch from 'pixelmatch';
-import { QA_DIR, pickViewports, parseArgs, readJson, writeJson, ensureDir } from './lib/common.mjs';
+import { QA_DIR, REF_DIR, pickViewports, parseArgs, readJson, writeJson, ensureDir } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
-if (!args.ref || !args.theme) { console.error('Usage: --ref <site/page> --theme <name>'); process.exit(1); }
+if (!args.name) { console.error('Usage: --name <capture name> [--local-name <name>] [--mask-media]'); process.exit(1); }
+const localName = args['local-name'] || args.name;
 const tol = Number(args.tolerance || 2);
-const refDir = path.join(QA_DIR, 'references', args.ref);
-const themeDir = path.join(QA_DIR, 'theme', args.theme);
-const outDir = ensureDir(path.join(QA_DIR, 'diff', `${args.ref.replace(/\//g, '-')}__${args.theme}`));
+const outDir = ensureDir(path.join(QA_DIR, 'diff', args.name === localName ? args.name : `${args.name}__${localName}`));
 const viewports = pickViewports(args.viewports ? String(args.viewports).split(',') : null);
 
 const readPng = (f) => PNG.sync.read(fs.readFileSync(f));
+const loadGeo = (f) => (fs.existsSync(f) ? readJson(f) : null);
 function fit(png, w, h) {
   const out = new PNG({ width: w, height: h }); out.data.fill(255);
-  for (let y = 0; y < Math.min(h, png.height); y++) for (let x = 0; x < Math.min(w, png.width); x++) {
-    const si = (png.width * y + x) << 2, di = (w * y + x) << 2; png.data.copy(out.data, di, si, si + 4);
-  }
+  for (let y = 0; y < Math.min(h, png.height); y++) png.data.copy(out.data, (w * y) << 2, (png.width * y) << 2, (png.width * y + Math.min(w, png.width)) << 2);
   return out;
+}
+function paint(png, r, rgb = [200, 200, 200]) {
+  let n = 0;
+  for (let y = Math.max(0, r.y); y < Math.min(png.height, r.y + r.h); y++) for (let x = Math.max(0, r.x); x < Math.min(png.width, r.x + r.w); x++) {
+    const i = (png.width * y + x) << 2; if (png.data[i + 3] !== 7) n++; png.data[i] = rgb[0]; png.data[i + 1] = rgb[1]; png.data[i + 2] = rgb[2]; png.data[i + 3] = 7;
+  }
+  return n;
 }
 function sideBySide(a, b) {
   const h = Math.max(a.height, b.height), gap = 16, w = a.width + gap + b.width;
   const out = new PNG({ width: w, height: h }); out.data.fill(230);
-  const blit = (src, ox) => { for (let y = 0; y < src.height; y++) for (let x = 0; x < src.width; x++) { const si = (src.width * y + x) << 2, di = (w * y + x + ox) << 2; src.data.copy(out.data, di, si, si + 4); } };
+  const blit = (src, ox) => { for (let y = 0; y < src.height; y++) src.data.copy(out.data, (w * y + ox) << 2, (src.width * y) << 2, (src.width * (y + 1)) << 2); };
   blit(a, 0); blit(b, a.width + gap); return out;
 }
 const near = (a, b, t = tol) => a != null && b != null && Math.abs(a - b) <= t;
+/** Media rects relative to the capture origin (page for full captures, the clip for component captures). */
+const mediaRects = (geo) => (geo?.media || []).map((m) => ({ x: m.x - (geo.clip?.x || 0), y: m.y - (geo.clip?.y || 0), w: m.w, h: m.h }));
 
-const summary = [`# Compare ${args.ref} vs theme/${args.theme}`, '', `Tolerance ${tol}px. Pixel diff is informational (content differs by design); geometry rows drive pass/fail.`, ''];
+const summary = [`# Compare reference "${args.name}" vs local "${localName}"`, '', `Tolerance ${tol}px. Mask media: ${args['mask-media'] ? 'yes' : 'no'}.`, ''];
 for (const vp of viewports) {
-  const refPng = path.join(refDir, `${vp.name}-full.png`), thPng = path.join(themeDir, `${vp.name}-full.png`);
-  const refGeo = path.join(refDir, `${vp.name}-geometry.json`), thGeo = path.join(themeDir, `${vp.name}-geometry.json`);
-  if (!fs.existsSync(refPng) || !fs.existsSync(thPng)) { summary.push(`## ${vp.name}: missing capture (${!fs.existsSync(refPng) ? 'reference' : 'theme'})`); continue; }
-  const a = readPng(refPng), b = readPng(thPng);
+  const refPng = path.join(REF_DIR, 'screenshots', vp.cls, `${args.name}-${vp.name}.png`);
+  const locPng = path.join(QA_DIR, 'local', vp.cls, `${localName}-${vp.name}.png`);
+  if (!fs.existsSync(refPng) || !fs.existsSync(locPng)) { summary.push(`## ${vp.name}: missing ${!fs.existsSync(refPng) ? 'reference' : 'local'} capture`, ''); continue; }
+  const r = loadGeo(path.join(REF_DIR, 'geometry', `${args.name}-${vp.name}.json`));
+  const t = loadGeo(path.join(QA_DIR, 'local', 'geometry', `${localName}-${vp.name}.json`));
+  const a = readPng(refPng), b = readPng(locPng);
   const w = Math.max(a.width, b.width), h = Math.max(a.height, b.height);
   const A = fit(a, w, h), B = fit(b, w, h), D = new PNG({ width: w, height: h });
-  const mismatched = pixelmatch(A.data, B.data, D.data, w, h, { threshold: 0.12, includeAA: false });
+  let masked = 0;
+  if (args['mask-media']) for (const rect of [...mediaRects(r), ...mediaRects(t)]) { masked += paint(A, rect); paint(B, rect); }
+  const mismatched = pixelmatch(A.data, B.data, D.data, w, h, { threshold: 0.12, includeAA: true });
+  const compared = w * h - masked;
+  // "Ink" = pixels that are not plain background in at least one image; a mostly-white page cannot score well on this by being empty.
+  const isBg = (P, i) => P.data[i] > 215 && P.data[i + 1] > 215 && P.data[i + 2] > 215;
+  let ink = 0;
+  for (let i = 0; i < A.data.length; i += 4) if (A.data[i + 3] !== 7 && (!isBg(A, i) || !isBg(B, i))) ink++;
   fs.writeFileSync(path.join(outDir, `${vp.name}-diff.png`), PNG.sync.write(D));
   fs.writeFileSync(path.join(outDir, `${vp.name}-side-by-side.png`), PNG.sync.write(sideBySide(a, b)));
-  const report = { viewport: vp.name, pixelMismatchPct: +((mismatched / (w * h)) * 100).toFixed(2), checks: [], refHeight: a.height, themeHeight: b.height };
-  report.checks.push({ label: 'page height', reference: a.height, theme: b.height, pass: near(a.height, b.height, Math.round(a.height * 0.1)) });
-  if (fs.existsSync(refGeo) && fs.existsSync(thGeo)) {
-    const r = readJson(refGeo), t = readJson(thGeo);
-    const check = (label, rv, tv, t2 = tol) => report.checks.push({ label, reference: rv, theme: tv, pass: near(rv, tv, t2) });
+  const report = { viewport: vp.name, size: { reference: [a.width, a.height], local: [b.width, b.height] }, maskedPct: +((masked / (w * h)) * 100).toFixed(2),
+    similarityPct: +(100 - (mismatched / Math.max(1, compared)) * 100).toFixed(2), inkSimilarityPct: +(100 - (Math.min(mismatched, ink) / Math.max(1, ink)) * 100).toFixed(2), checks: [] };
+  const check = (label, rv, tv, t2 = tol) => report.checks.push({ label, reference: rv, local: tv, pass: near(rv, tv, t2) });
+  check('capture width', a.width, b.width, 0);
+  check('capture height', a.height, b.height, Math.max(4, Math.round(a.height * 0.02)));
+  if (r && t && !r.clip && !t.clip) {
     check('header height', r.header?.h, t.header?.h);
     check('content width', r.contentWidth, t.contentWidth, 8);
-    check('document height', r.docHeight, t.docHeight, Math.round(r.docHeight * 0.08));
-    ['h1', 'h2', 'h3', 'p', 'a'].forEach((k) => { if (r.type[k] && t.type[k]) { check(`${k} size`, r.type[k].size, t.type[k].size, 1); check(`${k} line-height`, r.type[k].lh, t.type[k].lh, 2); } });
-    const n = Math.min(r.sections.length, t.sections.length, 12);
-    for (let i = 0; i < n; i++) { check(`section ${i + 1} top`, r.sections[i].y, t.sections[i].y, 24); check(`section ${i + 1} height`, r.sections[i].h, t.sections[i].h, 24); }
-    if (r.grids[0] && t.grids[0]) { check('first grid columns', r.grids[0].cols, t.grids[0].cols, 0); check('first grid gap', r.grids[0].gap, t.grids[0].gap, 4); }
-    if (r.imgs[0] && t.imgs[0]) check('first image ratio x100', Math.round(r.imgs[0].ratio * 100), Math.round(t.imgs[0].ratio * 100), 5);
-    report.themeOverflow = t.scrollWidth > t.viewport.w;
+    ['h1', 'h2', 'h3', 'p', 'a', 'button'].forEach((k) => { if (r.type[k] && t.type[k]) { check(`${k} font-size`, r.type[k].size, t.type[k].size, 0); check(`${k} line-height`, r.type[k].lh, t.type[k].lh, 1); } });
+    const n = Math.min(r.sections.length, t.sections.length, 20);
+    for (let i = 0; i < n; i++) { check(`section ${i + 1} top`, r.sections[i].y, t.sections[i].y, 8); check(`section ${i + 1} height`, r.sections[i].h, t.sections[i].h, 8); }
+    if (r.sections.length !== t.sections.length) report.checks.push({ label: 'section count', reference: r.sections.length, local: t.sections.length, pass: false });
+    report.localOverflow = t.scrollWidth > t.viewport.w;
   }
   writeJson(path.join(outDir, `${vp.name}-report.json`), report);
   const fails = report.checks.filter((c) => !c.pass);
-  summary.push(`## ${vp.name}: pixel mismatch ${report.pixelMismatchPct}% | geometry ${report.checks.length - fails.length}/${report.checks.length} pass${report.themeOverflow ? ' | THEME HAS HORIZONTAL OVERFLOW' : ''}`);
-  fails.forEach((c) => summary.push(`- FAIL ${c.label}: reference ${c.reference} vs theme ${c.theme}`));
+  summary.push(`## ${vp.name}: similarity ${report.similarityPct}% | ink similarity ${report.inkSimilarityPct}% (masked ${report.maskedPct}%) | geometry ${report.checks.length - fails.length}/${report.checks.length}${report.localOverflow ? ' | LOCAL HORIZONTAL OVERFLOW' : ''}`);
+  fails.forEach((c) => summary.push(`- FAIL ${c.label}: reference ${c.reference} vs local ${c.local}`));
   summary.push('');
-  console.log(summary.slice(-2 - fails.length).join('\n'));
+  console.log(`${vp.name}: ${report.similarityPct}% similar, ink ${report.inkSimilarityPct}%, ${fails.length} geometry fails`);
 }
 fs.writeFileSync(path.join(outDir, 'summary.md'), summary.join('\n'));
-console.log(`-> ${outDir}/summary.md`);
+console.log(`-> ${path.relative(process.cwd(), outDir)}/summary.md`);

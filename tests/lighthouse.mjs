@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
  * Lighthouse runs for the standard template list, mobile and desktop. Uses the npx-cached lighthouse if present, else `npx lighthouse`.
- * Usage: node scripts/lighthouse.mjs --base http://localhost:9292 [--paths /,/products/x] [--only mobile|desktop]
- * Output: /Users/shad/sakooon-qa/lighthouse/<name>-<form>.report.{json,html} and summary.md
+ * Usage: node tests/lighthouse.mjs --base http://localhost:9400 [--paths /,/products/x] [--only mobile|desktop]
+ * Output: qa/lighthouse/<name>-<form>.report.{json,html} and summary.md
  * Note: against the LiquidJS preview the numbers are indicative (no Shopify CDN, no image resizing); run against `shopify theme dev` for real figures.
  */
 import { execFileSync } from 'node:child_process';
@@ -11,7 +11,7 @@ import path from 'node:path';
 import { QA_DIR, parseArgs, slug } from './lib/common.mjs';
 
 const args = parseArgs(process.argv.slice(2));
-const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9292').replace(/\/$/, '');
+const base = (args.base || process.env.SAKOOON_THEME_URL || 'http://localhost:9400').replace(/\/$/, '');
 const paths = args.paths ? String(args.paths).split(',') : ['/', '/collections/all', '/collections/bed-sheets', '/products/quilted-bed-sheet-set-king', '/products/duvet-comfort-pillow-pack-of-2', '/pages/fabric/cotton-satin', '/pages/fabric-guide', '/blogs/journal'];
 const forms = args.only ? [String(args.only)] : ['mobile', 'desktop'];
 const outDir = path.join(QA_DIR, 'lighthouse'); fs.mkdirSync(outDir, { recursive: true });
