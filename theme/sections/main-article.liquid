@@ -7,7 +7,7 @@
   </div>
   <div class="article">
     <p class="article__meta">
-      {{ article.published_at | time_tag: format: 'date' }}{% if section.settings.show_author %} · {{ 'blogs.article.by' | t: author: article.author }}{% endif %}
+      {{ article.published_at | time_tag: '%b %d, %Y' }}{% if section.settings.show_author %} · {{ 'blogs.article.by' | t: author: article.author }}{% endif %}
     </p>
     {%- if article.image and section.settings.show_image -%}
       <div class="article__image">{% render 'responsive-image', image: article.image, sizes: '(min-width: 800px) 760px, 100vw', widths: '360,540,720,900,1080,1296,1520', loading: 'eager' %}</div>
