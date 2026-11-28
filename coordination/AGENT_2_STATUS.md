@@ -1,6 +1,6 @@
 # Agent 2 status
 
-- Current task: homepage polish loop (all sections built). Waiting on C3's editorial card variant reaching main so I can delete the temporary .home-products overrides.
+- Current task: homepage polish loop done for this pass; remaining diffs are content-driven (see results). Cross-review of C3 done (C2R1–C2R8).
 - Completed:
   - Phase 0 reference notes plus captures (reference/notes/homepage.md).
   - Shell (merged to main e21b26d): announcement bar, header (split menu, mega menu, centred 960px search bar + overlay, C3 search assets), menu drawer, editorial footer.
@@ -16,4 +16,6 @@
   - header-shell: 1440 98.45% / ink 24.96%; 768 96.00% / 7.77%; 390 91.96% / 6.55% (geometry 2/2)
   - home-footer: 1440 98.54% / 39.55%; 768 96.61% / 29.92%; 390 95.38% / 24.43% (geometry 2/2)
   - home (full page, masked media): 1440 97.92% / ink 44.75% (masked 63.41%); 768 95.60% / 32.01% (67.54%); 390 94.45% / 25.48%
-- Next task: swap to C3's editorial cards → per-section clip compares (hero, category grid, new arrivals, showcase, row) → a11y pass (axe) on home → hand-off for cross-review.
+- Polish pass (2026-11-28, new placeholder images): homepage cards on C3's style:'editorial' (overrides removed; showcase titles 13px); hero heading margin 22px; reference link labels "Shop" / "Shop all"; category grid rows +3.5px (the reference's inline-link descender gap). tests/layout-specs/home-sections.json (26 pairs): 1440 21/26, 768 18/26, 390 20/26. The rest is content: the category bar x (link text widths; the reference overflows at 768, deliberately not copied), category row height (the reference's non-jewellery titles wrap to 2 lines), showcase chapter 4 (a long reference product title wraps), and the info strip y that cascades from those.
+- Full page (masked media) after polish: 1440 98.49% / ink 55.90% (masked 63.08%); 768 95.95% / 35.29% (67.38%); 390 95.71% / 35.58% (69.36%). Page height 6136 vs 6160 (the 24px gap is the category row titles).
+- Next task: re-check C2R1–C2R7 once C3 fixes them; otherwise awaiting the lead's direction.
