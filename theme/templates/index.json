@@ -31,7 +31,7 @@
           "settings": {
             "collection": "earrings",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-earrings.webp"
           }
         },
@@ -40,7 +40,7 @@
           "settings": {
             "collection": "necklaces",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-necklaces.webp"
           }
         },
@@ -49,7 +49,7 @@
           "settings": {
             "collection": "rings",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-rings.webp"
           }
         },
@@ -58,7 +58,7 @@
           "settings": {
             "collection": "bracelets",
             "style": "packshot",
-            "link_label": "Shop now",
+            "link_label": "Shop",
             "image": "shopify://shop_images/category-bracelets.webp"
           }
         }
@@ -74,7 +74,7 @@
       "type": "featured-collection",
       "settings": {
         "heading": "New arrivals",
-        "link_label": "Shop the edit",
+        "link_label": "Shop all",
         "collection": "new-arrivals",
         "limit": 6
       }
