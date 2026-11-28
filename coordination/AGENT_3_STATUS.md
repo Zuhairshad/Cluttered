@@ -1,18 +1,26 @@
 # Agent 3 status
 
-- Current task: PAUSED on lead request (2026-11-28). Stopped right after the filters were working in the preview.
-- Where I stopped: WIP commit with snippets/facets.liquid (groups, checkboxes with counts, price range, removable active tags) and snippets/facets-layout.liquid (shared toolbar: Filter button, count, sort; optional 1/5 sidebar; left drawer 350px at .45s; grid; pagination; non-product search results). Also assets/facets.js (Section Rendering API re-render without reload, URL replaceState, section_id stripped, drawer with focus trap/scroll lock/overlay:open/theme:escape, price debounce 600ms) and filter/drawer CSS in collection.css. main-collection gained enable_filtering (default false, matching REFERENCE) and filter_layout (sidebar|drawer).
-  Verified in the preview with filtering temporarily on: filter applies without a reload (24/28 cards, "In stock" tag, "24 results"); tag removal restores 28; sort works; mobile drawer opens 350px wide with focus on close, stays open while filtering, and Escape closes it. Theme check not yet re-run since the facets work.
+- Current task: ACTIVE. Discovery area feature-complete for Stage 1; awaiting merge + review.
 - Completed:
-  - Phase 0 discovery: reference/notes/discovery.md plus 124 screenshots (5 pages × 8 viewports, components, interactions) and raw data in reference/notes/discovery-data.
-  - snippets/product-card.liquid, price.liquid, card-assets.liquid, pagination.liquid; assets/product-card.{css,js}; first cut of sections/main-collection.liquid, assets/collection.css, assets/facets.js (sort via Section Rendering API); templates/collection.json.
-- Files modified: the above, plus the `discovery.*` locale keys, `sections.main_collection` schema locale keys, and the product-card section of COMPONENT_CONTRACTS.md.
-- Dependencies: C4 cart-drawer listens to `cart:updated`/`cart:open`; C4 product-form for quick view.
+  - Phase 0 discovery: reference/notes/discovery.md, screenshots, components, interactions, raw data.
+  - Product card (+ editorial variant for C2), price, pagination, card-assets.
+  - Collection page: breadcrumb (shared), title-caps H1, sort via Section Rendering API, 4/2 grid with measured gutters, numbered pagination, filters (off by default; sidebar or drawer).
+  - Search page: breadcrumb "Search: N results found for", H1, centred form, rule, filters ON (sidebar), sort, grid, non-product results, empty state.
+  - Predictive search: sections/predictive-search + assets/search.js/.css on C2's header hooks (400ms debounce, combobox ARIA, arrow keys, caching, abort).
+  - Quick view: sections/quick-view (overlay group) + assets/quick-view.js/.css, loading C4's `?view=quick-view` <product-info>.
+  - Bugs B1, B2, B3 fixed.
+- Files modified: snippets/{product-card,price,card-assets,pagination,facets,facets-layout}.liquid; sections/{main-collection,main-search,predictive-search,quick-view}.liquid; assets/{product-card,collection,search,quick-view}.css, assets/{product-card,facets,search,quick-view}.js; templates/{collection,search}.json; overlay-group.json entry; discovery.* + schema locale keys; tests/layout-specs/card-collection.json.
+- Dependencies: quick view needs C4's templates/product.quick-view.json, product.js and product.css on main (theme check reports MissingAsset product.js/.css in quick-view.liquid until then).
 - Outstanding issues:
-  - Breakpoint: REFERENCE switches at 769px (2 → 4 columns, no 3-col step); we use the 750 token.
-  - Fonts: REFERENCE uses Roboto Flex 300; tokens pending from the lead.
-  - The sale state is UNVERIFIED on REFERENCE (nothing was on sale), so we follow Impulse defaults.
-  - REFERENCE shows 80 per page; ours is capped at 48 (setting).
-- Tests performed: theme check clean (23 files). Preview geometry at 1440 matches the reference: breadcrumb y+50, H1 y+76, sort 305×44 at x1105, first image 336×504 at x18, 2nd image x370. Mobile swipe updates the dots.
-- Screenshot comparison results: pending (shared tooling).
-- Next task (on resume): 1) re-run theme check and commit facets as final; 2) sections/main-search.liquid + templates/search.json (breadcrumb "Search: N results found for", H1, centred 960px form, rule, facets-layout with filters ON/sidebar, empty state); 3) predictive search (header bar is C2's; I provide sections/predictive-search.liquid + assets/search.js/.css: 400ms debounce, /search/suggest?section_id=predictive-search, Suggestions+Collections | Products, "Show all results" footer, coordinate the trigger/markup hook with shad-9f); 4) quick view (assets/quick-view.js + sections/quick-view.liquid modal 1200px; fetch product.url?section_id=main-product, C4 confirmed <product-info> self-inits, hide [data-pdp-only]); 5) screenshot-compare loop with tests/capture-* for card/collection/search; 6) lead rulings pending: --color-button-alt #3E4857, collection grid gutters, H1 font.
+  - Sort width at 768 is 349 vs 340 on the reference (the only failing compare-layout row).
+  - The preview shims search.filters as [], so the search sidebar can't be exercised locally (collection filters were verified).
+  - Sale and quick-view animation timings are UNVERIFIED on the reference.
+  - REFERENCE shows 80 per page; the max here is 48.
+- Tests performed:
+  - compare-layout card-collection: 47/48 rows across 8 viewports.
+  - Facets: apply/remove/sort without a reload, drawer focus trap and Escape.
+  - Predictive: 1 request per pause, panel 960x442 at x240 (reference 960x443 at x240), arrow keys, Escape clears.
+  - Quick view, tested in a scratch merge with stage1/commerce: panel 1200 at x120/y40 (reference 120/40/1200), focus on close, scroll locked, URL unchanged, ATC closes the modal and opens the cart drawer, Escape returns focus to the trigger, mobile bottom sheet.
+  - Price "From" logic tested with LiquidJS.
+- Screenshot comparison results (qa/diff/card-swatch, media masked): 1440 similarity 98.09% / ink 25.82%; 390 similarity 94.86% / ink 5.78%. Ink is low because the product text differs and REFERENCE's swatch row sits outside its clip; geometry is covered by compare-layout.
+- Next task: review feedback; full-page compares once B5 (footer) lands.
