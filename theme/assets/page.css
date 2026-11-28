@@ -64,7 +64,7 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
 @media (min-width: 769px) { .stores__intro { font-size: 16px; margin-bottom: 48px; } }
 .stores__grid { display: grid; gap: 40px; }
 @media (min-width: 769px) { .stores__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
-.stores__card img, .stores__card svg { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.stores__card img, .stores__card svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
 .stores__name { font-family: var(--font-heading); font-size: 27px; line-height: 1.15; letter-spacing: -0.01em; color: var(--color-heading); margin: 16px 0 6px; }
 @media (min-width: 769px) { .stores__name { font-size: 26px; } }
 .stores__line { display: block; font-size: 14px; line-height: 1.5; color: var(--color-text-muted); }
@@ -75,7 +75,7 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
 @media (min-width: 769px) { .blog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .article-card { margin-bottom: 30px; }
 .article-card__image { display: block; margin-bottom: 20px; }
-.article-card__image img, .article-card__image svg { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+.article-card__image img, .article-card__image svg { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .article-card__meta { text-align: center; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); }
 .article-card__date { margin-bottom: 3px; }
 .article-card__title { font-size: 16px; line-height: 16px; }
