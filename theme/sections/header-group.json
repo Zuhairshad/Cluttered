@@ -1,1 +1,17 @@
-{ "type": "header", "name": "header group", "sections": {}, "order": [] }
+{
+  "type": "header",
+  "name": "header group",
+  "sections": {
+    "announcement": {
+      "type": "announcement-bar",
+      "blocks": { "announcement-1": { "type": "announcement", "settings": { "text": "Free delivery on all prepaid orders", "link": "" } } },
+      "block_order": ["announcement-1"],
+      "settings": { "uppercase": true, "interval": 5 }
+    },
+    "header": {
+      "type": "header",
+      "settings": { "logo_width": 120, "logo_width_mobile": 130, "menu": "main-menu", "split_menu": true, "social_instagram": "https://instagram.com", "social_facebook": "https://facebook.com" }
+    }
+  },
+  "order": ["announcement", "header"]
+}
