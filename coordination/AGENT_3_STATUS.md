@@ -1,6 +1,6 @@
 # Agent 3 status
 
-- Current task: ACTIVE. Discovery area feature-complete for Stage 1; awaiting merge + review.
+- Current task: DONE for Stage 1. Final merge commit sent to the lead.
 - Completed:
   - Phase 0 discovery: reference/notes/discovery.md, screenshots, components, interactions, raw data.
   - Product card (+ editorial variant for C2), price, pagination, card-assets.
@@ -8,7 +8,7 @@
   - Search page: breadcrumb "Search: N results found for", H1, centred form, rule, filters ON (sidebar), sort, grid, non-product results, empty state.
   - Predictive search: sections/predictive-search + assets/search.js/.css on C2's header hooks (400ms debounce, combobox ARIA, arrow keys, caching, abort).
   - Quick view: sections/quick-view (overlay group) + assets/quick-view.js/.css, loading C4's `?view=quick-view` <product-info>.
-  - Bugs B1, B2, B3 fixed.
+  - Bugs B1, B2, B3, B8 fixed; C2R1–C2R7 fixed; collections list template added.
 - Files modified: snippets/{product-card,price,card-assets,pagination,facets,facets-layout}.liquid; sections/{main-collection,main-search,predictive-search,quick-view}.liquid; assets/{product-card,collection,search,quick-view}.css, assets/{product-card,facets,search,quick-view}.js; templates/{collection,search}.json; overlay-group.json entry; discovery.* + schema locale keys; tests/layout-specs/card-collection.json.
 - Dependencies: quick view needs C4's templates/product.quick-view.json, product.js and product.css on main (theme check reports MissingAsset product.js/.css in quick-view.liquid until then).
 - Outstanding issues:
@@ -23,4 +23,11 @@
   - Quick view, tested in a scratch merge with stage1/commerce: panel 1200 at x120/y40 (reference 120/40/1200), focus on close, scroll locked, URL unchanged, ATC closes the modal and opens the cart drawer, Escape returns focus to the trigger, mobile bottom sheet.
   - Price "From" logic tested with LiquidJS.
 - Screenshot comparison results (qa/diff/card-swatch, media masked): 1440 similarity 98.09% / ink 25.82%; 390 similarity 94.86% / ink 5.78%. Ink is low because the product text differs and REFERENCE's swatch row sits outside its clip; geometry is covered by compare-layout.
-- Next task: review feedback; full-page compares once B5 (footer) lands.
+- Final numbers (compare-layout vs the live reference):
+  - card-collection 48/48 (8 viewports);
+  - search-desktop 9/10 @1440 (sidebar height = data: 5 vs 2 filter groups);
+  - search-mobile 8/8 @768 and @390;
+  - collection-list 4/5 @1440/768/390 (title tag width = different collection names);
+  - search filter drawer: panel 350 + .45s transition and first trigger x20 y90 310×43 identical.
+- test-responsive on /collections, /collections/{all,earrings,rings}, /search (3 variants): 56/56. test-journey and commerce-quickview-zoom: all passed. Theme check: 91 files, 0 offenses.
+- Next task: none (awaiting Stage 2 go-ahead).
