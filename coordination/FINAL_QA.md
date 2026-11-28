@@ -26,7 +26,7 @@ Structural fidelity is checked with live `compare-layout` specs (bounding boxes 
 - **Pixel-exact boxes or within 1–4px:** about, stores, 404 (390 fully, 1440 except a 4px card-title offset), FAQ, contact, header and both footers, PDP gallery and meta, cart drawer, card/collection (47/48 rows across 8 viewports).
 - **Known, documented gaps:** search page (C2R1–R7 assigned to C3); mobile SEND button 12px narrower (B7); PDP at exactly 390 (the reference shrinks its main image only at that width, so not replicated).
 
-The 98% structural similarity target is met on comparable static regions (header, footers, content pages, PDP above the fold). Full-page figures are lower because content differs, as reported.
+Against the 98% target: full-page masked similarity reaches 98.2–98.6% on stores, 404, PDP and contact at 1440, and 97.6–97.7% on home and blog. Per-region similarity (e.g. header only) has not been measured separately. Component geometry from compare-layout is the stronger structural evidence. Full-page figures on collections/search are lower because content and catalogue size differ.
 
 ## Not verifiable without the dev store (BLOCKED, then UNVERIFIED)
 - Shopify-rendered "Buy it now" (dynamic checkout), checkout handoff, discount-code validation.
