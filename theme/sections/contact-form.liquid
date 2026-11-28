@@ -1,7 +1,7 @@
 {%- comment -%} Contact form (Shopify contact form → store email). Measured on /pages/contact. Owner: C1. {%- endcomment -%}
 {{ 'page.css' | asset_url | stylesheet_tag }}
 <div class="page-width content-section contact-form">
-  {%- if section.settings.heading != blank -%}<h2 class="title-caps contact-form__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
+  {%- if section.settings.heading != blank -%}<h2 class="content-section__title contact-form__title">{{ section.settings.heading | escape }}</h2>{%- endif -%}
   {%- form 'contact', id: 'ContactForm', class: 'contact-form__form' -%}
     {%- if form.posted_successfully? -%}
       <p class="form-message form-message--success" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
