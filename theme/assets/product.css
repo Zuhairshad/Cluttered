@@ -48,8 +48,8 @@
   .pdp-gallery__main, .pdp-gallery--multiple .pdp-gallery__main { width: auto; margin-inline: calc(12px - var(--page-gutter-mobile)) calc(13px - var(--page-gutter-mobile)); }
   .pdp-gallery__frame { max-height: calc(100vh - 188px); width: 100%; margin-inline: auto; }
   .pdp-gallery__dots { display: flex; justify-content: center; align-items: center; padding-top: 10px; }
-  /* 24px hit area (WCAG 2.5.8), visual dot via ::before; negative margins keep the reference's ~18px pitch. */
-  .pdp-gallery__dot { display: grid; place-items: center; width: 24px; height: 24px; margin-inline: -3px; }
+  /* 24px non-overlapping hit areas (WCAG 2.5.8 / Lighthouse target-size): 24px pitch vs the reference's ~18px, by choice. */
+  .pdp-gallery__dot { display: grid; place-items: center; width: 24px; height: 24px; }
   .pdp-gallery__dot::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--color-border-soft); }
   .pdp-gallery__dot.is-active::before { width: 9px; height: 9px; background: var(--color-text-shell); }
 }
