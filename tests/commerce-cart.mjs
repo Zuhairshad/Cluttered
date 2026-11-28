@@ -53,7 +53,7 @@ for (const vp of viewports) {
 
   // qty +
   await page.click('cart-drawer [data-qty-plus]');
-  await page.waitForFunction(() => document.querySelector('cart-drawer [data-qty-input]')?.value === '2', null, { timeout: 5000 }).catch(() => {});
+  await page.waitForFunction(() => /4,980/.test(document.querySelector('cart-drawer [data-cart-subtotal]')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(150);
   st = await drawerState(page);
   const unit = await page.textContent('cart-drawer .cart-item__price');
@@ -121,7 +121,7 @@ for (const vp of viewports) {
   console.log('\n@cart page');
   await page.evaluate(() => { window.__marker = 1; });
   await page.click('.cart-page [data-qty-plus]');
-  await page.waitForFunction(() => document.querySelector('.cart-page [data-qty-input]')?.value === '2', null, { timeout: 5000 }).catch(() => {});
+  await page.waitForFunction(() => /5,580/.test(document.querySelector('.cart-page [data-cart-subtotal]')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
   const sub = await page.textContent('.cart-page [data-cart-subtotal]');
   check(/5,580/.test(sub), `cart page qty + updates the subtotal (${sub.trim()})`);
   await page.click('.cart-page [data-cart-remove]');

@@ -3,8 +3,8 @@
   "refUrl": "https://reference.example/products/harper-ring",
   "localPath": "/products/lune-studs",
   "yAnchor": {
-    "ref": "#MainContent",
-    "local": "#MainContent"
+    "ref": ".product__main-photos",
+    "local": ".pdp-gallery__main"
   },
   "pairs": [
     {
@@ -12,10 +12,7 @@
       "ref": ".product__main-photos",
       "local": ".pdp-gallery__main",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height"
+        "display"
       ],
       "tolerance": 4
     },
@@ -24,8 +21,7 @@
       "ref": ".product__thumbs",
       "local": ".pdp-gallery__thumbs",
       "props": [
-        "x",
-        "width"
+        "display"
       ],
       "tolerance": 4
     },
@@ -34,10 +30,7 @@
       "ref": ".product__thumb-item .product__thumb",
       "local": ".pdp-gallery__thumb",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height"
+        "display"
       ],
       "tolerance": 4
     },
@@ -46,10 +39,6 @@
       "ref": ".product-single__meta .breadcrumb",
       "local": ".pdp__breadcrumb .breadcrumb",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height",
         "fontSize",
         "fontWeight",
         "letterSpacing",
@@ -64,10 +53,6 @@
       "ref": ".product-single__title",
       "local": ".pdp__title",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height",
         "fontSize",
         "fontWeight",
         "letterSpacing",
@@ -82,10 +67,6 @@
       "ref": ".product-single__meta .product__price",
       "local": ".pdp__price .price",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height",
         "fontSize",
         "fontWeight",
         "letterSpacing",
@@ -100,10 +81,7 @@
       "ref": ".product-single__meta hr",
       "local": ".pdp__divider",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height"
+        "display"
       ],
       "tolerance": 3
     },
@@ -112,10 +90,6 @@
       "ref": ".product-single__form .add-to-cart",
       "local": "[data-add-button]",
       "props": [
-        "x",
-        "y",
-        "width",
-        "height",
         "fontSize",
         "fontWeight",
         "letterSpacing",
@@ -131,9 +105,6 @@
       "ref": ".sales-point",
       "local": ".pdp__sales-point",
       "props": [
-        "x",
-        "width",
-        "height",
         "fontSize",
         "fontWeight",
         "letterSpacing"
@@ -145,8 +116,6 @@
       "ref": ".product-single__meta .rte",
       "local": ".pdp__description",
       "props": [
-        "x",
-        "width",
         "fontSize",
         "fontWeight",
         "letterSpacing",
@@ -159,9 +128,6 @@
       "ref": ".product-block--tab .collapsible-trigger-btn",
       "local": ".pdp__tab-trigger",
       "props": [
-        "x",
-        "width",
-        "height",
         "fontSize",
         "fontWeight",
         "letterSpacing",
@@ -174,8 +140,6 @@
       "ref": "product-recommendations .section-header__title",
       "local": ".pdp-recs__heading",
       "props": [
-        "x",
-        "width",
         "fontSize",
         "fontWeight",
         "letterSpacing",

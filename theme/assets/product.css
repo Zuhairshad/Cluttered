@@ -140,14 +140,14 @@
   position: relative; display: block; width: 100%; padding: 15px 40px; text-align: center;
   font-size: 9.6px; font-weight: 400; line-height: 1.4; letter-spacing: 0.3em; text-transform: uppercase;
 }
-.pdp__tab-icon { position: absolute; top: 50%; right: 15px; width: 12px; height: 12px; margin-top: -6px; transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
+.pdp__tab-icon { position: absolute; top: 50%; right: 13px; width: 18px; height: 18px; margin-top: -9px; stroke-width: 1.2; transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .pdp__tab.is-open .pdp__tab-icon { transform: rotate(180deg); }
 .pdp__tab-panel { overflow: hidden; transition: height 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94); }
 .pdp__tab:not(.is-open) .pdp__tab-panel { opacity: 0; }
 .pdp__tab-inner { padding: 5px 20px 20px; line-height: 1.5; }
 @media (max-width: 768px) {
   .pdp__tab-trigger { padding: 12px 35px; }
-  .pdp__tab-icon { width: 10px; height: 10px; margin-top: -5px; }
+  .pdp__tab-icon { width: 16px; height: 16px; margin-top: -8px; }
 }
 
 .pdp__share { display: flex; justify-content: center; gap: 30px; margin-top: 30px; font-size: 12px; }

@@ -11,7 +11,7 @@
   document.addEventListener('cart:updated', (e) => {
     const count = e.detail?.cart?.item_count;
     if (typeof count !== 'number') return;
-    document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count; el.dataset.count = count; });
+    document.querySelectorAll('[data-cart-count]').forEach((el) => { el.textContent = count; el.dataset.count = count; el.classList.toggle('is-empty', count === 0); });
   });
 
   class CartItems extends HTMLElement {
