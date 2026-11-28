@@ -19,7 +19,32 @@
     "close": "Close",
     "loading": "Loading"
   },
-  "homepage": {},
+  "homepage": {
+    "announcement": {
+      "label": "Announcements"
+    },
+    "header": {
+      "open_menu": "Open menu",
+      "close_menu": "Close menu",
+      "menu": "Menu",
+      "search": "Search",
+      "search_placeholder": "Search our store",
+      "primary_nav": "Primary",
+      "secondary_nav": "Secondary",
+      "account": "Account",
+      "log_in": "Log in",
+      "cart": "Cart",
+      "cart_count": {
+        "one": "{{ count }} item",
+        "other": "{{ count }} items"
+      }
+    },
+    "footer": {
+      "email_label": "Email address",
+      "email_placeholder": "Your email",
+      "newsletter_success": "Thanks for subscribing."
+    }
+  },
   "sections": {
     "stores": {
       "directions": "Get directions",

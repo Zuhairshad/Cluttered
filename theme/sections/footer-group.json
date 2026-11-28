@@ -1,1 +1,18 @@
-{ "type": "footer", "name": "footer group", "sections": {}, "order": [] }
+{
+  "type": "footer",
+  "name": "footer group",
+  "sections": {
+    "footer": {
+      "type": "footer",
+      "blocks": {
+        "brand": { "type": "brand", "settings": { "logo_width": 112, "tagline": "Jewellery made for every day.", "link_label": "Our story", "link": "/pages/about", "show_newsletter": true, "newsletter_heading": "Get first access", "newsletter_text": "New collections and offers, straight to your inbox", "newsletter_button": "Sign up" } },
+        "menu-explore": { "type": "menu", "settings": { "heading": "Explore", "menu": "footer" } },
+        "menu-care": { "type": "menu", "settings": { "heading": "Customer care", "menu": "customer-care" } },
+        "menu-about": { "type": "menu", "settings": { "heading": "", "menu": "about" } }
+      },
+      "block_order": ["brand", "menu-explore", "menu-care", "menu-about"],
+      "settings": { "copyright": "", "bottom_text": "Pakistan · PKR" }
+    }
+  },
+  "order": ["footer"]
+}

@@ -1,18 +1,85 @@
 {
  "linklists": {
   "main-menu": { "title": "Main menu", "links": [
-   { "title": "New Arrivals", "url": "/collections/new-arrivals" },
+   { "title": "Shop", "url": "/collections/all", "links": [
+    { "title": "Shop all", "url": "/collections/all", "links": [
+     { "title": "New arrivals", "url": "/collections/new-arrivals" },
+     { "title": "Best sellers", "url": "/collections/all" },
+     { "title": "Earrings", "url": "/collections/earrings" },
+     { "title": "Rings", "url": "/collections/rings" },
+     { "title": "Necklaces", "url": "/collections/necklaces" },
+     { "title": "Bracelets", "url": "/collections/bracelets" },
+     { "title": "Sets", "url": "/collections/sets" },
+     { "title": "Gift cards", "url": "/collections/all" }
+    ]},
+    { "title": "Earrings", "url": "/collections/earrings", "links": [
+     { "title": "All earrings", "url": "/collections/earrings" },
+     { "title": "Hoops / huggies", "url": "/collections/earrings" },
+     { "title": "Stud earrings", "url": "/collections/earrings" },
+     { "title": "Everyday earrings", "url": "/collections/earrings" },
+     { "title": "Statement earrings", "url": "/collections/earrings" }
+    ]},
+    { "title": "Bracelets", "url": "/collections/bracelets", "links": [
+     { "title": "All bracelets", "url": "/collections/bracelets" },
+     { "title": "Bangles / cuffs", "url": "/collections/bracelets" },
+     { "title": "Tennis bracelets", "url": "/collections/bracelets" },
+     { "title": "Chain bracelets", "url": "/collections/bracelets" },
+     { "title": "Charm bracelets", "url": "/collections/bracelets" }
+    ]},
+    { "title": "Necklaces", "url": "/collections/necklaces", "links": [
+     { "title": "All necklaces", "url": "/collections/necklaces" },
+     { "title": "Classic necklaces", "url": "/collections/necklaces" },
+     { "title": "Pendants", "url": "/collections/necklaces" },
+     { "title": "Initial necklaces", "url": "/collections/necklaces" }
+    ]},
+    { "title": "Rings", "url": "/collections/rings", "links": [
+     { "title": "All rings", "url": "/collections/rings" },
+     { "title": "Bold rings", "url": "/collections/rings" },
+     { "title": "Dainty rings", "url": "/collections/rings" }
+    ]},
+    { "title": "Sets", "url": "/collections/sets", "links": [
+     { "title": "All sets", "url": "/collections/sets" },
+     { "title": "Gift sets", "url": "/collections/sets" },
+     { "title": "Bridal sets", "url": "/collections/sets" }
+    ]}
+   ]},
+   { "title": "About", "url": "/pages/about" },
+   { "title": "Stores", "url": "/pages/stores" },
+   { "title": "Journal", "url": "/blogs/news" },
+   { "title": "Contact", "url": "/pages/contact" },
+   { "title": "FAQ", "url": "/pages/faq" }
+  ]},
+  "category-nav": { "title": "Category bar", "links": [
    { "title": "Earrings", "url": "/collections/earrings" },
    { "title": "Necklaces", "url": "/collections/necklaces" },
    { "title": "Rings", "url": "/collections/rings" },
    { "title": "Bracelets", "url": "/collections/bracelets" },
    { "title": "Sets", "url": "/collections/sets" },
-   { "title": "Shop All", "url": "/collections/all" }
+   { "title": "New arrivals", "url": "/collections/new-arrivals" },
+   { "title": "Pendants", "url": "/collections/necklaces" },
+   { "title": "Hoops", "url": "/collections/earrings" },
+   { "title": "Studs", "url": "/collections/earrings" },
+   { "title": "Bangles", "url": "/collections/bracelets" },
+   { "title": "Gifts", "url": "/collections/sets" },
+   { "title": "Shop all", "url": "/collections/all" }
   ]},
-  "footer": { "title": "Footer", "links": [
-   { "title": "About", "url": "/pages/about" },
-   { "title": "Contact", "url": "/pages/contact" },
-   { "title": "Search", "url": "/search" }
+  "footer": { "title": "Explore", "links": [
+   { "title": "New arrivals", "url": "/collections/new-arrivals" },
+   { "title": "Earrings", "url": "/collections/earrings" },
+   { "title": "Necklaces", "url": "/collections/necklaces" },
+   { "title": "Rings", "url": "/collections/rings" },
+   { "title": "Bracelets", "url": "/collections/bracelets" }
+  ]},
+  "customer-care": { "title": "Customer care", "links": [
+   { "title": "Track your order", "url": "/pages/contact" },
+   { "title": "Delivery & returns", "url": "/pages/shipping" },
+   { "title": "FAQs", "url": "/pages/faq" },
+   { "title": "Contact", "url": "/pages/contact" }
+  ]},
+  "about": { "title": "Atelier", "links": [
+   { "title": "Our story", "url": "/pages/about" },
+   { "title": "Press", "url": "/pages/press" },
+   { "title": "Privacy", "url": "/policies/privacy-policy" }
   ]}
  }
 }
