@@ -188,7 +188,7 @@
 
 /* Desktop hover UI */
 @media (min-width: 769px) and (hover: hover) and (pointer: fine) {
-  .product-card { --card-price-size: 12px; }
+  .product-card { --card-price-size: 11.9px; }
   .card__info { padding-inline: 0; }
   .card__swatches { --dot: 26px; }
   .card__swatch { width: 44px; }
