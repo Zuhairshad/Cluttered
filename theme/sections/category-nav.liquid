@@ -1,0 +1,23 @@
+{%- comment -%} Category bar under the header: centred links (desktop), snap scroller with an edge fade (≤767). Owner: C2. Notes: reference/notes/homepage.md#category-nav {%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+{%- assign menu = section.settings.menu -%}
+{%- if menu.links.size > 0 -%}
+  <nav class="category-nav" aria-label="{{ menu.title | escape }}">
+    <ul class="category-nav__list" role="list">
+      {%- for link in menu.links -%}
+        <li><a href="{{ link.url }}" class="category-nav__link"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a></li>
+      {%- endfor -%}
+    </ul>
+  </nav>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Category bar",
+  "class": "section-category-nav",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "Menu", "default": "main-menu" }
+  ],
+  "presets": [{ "name": "Category bar" }]
+}
+{% endschema %}

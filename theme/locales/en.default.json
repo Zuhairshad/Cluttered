@@ -39,6 +39,10 @@
       "email_label": "Email address",
       "email_placeholder": "Your email",
       "newsletter_success": "Thanks for subscribing."
+    },
+    "featured": {
+      "previous": "Previous products",
+      "next": "Next products"
     }
   },
   "sections": {},

@@ -1,0 +1,57 @@
+{%- comment -%}
+  Featured collection ("New arrivals"): heading + "shop the edit" link, 6-up grid (3-up ≤1000),
+  snap scroller with counter and prev/next at ≤767. Cards: C3 product-card. Owner: C2.
+  Notes: reference/notes/homepage.md#new-arrivals
+{%- endcomment -%}
+{{ 'home.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'home.js' | asset_url }}" defer></script>
+{%- render 'card-assets' -%}
+{%- liquid
+  assign collection = section.settings.collection
+  assign limit = section.settings.limit
+  assign list_id = 'FeaturedProducts-' | append: section.id
+-%}
+<section class="featured page-width--narrow page-width" data-featured>
+  <div class="featured__head">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="featured__heading h2">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
+    {%- if section.settings.link_label != blank -%}
+      <a href="{{ collection.url | default: routes.all_products_collection_url }}" class="home-link">{{ section.settings.link_label | escape }} <span aria-hidden="true">→</span></a>
+    {%- endif -%}
+  </div>
+  <ul class="featured__list home-products" id="{{ list_id }}" role="list" data-featured-track tabindex="-1">
+    {%- if collection != blank and collection.products.size > 0 -%}
+      {%- for product in collection.products limit: limit -%}
+        <li class="featured__item">
+          {% render 'product-card', product: product, index: forloop.index, loading: 'lazy', sizes: '(min-width: 1160px) 175px, (min-width: 1001px) 15vw, (min-width: 768px) 30vw, 44vw', show_quick_add: false, show_quick_view: false, show_swatches: false, style: 'editorial' %}
+        </li>
+      {%- endfor -%}
+    {%- else -%}
+      {%- for i in (1..limit) -%}
+        <li class="featured__item">{% render 'product-card', product: nil, style: 'editorial' %}</li>
+      {%- endfor -%}
+    {%- endif -%}
+  </ul>
+  <div class="featured__controls" data-featured-controls>
+    <span class="featured__count" aria-live="polite" data-featured-count></span>
+    <div class="featured__arrows">
+      <button type="button" class="featured__arrow" data-featured-prev aria-controls="{{ list_id }}" aria-label="{{ 'homepage.featured.previous' | t }}" disabled><span aria-hidden="true">←</span></button>
+      <button type="button" class="featured__arrow" data-featured-next aria-controls="{{ list_id }}" aria-label="{{ 'homepage.featured.next' | t }}"><span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Featured collection",
+  "class": "section-featured-collection",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "New arrivals" },
+    { "type": "text", "id": "link_label", "label": "Link label", "default": "Shop the edit" },
+    { "type": "collection", "id": "collection", "label": "Collection" },
+    { "type": "range", "id": "limit", "label": "Products to show", "min": 3, "max": 12, "step": 1, "default": 6 }
+  ],
+  "presets": [{ "name": "Featured collection" }]
+}
+{% endschema %}
