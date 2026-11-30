@@ -1,0 +1,15 @@
+{
+  "name": "article",
+  "refUrl": "https://reference.example/blogs/news/the-ultimate-unwind",
+  "localPath": "/blogs/news/the-everyday-edit",
+  "pairs": [
+    { "label": "breadcrumb", "ref": "#MainContent .breadcrumb", "local": "#MainContent .breadcrumb", "props": ["y", "fontSize", "fontWeight", "letterSpacing", "textAlign"] },
+    { "label": "date", "ref": "#MainContent .article__date", "local": "#MainContent .article__date", "props": ["y", "fontSize", "fontWeight", "letterSpacing", "marginBottom", "textAlign"] },
+    { "label": "title", "ref": "#MainContent h1.section-header__title", "local": "#MainContent .article__header h1", "props": ["y", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "textTransform"] },
+    { "label": "author", "ref": "#MainContent .article__author", "local": "#MainContent .article__author", "props": ["y", "fontSize", "marginTop", "textAlign"] },
+    { "label": "body", "ref": "#MainContent .article__body", "local": "#MainContent .article__body .rte", "props": ["x", "y", "width", "fontSize", "lineHeight", "fontWeight", "letterSpacing", "marginBottom"] },
+    { "label": "body h1", "ref": "#MainContent .article__body h1", "local": "#MainContent .article__body h1", "props": ["x", "y", "fontSize", "fontWeight", "letterSpacing", "textTransform", "marginBottom"] },
+    { "label": "body h2", "ref": "#MainContent .article__body h2", "local": "#MainContent .article__body h2", "props": ["fontSize", "fontWeight", "letterSpacing", "marginTop", "marginBottom"] },
+    { "label": "share label", "ref": "#MainContent .social-sharing__title", "local": "#MainContent .share-buttons__link span[aria-hidden]", "props": ["fontSize", "fontWeight"] }
+  ]
+}

@@ -12,6 +12,13 @@
     "breadcrumb": {
       "label": "Breadcrumb",
       "home": "Home"
+    },
+    "share": {
+      "share": "Share",
+      "pin": "Pin it",
+      "facebook": "Share on Facebook",
+      "x": "Share on X",
+      "pinterest": "Pin on Pinterest"
     }
   },
   "accessibility": {

@@ -13,8 +13,8 @@ All numbers are measured on the local LiquidJS preview (`npm run preview`, port 
 | Header / mega menu / drawer | 8/8 | `tests/home-header.mjs` (C2) |
 | Independent drawer accessibility probe (C1) | pass at 1440/390: dialog role + aria-modal + label, focus in, Tab trap, scroll lock, Escape, focus return | session probe |
 | Accessibility (axe), 14 templates × 1440/390 | **0 serious/critical**. Moderate: PDP heading-order from catalogue description h3 (content) | `tests/test-a11y.mjs` |
-| Responsive, 14 templates × 8 viewports | 99/112 before fixes. The 13 failures were B8 (search submit target, fixed by C3) and the About fixture's double H1 (fixed) | `tests/test-responsive.mjs` |
-| Lighthouse (preview, mobile / desktop perf) | home 96/100 · collection 94/100 · PDP 97/100 and 98/100 · cart 97/100 · search 95/100 · about 98/100. a11y 98–100, SEO 100, CLS ≤0.002, TBT 0ms | `tests/lighthouse.mjs` → `qa/lighthouse/summary.md` |
+| Responsive, 16 templates × 8 viewports | 128/128 (2026-11-30) | `tests/test-responsive.mjs` |
+| Lighthouse (preview, mobile / desktop perf), 2026-11-30 | home 96/100 · collections list 98/100 · PDPs 97/100 · cart 95/100 · search 96/100 · about 98/100 · article 98/100 · collection 88–96 mobile across repeated runs (local noise ±4; one deferral experiment was not better, so it was reverted) / 100 desktop. a11y 98–100, SEO 100, CLS ≤0.002, TBT 0ms | `tests/lighthouse.mjs` → `qa/lighthouse/summary.md` |
 | Package | `qa/theme.zip` (175 KB): assets, blocks, config, layout, locales, sections, snippets, templates only; no reference assets | `npm run package` |
 
 ## Visual fidelity
@@ -36,4 +36,9 @@ Against the 98% target: full-page masked similarity reaches 98.2–98.6% on stor
 - Lighthouse on Shopify's CDN (the preview has no compression or HTTP/2).
 
 ## Open items
-See `BUG_TRACKER.md`. At time of writing: C3 search-page fixes (C2R1–R7) + list-collections template; B7 minor.
+See `BUG_TRACKER.md`. All Stage 1 items are closed except B13 (optional dedupe). The user approved the visual match on 2026-11-30.
+
+## Reference behaviours deliberately not copied
+- The FAQ accordion on the reference does not open on mobile (no response to tap or click at 390 in repeated runs). Ours opens with the reference's desktop timing.
+- The reference shrinks its PDP main image only at exactly 390×844. Ours stays full-width 2:3.
+- Hero: +100px (user request), as an "Extra height" setting; 0 restores the reference.

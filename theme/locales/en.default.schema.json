@@ -164,7 +164,9 @@
     },
     "main_article": {
       "name": "Article",
-      "show_image": "Show featured image"
+      "show_image": "Show featured image",
+      "show_image_info": "The reference shows no featured image on articles.",
+      "show_share": "Show share links"
     },
     "main_product": {
       "name": "Product information",

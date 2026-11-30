@@ -51,7 +51,7 @@
 textarea.contact-form__input { min-height: 130px; resize: vertical; }
 @media (min-width: 769px) { textarea.contact-form__input { min-height: 116px; } }
 .contact-form__actions { text-align: center; }
-.button--caps { min-height: 36px; padding: 9px 17px; font-size: 11px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; line-height: 1.42; }
+.button--caps { min-height: 36px; min-width: 90px; padding: 9px 17px; font-size: 11px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; line-height: 1.42; }
 @media (min-width: 769px) { .button--caps { min-height: 42px; padding: 11px 20px; font-size: 13px; } }
 .rte--links-underline a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
 
@@ -88,10 +88,21 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
   .article-card__meta { text-align: left; }
 }
 
-/* Article */
-.article { max-width: 760px; margin-inline: auto; padding-bottom: 60px; }
-.article__meta { text-align: center; font-size: 12px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); margin: -20px 0 30px; }
+/* Article (measured on the reference article at 1440): breadcrumb → date (15px below) → caps title → author (2px above);
+   body is full page width, left-aligned, 50px under the author; share links centred 30px after the body. */
+.article { padding-bottom: 60px; }
+.article__header .title-caps { margin-bottom: 0; }
+.article__date { font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); margin-bottom: 15px; }
+.article__author { font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); margin: 2px 0 30px; }
+@media (min-width: 769px) { .article__author { margin-bottom: 50px; } }
 .article__image { margin-bottom: 30px; }
+.article__body .rte { margin-bottom: 15px; }
+@media (min-width: 769px) { .article__body .rte { margin-bottom: 30px; } }
+/* Reference: 18px icon, label padded 3px left / 15px right, 91px pitch between links. */
+.share-buttons { display: flex; justify-content: center; gap: 22px; font-size: 11.9px; line-height: 16px; font-weight: 400; letter-spacing: 0.05em; color: var(--color-text-shell); }
+.share-buttons__link { display: inline-flex; align-items: center; }
+.share-buttons__link > span[aria-hidden] { padding: 0 15px 0 3px; }
+.share-buttons__link svg { width: 18px; height: 18px; }
 .article__comments { margin-top: 50px; }
 .article__comment { padding: 20px 0; border-bottom: 1px solid var(--color-border); }
 

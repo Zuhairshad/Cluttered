@@ -10,7 +10,8 @@
       const content = item.querySelector('.faq__content');
       const open = trigger.getAttribute('aria-expanded') !== 'true';
       trigger.setAttribute('aria-expanded', String(open));
-      const full = content.scrollHeight;
+      // Layout height of the inner block (offsetHeight ignores its translateY, which scrollHeight would add and overshoot by 40px).
+      const full = content.firstElementChild.offsetHeight;
       if (open) {
         item.classList.add('is-open');
         content.style.height = `${full}px`;

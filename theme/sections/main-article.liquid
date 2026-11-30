@@ -1,18 +1,18 @@
-{%- comment -%} Article. Reference article layout UNVERIFIED (not captured); follows the page header + rte conventions. Owner: C1. {%- endcomment -%}
+{%- comment -%} Article (measured on the reference article: centred header, full-width left-aligned body, share links). Owner: C1. {%- endcomment -%}
 {{ 'page.css' | asset_url | stylesheet_tag }}
-<article class="page-width" itemscope itemtype="http://schema.org/BlogPosting">
-  <div class="page-header">
-    {% render 'breadcrumb', parent_title: blog.title, parent_url: blog.url, current: article.title %}
+<article class="page-width article" itemscope itemtype="http://schema.org/BlogPosting">
+  <header class="page-header article__header">
+    {% render 'breadcrumb', parent_title: blog.title, parent_url: blog.url %}
+    {%- if section.settings.show_date -%}<div class="article__date">{{ article.published_at | time_tag: '%b %d, %Y' }}</div>{%- endif -%}
     <h1 class="title-caps" itemprop="headline">{{ article.title | escape }}</h1>
-  </div>
-  <div class="article">
-    <p class="article__meta">
-      {{ article.published_at | time_tag: '%b %d, %Y' }}{% if section.settings.show_author %} · {{ 'blogs.article.by' | t: author: article.author }}{% endif %}
-    </p>
-    {%- if article.image and section.settings.show_image -%}
-      <div class="article__image">{% render 'responsive-image', image: article.image, sizes: '(min-width: 800px) 760px, 100vw', widths: '360,540,720,900,1080,1296,1520', loading: 'eager' %}</div>
-    {%- endif -%}
+    {%- if section.settings.show_author -%}<div class="article__author">{{ 'blogs.article.by' | t: author: article.author }}</div>{%- endif -%}
+  </header>
+  {%- if article.image and section.settings.show_image -%}
+    <div class="article__image">{% render 'responsive-image', image: article.image, sizes: '100vw', widths: '540,720,900,1080,1296,1520,1800', loading: 'eager' %}</div>
+  {%- endif -%}
+  <div class="article__body">
     <div class="rte" itemprop="articleBody">{{ article.content }}</div>
+    {%- if section.settings.show_share -%}{% render 'share-buttons', url: canonical_url, title: article.title, image: article.image %}{%- endif -%}
 
     {%- if blog.comments_enabled? -%}
       <div class="article__comments" id="comments">
@@ -50,7 +50,9 @@
   "tag": "section",
   "class": "section",
   "settings": [
-    { "type": "checkbox", "id": "show_image", "label": "t:sections.main_article.show_image", "default": true },
+    { "type": "checkbox", "id": "show_date", "label": "t:sections.main_blog.show_date", "default": true },
+    { "type": "checkbox", "id": "show_image", "label": "t:sections.main_article.show_image", "info": "t:sections.main_article.show_image_info", "default": false },
+    { "type": "checkbox", "id": "show_share", "label": "t:sections.main_article.show_share", "default": true },
     { "type": "checkbox", "id": "show_author", "label": "t:sections.main_blog.show_author", "default": true }
   ]
 }
