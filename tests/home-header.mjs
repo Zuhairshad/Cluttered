@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /** C2 header regressions (C4R1–C4R4). Usage: node tests/home-header.mjs [--base http://localhost:9401] */
-import { chromium } from 'playwright';
+import { chromium, webkit, firefox } from 'playwright';
 const base = (process.argv.find((a) => a.startsWith('http')) || process.env.THEME_URL || 'http://localhost:9401').replace(/\/$/, '');
 const results = [];
 const check = (name, ok, detail = '') => { results.push({ name, ok }); console.log(`${ok ? 'PASS' : 'FAIL'} ${name}${detail ? ' — ' + detail : ''}`); };
-const browser = await chromium.launch();
+const browser = await ({ chromium, webkit, firefox }[process.env.BROWSER || 'chromium']).launch();
 const megaState = (p) => p.evaluate(() => { const t = document.querySelector('.header__menu-item--mega > a'); return { expanded: t.getAttribute('aria-expanded'), opacity: getComputedStyle(document.querySelector('.mega')).opacity, url: location.pathname }; });
 
 // C4R1: keyboard Escape closes the mega menu and focus returns to the trigger.
@@ -13,7 +13,8 @@ const megaState = (p) => p.evaluate(() => { const t = document.querySelector('.h
   await p.goto(base + '/', { waitUntil: 'networkidle' });
   await p.locator('.header__menu-item--mega > a').focus();
   await p.waitForTimeout(100); // one rendered frame after focus, as with a real keypress
-  await p.keyboard.press('Tab'); await p.waitForTimeout(100);
+  // Safari/WebKit only tabs to links with Option held (macOS default), so use Alt+Tab there.
+  await p.keyboard.press(process.env.BROWSER === 'webkit' ? 'Alt+Tab' : 'Tab'); await p.waitForTimeout(100);
   const open = await megaState(p);
   await p.keyboard.press('Escape'); await p.waitForTimeout(400);
   const closed = await megaState(p);

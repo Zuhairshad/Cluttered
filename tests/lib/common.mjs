@@ -5,7 +5,11 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { chromium, webkit, firefox } from 'playwright';
+
+/** BROWSER=chromium|webkit|firefox (default chromium). Firefox has no mobile emulation, so isMobile/hasTouch are dropped there. */
+export const BROWSER = process.env.BROWSER || 'chromium';
+const ENGINE = { chromium, webkit, firefox }[BROWSER] || chromium;
 import { fileURLToPath } from 'node:url';
 
 export const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -40,7 +44,7 @@ export function pickViewports(names) {
 }
 
 export async function launch({ headless = true } = {}) {
-  const browser = await chromium.launch({ headless });
+  const browser = await ENGINE.launch({ headless });
   return browser;
 }
 
@@ -49,8 +53,7 @@ export async function newPage(browser, vp, { mobile } = {}) {
   const context = await browser.newContext({
     viewport: { width: vp.width, height: vp.height },
     deviceScaleFactor: 1,
-    isMobile,
-    hasTouch: isMobile,
+    ...(BROWSER === 'firefox' ? {} : { isMobile, hasTouch: isMobile }),
     userAgent: isMobile
       ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1'
       : undefined,

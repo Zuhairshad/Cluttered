@@ -52,7 +52,8 @@ for (const vp of viewports) {
   if (args.shots) await page.screenshot({ path: path.join(shots, `cart-drawer-1item-${vp.name}.png`) });
 
   // qty +
-  await page.click('cart-drawer [data-qty-plus]');
+  // Keyboard activation: focus restoration matters for keyboard users (Safari doesn't focus buttons on mouse click).
+  await page.focus('cart-drawer [data-qty-plus]'); await page.keyboard.press('Enter');
   await page.waitForFunction(() => /4,980/.test(document.querySelector('cart-drawer [data-cart-subtotal]')?.textContent || ''), null, { timeout: 5000 }).catch(() => {});
   await page.waitForTimeout(150);
   st = await drawerState(page);

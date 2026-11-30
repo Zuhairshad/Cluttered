@@ -75,7 +75,7 @@ const watch = (page) => { const errs = []; page.on('pageerror', (e) => errs.push
 /* ---------------- zoom: keyboard + reduced motion ---------------- */
 for (const [w, h, reduced] of [[1440, 900, true], [1440, 900, false], [390, 844, true]]) {
   console.log(`\nzoom @${w} ${reduced ? 'reduced-motion' : 'motion'}`);
-  const context = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: reduced ? 'reduce' : 'no-preference', hasTouch: w < 769, isMobile: w < 769 });
+  const context = await browser.newContext({ viewport: { width: w, height: h }, reducedMotion: reduced ? 'reduce' : 'no-preference', hasTouch: w < 769, ...(process.env.BROWSER === 'firefox' ? {} : { isMobile: w < 769 }) });
   const page = await context.newPage();
   const errs = watch(page);
   await page.goto(`${base}/products/stacking-band`, { waitUntil: 'networkidle' });

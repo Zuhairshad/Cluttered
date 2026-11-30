@@ -17,6 +17,14 @@ All numbers are measured on the local LiquidJS preview (`npm run preview`, port 
 | Lighthouse (preview, mobile / desktop perf), 2026-11-30 | home 96/100 · collections list 98/100 · PDPs 97/100 · cart 95/100 · search 96/100 · about 98/100 · article 98/100 · collection 88–96 mobile across repeated runs (local noise ±4; one deferral experiment was not better, so it was reverted) / 100 desktop. a11y 98–100, SEO 100, CLS ≤0.002, TBT 0ms | `tests/lighthouse.mjs` → `qa/lighthouse/summary.md` |
 | Package | `qa/theme.zip` (175 KB): assets, blocks, config, layout, locales, sections, snippets, templates only; no reference assets | `npm run package` |
 
+## Cross-browser (2026-11-30)
+| Engine | Suites (journey, PDP, cart, quick view + zoom, header) | Responsive (15 templates × 8 viewports) | a11y (15 × 1440/390) |
+|---|---|---|---|
+| Chromium | all pass | 128/128 (16 templates) | 0 serious/critical |
+| WebKit (Safari engine, incl. iPhone emulation) | all pass, after fixing B14 (Escape in Safari) | 120/120 | 0 serious/critical |
+| Firefox | NOT RUN: Playwright's Firefox build fails to launch on this macOS ("Could not find profile folder") after a reinstall and quarantine removal. Test on a real Firefox, or in CI. | — | — |
+Real devices (iPhone Safari, Android Chrome) are not tested. Run `BROWSER=webkit|firefox node tests/<suite>.mjs`.
+
 ## Visual fidelity
 `tests/build-report.mjs` → `qa/report/index.html`: 13 templates × 1440/390, reference left / ours right, with pixel diff overlays.
 Reference captures taken at 2× DPR are scaled to CSS pixels before comparing (an earlier run compared 2× vs 1× at 390 and was invalid; corrected).

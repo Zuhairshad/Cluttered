@@ -33,3 +33,5 @@
 | B11 | FAQ | C1 | C1 | The open animation overshot (scrollHeight included the inner 40px translateY: 0→99→62px jump). | fixed (C1): measures offsetHeight; smooth 0→62 at 390, 0→46 at 1440 |
 | B12 | article | C1 | C1 | The article layout was unverified. Measured the reference article: centred breadcrumb (Home / Blogs) → date → caps title → author, full-width left-aligned body, share links. | fixed (C1): header rows match exactly at 1440/390; the rest is content length |
 | B13 | PDP share | C1 | C4 | snippets/share-buttons.liquid (C1) duplicates the PDP's inline share markup. Optional cleanup: render the snippet from main-product. | open (low) |
+| B14 | header (Safari) | C1 cross-browser run | C1 | In WebKit/Safari, Escape didn't close a mega menu opened by mouse click (Safari doesn't focus links on click, so the item-level keydown never fired). | fixed (C1): the header also closes open menus on the global theme:escape event |
+| B15 | tests | C1 cross-browser run | C1 | Two tests assumed Chromium focus behaviour (Tab reaching links; click focusing buttons). | fixed: Alt+Tab on WebKit; the cart + test uses keyboard activation |

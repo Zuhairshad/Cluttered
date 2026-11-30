@@ -51,6 +51,15 @@
         trigger.focus();
       });
     });
+    /* Escape anywhere closes an open menu. Safari doesn't focus links on click, so the item-level keydown above never fires there. */
+    document.addEventListener('theme:escape', () => {
+      items.forEach((item) => {
+        if (!item.classList.contains('is-open')) return;
+        const hadFocus = item.contains(document.activeElement);
+        item.dispatchEvent(new CustomEvent('mega:close'));
+        if (hadFocus) item.querySelector('.header__menu-link')?.focus({ preventScroll: true });
+      });
+    });
     /* A tap or click outside closes any open menu. */
     document.addEventListener('click', (e) => {
       items.forEach((item) => { if (!item.contains(e.target) && item.classList.contains('is-open')) item.dispatchEvent(new CustomEvent('mega:close')); });
