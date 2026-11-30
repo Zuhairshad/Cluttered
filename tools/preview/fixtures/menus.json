@@ -159,7 +159,7 @@
     },
     {
      "title": "Stores",
-     "url": "/pages/stores"
+     "url": "/pages/our-stores"
     },
     {
      "title": "Journal",
@@ -171,7 +171,7 @@
     },
     {
      "title": "FAQ",
-     "url": "/pages/faq"
+     "url": "/pages/faqs"
     }
    ]
   },
@@ -266,7 +266,7 @@
     },
     {
      "title": "FAQs",
-     "url": "/pages/faq"
+     "url": "/pages/faqs"
     },
     {
      "title": "Contact",

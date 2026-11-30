@@ -233,7 +233,7 @@
           "type": "item",
           "settings": {
             "text": "Pay on delivery",
-            "link": "/pages/faq"
+            "link": "/pages/faqs"
           }
         },
         "info-2": {
