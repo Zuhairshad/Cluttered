@@ -1,6 +1,6 @@
 {%- comment -%}
   Footer: brand column (logo, tagline, link, newsletter signup) + link columns + bottom bar.
-  The reference has no standalone newsletter section; signup lives here (D-ruling 6). Owner: C2.
+  The one footer on every page (D20; replaced the reference's separate non-home footer). Signup lives here (D-ruling 6). Owner: C2.
   Reference notes: reference/notes/homepage.md#footer-newsletter-lives-here
 {%- endcomment -%}
 {%- liquid
@@ -57,6 +57,18 @@
               {%- endform -%}
             </div>
           {%- endif -%}
+          {%- liquid
+            assign ig = block.settings.instagram
+            assign fb = block.settings.facebook
+            assign tt = block.settings.tiktok
+          -%}
+          {%- if ig != blank or fb != blank or tt != blank -%}
+            <ul class="footer__social" role="list">
+              {%- if ig != blank -%}<li><a href="{{ ig }}" target="_blank" rel="noopener">{% render 'footer-icons', icon: 'instagram' %}<span class="visually-hidden">Instagram</span></a></li>{%- endif -%}
+              {%- if fb != blank -%}<li><a href="{{ fb }}" target="_blank" rel="noopener">{% render 'footer-icons', icon: 'facebook' %}<span class="visually-hidden">Facebook</span></a></li>{%- endif -%}
+              {%- if tt != blank -%}<li><a href="{{ tt }}" target="_blank" rel="noopener">{% render 'footer-icons', icon: 'tiktok' %}<span class="visually-hidden">TikTok</span></a></li>{%- endif -%}
+            </ul>
+          {%- endif -%}
         </div>
 
       {%- when 'menu' -%}
@@ -92,7 +104,7 @@
       "type": "select",
       "id": "show_on",
       "label": "t:sections.footer.settings.show_on.label",
-      "default": "home",
+      "default": "all",
       "info": "t:sections.footer.settings.show_on.info",
       "options": [
         {
@@ -187,7 +199,10 @@
           "id": "newsletter_button",
           "label": "t:sections.footer.blocks.brand.settings.newsletter_button.label",
           "default": "Sign up"
-        }
+        },
+        { "type": "url", "id": "instagram", "label": "t:sections.footer.blocks.brand.settings.instagram.label" },
+        { "type": "url", "id": "facebook", "label": "t:sections.footer.blocks.brand.settings.facebook.label" },
+        { "type": "url", "id": "tiktok", "label": "t:sections.footer.blocks.brand.settings.tiktok.label" }
       ]
     },
     {

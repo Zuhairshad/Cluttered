@@ -397,6 +397,15 @@
             },
             "newsletter_button": {
               "label": "Button label"
+            },
+            "instagram": {
+              "label": "Instagram link"
+            },
+            "facebook": {
+              "label": "Facebook link"
+            },
+            "tiktok": {
+              "label": "TikTok link"
             }
           }
         },
@@ -418,71 +427,6 @@
       },
       "presets": {
         "footer": "Footer"
-      }
-    },
-    "footer_standard": {
-      "name": "Footer (standard)",
-      "settings": {
-        "show_on": {
-          "label": "Show on",
-          "options": {
-            "all": "All pages",
-            "not_home": "All pages except the homepage",
-            "home": "Homepage only"
-          }
-        },
-        "copyright": {
-          "label": "Copyright text",
-          "info": "Use [year] for the current year. Leave empty for Copyright © year store name."
-        }
-      },
-      "blocks": {
-        "newsletter": {
-          "name": "Newsletter and social",
-          "settings": {
-            "heading": {
-              "label": "Heading"
-            },
-            "text": {
-              "label": "Text"
-            },
-            "instagram": {
-              "label": "Instagram link"
-            },
-            "facebook": {
-              "label": "Facebook link"
-            },
-            "tiktok": {
-              "label": "TikTok link"
-            }
-          }
-        },
-        "menu": {
-          "name": "Menu",
-          "settings": {
-            "menu": {
-              "label": "Menu"
-            },
-            "show_title": {
-              "label": "Show the menu title as the first line"
-            },
-            "title_link": {
-              "label": "Title link"
-            }
-          }
-        },
-        "menu_columns": {
-          "name": "Menu columns",
-          "settings": {
-            "menu": {
-              "label": "Menu",
-              "info": "One column per top-level item, followed by its child links."
-            }
-          }
-        }
-      },
-      "presets": {
-        "footer_standard": "Footer (standard)"
       }
     },
     "category_nav": {

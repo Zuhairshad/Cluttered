@@ -78,9 +78,13 @@
     form.dataset.validateReady = '1';
     form.noValidate = true;
     const fields = () => [...form.elements].filter((el) => el.matches('input, textarea, select'));
+    // Pressing a submit button blurs the field first; showing its error then would push the button away before the click lands.
+    // So blur checks wait while a submit button is being pressed; the submit handler validates everything.
+    let pressingSubmit = false;
+    form.addEventListener('pointerdown', (e) => { if (e.target.closest('[type="submit"]')) { pressingSubmit = true; setTimeout(() => { pressingSubmit = false; }, 600); } });
     fields().forEach((el) => {
       if (el.matches('textarea[data-counter]')) counter(el);
-      el.addEventListener('blur', () => { if (el.value.trim() || el.dataset.touched) { el.dataset.touched = '1'; show(el, check(el)); } });
+      el.addEventListener('blur', () => { if (pressingSubmit) return; if (el.value.trim() || el.dataset.touched) { el.dataset.touched = '1'; show(el, check(el)); } });
       el.addEventListener('input', () => { if (el.getAttribute('aria-invalid') === 'true') show(el, check(el)); });
     });
     form.addEventListener('submit', (e) => {

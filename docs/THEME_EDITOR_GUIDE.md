@@ -71,3 +71,12 @@ Every form (contact, newsletter sign-ups, comments, login, register, password re
 - `page.ring-size-guide`: "Ring size guide" section (three illustrated steps, chart from "Size" blocks, printable true-to-scale sizer; "Print the sizer" prints only the sizer) → tips → statement. Product page → Variant picker → "Size guide link" shows a link beside the option named in "Show the link beside this option" (default Size).
 - Contact form message and article comments are capped at 300 words (live word counter).
 - `page.necklace-size-guide` / `page.bracelet-size-guide`: "Size guide" section (chart rows with up to four columns, optional drawing beside the chart, illustrated steps) → tips → statement. Product page → "Size guide link" block picks the guide from the product type (necklace/set → necklace guide, bracelet → bracelet guide).
+
+## Customer accounts
+- The theme's account pages (sign in, create account, forgot password, account, order, addresses, activate, reset) post to Shopify's standard customer forms. They're used when **Settings → Customer accounts** is set to **classic / legacy accounts**.
+- With Shopify's **new customer accounts** (the default on new stores), customers sign in on Shopify's hosted page with a one-time email code, and these theme pages aren't shown; the header's account icon still links there correctly.
+- Every account form has browser checks and caps (names 50, email 254, passwords 5–40, address lines 100, city 50, postcode 10, phone 20), and the address form requires last name, address and city.
+- The local preview simulates sign-in with a cookie so the pages can be clicked through (`tests/account-flow.mjs`); real sign-in needs the store.
+
+## Footer
+One footer on every page (D20): brand + tagline + newsletter + social icons, then Explore, Customer care and Cluttered menus. Edit it once in the footer group; `tests/footer-consistency.mjs` checks that every template renders the same footer.

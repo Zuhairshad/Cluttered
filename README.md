@@ -27,6 +27,8 @@ node tests/test-journey.mjs            # full shopper journey, desktop + mobile
 node tests/commerce-pdp.mjs --base http://localhost:9400
 node tests/commerce-cart.mjs --base http://localhost:9400
 node tests/form-validation.mjs --base http://localhost:9400
+node tests/account-flow.mjs --base http://localhost:9400   # register, sign in, account, addresses, log out (preview-simulated)
+node tests/footer-consistency.mjs --base http://localhost:9400
 node tests/test-a11y.mjs --base http://localhost:9400
 node tests/test-responsive.mjs --base http://localhost:9400
 node tests/lighthouse.mjs --base http://localhost:9400

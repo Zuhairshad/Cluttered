@@ -32,6 +32,7 @@
     <div>
       <h2 class="customer__subtitle">{{ 'customer.account.details' | t }}</h2>
       {%- if customer.default_address -%}{{ customer.default_address | format_address }}{%- else -%}<p>{{ customer.name }}</p>{%- endif -%}
+      <p class="customer__email">{{ customer.email }}</p>
       <div class="customer__links" style="align-items:flex-start">
         <a href="{{ routes.account_addresses_url }}">{{ 'customer.account.view_addresses' | t: count: customer.addresses_count }}</a>
         <a href="{{ routes.account_logout_url }}">{{ 'customer.account.log_out' | t }}</a>

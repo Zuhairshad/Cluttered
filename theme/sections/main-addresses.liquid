@@ -5,7 +5,7 @@
   <div class="customer__narrow" style="max-width:640px">
     <button type="button" class="button" aria-expanded="false" aria-controls="AddressNew" data-address-toggle>{{ 'customer.addresses.add' | t }}</button>
     <div id="AddressNew" hidden>
-      {%- form 'customer_address', customer.new_address -%}
+      {%- form 'customer_address', customer.new_address, data-validate: 'true' -%}
         <h2 class="customer__subtitle">{{ 'customer.addresses.add' | t }}</h2>
         {% render 'form-errors', form: form %}
         {% render 'address-form', form: form, id_suffix: 'new' %}
@@ -28,7 +28,7 @@
               </form>
             </div>
             <div id="EditAddress_{{ address.id }}" hidden>
-              {%- form 'customer_address', address -%}
+              {%- form 'customer_address', address, data-validate: 'true' -%}
                 <h2 class="customer__subtitle">{{ 'customer.addresses.edit_title' | t }}</h2>
                 {% render 'form-errors', form: form %}
                 {% render 'address-form', form: form, id_suffix: address.id %}

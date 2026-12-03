@@ -507,7 +507,7 @@ blockTag('form', function* (ctx, emitter) {
   const attrs = hashSrc.trim() ? yield new Hash(hashSrc).render(ctx) : {};
   const attrStr = Object.entries(attrs).filter(([k]) => !k.startsWith('return_to')).map(([k, v]) => ` ${k.replace(/_/g, '-')}="${v}"`).join('');
   emitter.write(`<form method="post" action="${FORM_ACTIONS[type] || '/'}" accept-charset="UTF-8"${attrStr}><input type="hidden" name="form_type" value="${type}"><input type="hidden" name="utf8" value="✓">`);
-  ctx.push({ form: { errors: null, posted_successfully: false, email: '', first_name: '', last_name: '', phone: '', body: '', address: {}, id: type } });
+  ctx.push({ form: { errors: null, posted_successfully: false, password_needed: true, email: '', first_name: '', last_name: '', phone: '', body: '', address: {}, id: type } });
   yield this.liquid.renderer.renderTemplates(this.tpls, ctx, emitter);
   ctx.pop();
   emitter.write('</form>');
@@ -780,9 +780,22 @@ const pageExcerpt = (route) => {
   return text ? text.slice(0, 160) : null;
 };
 
+/* Preview-only customer accounts: create/sign in sets a cookie, the account pages render with that customer, /account/logout clears it.
+   Real stores use Shopify's own accounts (classic forms or new customer accounts); this only lets the theme's account pages be clicked through. */
+let currentCustomer = null;
+const customerFromCookie = (req) => {
+  const m = /(?:^|;\s*)pv_customer=([^;]+)/.exec(req.headers.cookie || '');
+  if (!m) return null;
+  try {
+    const c = JSON.parse(Buffer.from(decodeURIComponent(m[1]), 'base64').toString('utf8'));
+    const name = [c.first_name, c.last_name].filter(Boolean).join(' ') || c.email;
+    return { ...c, name, orders: [], orders_count: 0, addresses: [], addresses_count: 0, default_address: null, tags: [], accepts_marketing: false, has_account: true, id: 1 };
+  } catch { return null; }
+};
+const readForm = (req) => new Promise((resolve) => { let body = ''; req.on('data', (d) => { body += d; if (body.length > 1e5) req.destroy(); }); req.on('end', () => resolve(new URLSearchParams(body))); });
 function globalsFor(route, url) {
   return {
-    shop: SHOP, settings: THEME_SETTINGS, routes: ROUTES, cart: cartObject(), customer: null,
+    shop: SHOP, settings: THEME_SETTINGS, routes: ROUTES, cart: cartObject(), customer: currentCustomer,
     linklists: LINKLISTS, collections: COLLECTIONS_DROP, all_products: productByHandle,
     pages: pageByHandle, blogs: blogByHandle, images: {}, localization: { language: { iso_code: 'en' }, country: { iso_code: 'PK', currency: { iso_code: 'PKR' } }, available_languages: [], available_countries: [] },
     request: { locale: { iso_code: 'en', primary: true }, page_type: route.page_type, path: url.pathname, host: url.host, origin: `http://${url.host}`, design_mode: false, visual_preview_mode: false, _url: url.toString() },
@@ -868,7 +881,20 @@ http.createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
   const p = url.pathname;
   const started = Date.now();
+  currentCustomer = customerFromCookie(req);
   try {
+    if (p === '/account/logout') { res.writeHead(302, { Location: '/', 'Set-Cookie': 'pv_customer=; Path=/; Max-Age=0' }); return res.end(); }
+    if (req.method === 'POST' && (p === '/account' || p === '/account/login')) {
+      const f = await readForm(req);
+      const email = (f.get('customer[email]') || '').trim();
+      const okEmail = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(email);
+      const password = f.get('customer[password]') || '';
+      if (!okEmail || password.length < 5) { res.writeHead(302, { Location: `${p === '/account' ? '/account/register' : '/account/login'}?error=1` }); return res.end(); }
+      const c = { email, first_name: (f.get('customer[first_name]') || '').trim() || email.split('@')[0], last_name: (f.get('customer[last_name]') || '').trim() };
+      const cookie = encodeURIComponent(Buffer.from(JSON.stringify(c)).toString('base64'));
+      res.writeHead(302, { Location: '/account', 'Set-Cookie': `pv_customer=${cookie}; Path=/; HttpOnly; SameSite=Lax` }); return res.end();
+    }
+    if (req.method === 'GET' && p === '/account' && !currentCustomer) { res.writeHead(302, { Location: '/account/login' }); return res.end(); }
     if (p.startsWith('/assets/')) return sendFile(res, path.join(THEME, 'assets', path.basename(p)));
     if (p.startsWith('/images/')) {
       const sp = url.searchParams;

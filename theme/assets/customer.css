@@ -37,3 +37,5 @@ textarea.field__input { min-height: 140px; resize: vertical; }
 .address-card { padding: 20px; border: 1px solid var(--color-border); margin-bottom: 15px; }
 .address-card__actions { display: flex; gap: 15px; margin-top: 12px; font-size: var(--fs-small); }
 [hidden] { display: none !important; }
+/* Phones: 12px minimum for small links and labels (legible font sizes). */
+@media (max-width: 768px) { .customer__links, .field__label { font-size: 12px; } }

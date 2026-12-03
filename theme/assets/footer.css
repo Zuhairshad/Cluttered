@@ -51,44 +51,12 @@
   .footer__links { font-size: 11px; }
 }
 
-/* ================= Standard footer (non-home pages). Measured on /pages/faqs, reference/notes/homepage.md#standard-footer ================= */
-.sfooter { padding: 60px 0; border-top: 1px solid var(--color-border); background: var(--color-bg); color: var(--color-nav-text); font-size: 11.9px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; }
 /* In the theme editor a footer hidden on this template stays selectable but faded. */
-.sfooter--hidden-here, .footer--hidden-here { opacity: 0.35; }
-.sfooter__grid { display: flex; flex-wrap: wrap; align-items: flex-start; margin-left: -22px; }
-.sfooter__item { padding-left: 16px; min-width: 0; }
-.sfooter__item--newsletter { width: 60%; padding-right: 60px; margin-bottom: 30px; }
-.sfooter__item--menu { width: 35%; margin-bottom: 30px; }
-.sfooter__item--column { width: 16%; }
-.sfooter__heading { margin: 0 0 15px; font-weight: 600; }
-.sfooter__text { margin: 0 0 15px; }
-.sfooter__field { position: relative; width: 300px; max-width: 100%; }
-.sfooter__field input { width: 100%; height: 39px; margin: 0; padding: 10px 45px 10px 0; border: 0; border-bottom: 2px solid currentColor; border-radius: 0; background: transparent; color: inherit; font-size: 11.9px; font-weight: 400; letter-spacing: 0.05em; }
-.sfooter__field input::placeholder { color: inherit; opacity: 1; }
-.sfooter__field input:focus-visible { outline: none; border-bottom-width: 3px; }
-.sfooter__submit { position: absolute; right: 0; top: 7px; width: 26px; height: 24px; display: inline-flex; align-items: center; justify-content: center; color: inherit; }
-.sfooter__submit .icon { width: 26px; height: 20px; }
-.sfooter__note { margin: 8px 0 0; }
-/* The reference's social row is 39px tall (37 at ≤768): inline icons on a text line. */
-ul.sfooter__social { display: flex; align-items: flex-start; gap: 15px; min-height: 39px; margin-top: 30px; }
-.sfooter__social a { display: block; color: inherit; }
-.sfooter__social .icon { width: 24px; height: 24px; }
-.sfooter__links li { margin-bottom: 0.25em; }
-.sfooter__link { display: inline-block; padding: 4px 0; color: inherit; }
-a.sfooter__link:hover { text-decoration: underline; text-underline-offset: 3px; }
-.sfooter__copyright { margin: 0; padding: 7.5px 0; font-size: 12px; text-align: end; }
-
-@media (max-width: 768px) {
-  .sfooter { padding: 0; text-align: center; }
-  .sfooter__grid { display: block; margin-left: -17px; }
-  .sfooter__item, .sfooter__item--newsletter, .sfooter__item--menu, .sfooter__item--column { width: auto; margin: 0; padding: 15px 0 16px 16px; border-bottom: 1px solid var(--color-border); }
-  .sfooter__item:last-child { border-bottom: 0; }
-  .sfooter__field { margin: 0 auto; }
-  .sfooter__field input { height: 44px; font-size: 16px; }
-  .sfooter__submit { top: 10px; }
-  /* Centred with a 14px right offset, as measured (icons sit 7px left of centre). */
-  ul.sfooter__social { justify-content: center; min-height: 37px; padding-right: 14px; }
-  .sfooter__social .icon { width: 22px; height: 22px; }
-}
-/* Phones: 12px instead of the measured 11.9px (visually identical) so short pages pass Lighthouse "legible font sizes". */
-@media (max-width: 768px) { .sfooter { font-size: 12px; } }
+.footer--hidden-here { opacity: 0.35; }
+/* Social icons under the signup. */
+ul.footer__social { display: flex; gap: 16px; margin: 24px 0 0 -6px; padding: 0; list-style: none; }
+.footer__social a { display: grid; place-items: center; width: 32px; height: 32px; color: var(--color-text); transition: opacity 0.2s ease; }
+.footer__social a:hover { opacity: 0.6; }
+.footer__social .icon { width: 20px; height: 20px; }
+/* Phones: nothing under 12px, so short pages (login, contact) pass Lighthouse "legible font sizes". */
+@media (max-width: 768px) { .footer__links, .footer__bottom, .footer__signup-label { font-size: 12px; } }
