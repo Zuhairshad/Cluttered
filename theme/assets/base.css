@@ -125,3 +125,18 @@ body.overflow-hidden { overflow: hidden; }
 [aria-invalid="true"] { border-color: #A1251B !important; }
 .field__counter { display: block; margin-top: 6px; text-align: right; font-size: 11px; letter-spacing: 0.05em; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
 .field__counter.is-near { color: #A1251B; }
+
+/* Shopify policy pages (privacy, refund, terms, shipping): Shopify renders this markup itself; styled to match the editorial pages. */
+.shopify-policy__container { max-width: 760px !important; margin: 0 auto; padding: 72px 16px 96px; }
+@media (min-width: 769px) { .shopify-policy__container { padding: 104px 24px 140px; } }
+.shopify-policy__title { margin-bottom: 40px; text-align: left; }
+.shopify-policy__title h1 { font-family: var(--font-heading); font-weight: var(--font-heading-weight); font-size: clamp(40px, 5vw, 72px); line-height: 1.06; letter-spacing: -0.03em; color: var(--color-heading); text-transform: none; margin: 0; }
+.shopify-policy__body .rte { font-size: 15px; line-height: 1.8; font-weight: 300; letter-spacing: 0; color: var(--color-text); }
+@media (min-width: 769px) { .shopify-policy__body .rte { font-size: 16px; } }
+.shopify-policy__body .rte p, .shopify-policy__body .rte ul { margin: 0 0 20px; }
+.shopify-policy__body .rte h2 { margin: 52px 0 14px; font-family: var(--font-heading); font-size: clamp(26px, 2.4vw, 32px); line-height: 1.18; letter-spacing: -0.015em; text-transform: none; color: var(--color-heading); }
+.shopify-policy__body .rte h3 { margin: 28px 0 10px; font-family: var(--font-heading); font-size: 21px; line-height: 1.25; letter-spacing: -0.01em; text-transform: none; color: var(--color-heading); }
+.shopify-policy__body .rte li + li { margin-top: 8px; }
+.shopify-policy__body .rte strong { font-weight: 500; color: var(--color-heading); }
+.shopify-policy__body .rte a { color: var(--color-heading); text-decoration: underline; text-underline-offset: 3px; }
+.shopify-policy__body .rte em { color: var(--color-text-muted); }

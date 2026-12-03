@@ -32,9 +32,10 @@ What the theme does automatically, and what needs entering in Shopify admin. All
 | Bracelet size guide (`bracelet-size-guide`) | page.bracelet-size-guide | Bracelet Size Guide – Measure Your Wrist | Measure your wrist at home, add room for a comfortable fit and match it to our bracelet chart. Chain bracelets adjust from 16.5 to 19.5 cm. |
 | Contact (`contact`) | page.contact | Contact Us – Orders, Sizing and Gift Questions | Questions about an order, ring size or gift? Message us and we reply within one working day, Monday to Saturday. |
 | Delivery & returns (`shipping`) | page | Delivery & Returns – Cash on Delivery Across Pakistan | Delivery in 2–4 working days to major cities, cash on delivery nationwide, free delivery on prepaid orders and 7-day exchanges. |
-| Press (`press`) | page | Press & Collaborations | Press and collaboration enquiries, high-resolution images and samples on request. |
 
-Page body copy for Delivery & returns and Press is in `tools/preview/fixtures/pages-lead.json` (copy the HTML into each page's content). The About, FAQ and Contact layouts come from their templates, so their page content can stay empty.
+Page body copy for Delivery & returns is in `tools/preview/fixtures/pages-lead.json` (copy the HTML into the page's content).
+
+**Privacy policy**: Shopify generates `/policies/privacy-policy` from **Settings → Policies → Privacy policy**. Paste `docs/policies/privacy-policy.html` there (switch the editor to HTML), after replacing the placeholder email and checking it with your own legal adviser. The theme styles Shopify's policy pages to match the editorial pages. The About, FAQ and Contact layouts come from their templates, so their page content can stay empty.
 
 **Products**: import `tools/mock-data/products.csv` (includes Body HTML, SEO Title, SEO Description, image alt text). Replace with real copy when the real catalogue arrives.
 **Collections**: create from `tools/mock-data/collections.json` (description HTML, SEO title and meta description per collection).

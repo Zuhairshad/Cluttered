@@ -24,4 +24,5 @@ They are **assumptions** for a Pakistan-based everyday-jewellery store at the mo
 | Bracelet sizes | Chain bracelets 16.5 cm + 3 cm extender (16.5–19.5 cm); comfortable fit = wrist + 1.5–2 cm (fits wrists ~14.5–18 cm). Cuff Bangle inner diameter 6 cm, open at the back | Bracelet guide, product descriptions |
 | Ring sizes | US 6, 7, 8 (inner diameter 16.5 / 17.3 / 18.1 mm) | FAQ, ring size article, ring descriptions |
 | Gifting | Every order ships in a gift box; free gift note at checkout | FAQ, gifting article |
-| Contact | Contact form; replies within 1 working day (Mon–Sat). Hours Mon–Sat 10am–6pm. Emails hello@ / press@ are placeholders | FAQ, contact page |
+| Contact | Contact form; replies within 1 working day (Mon–Sat). Hours Mon–Sat 10am–6pm. Email hello@example.com is a placeholder | FAQ, contact page, privacy policy |
+| Privacy | Data shared with Shopify, payment providers, couriers, email/SMS, analytics/ads; never sold; data requests answered within 30 days; store not aimed at under-13s. Not legal advice: have it reviewed | Privacy policy |

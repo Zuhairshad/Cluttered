@@ -743,7 +743,8 @@ function resolveRoute(url) {
     return { name: 'page', ...tplFor('page', suffix), page_type: 'page', title: page.seo_title || page.title, description: page.seo_description, vars: { page } };
   }
   if ((m = /^\/policies\/([^/]+)$/.exec(p)) && pageByHandle[m[1]]) {
-    return { name: 'page', ...tplFor('page', 'policy'), page_type: 'page', title: pageByHandle[m[1]].title, vars: { page: pageByHandle[m[1]] } };
+    // Shopify renders policy pages itself (no theme template) inside .shopify-policy__container; mirror that markup.
+    return { name: 'policy', file: '__policy__', suffix: null, page_type: 'policy', title: pageByHandle[m[1]].title, policy: pageByHandle[m[1]] };
   }
   if ((m = /^\/blogs\/([^/]+)$/.exec(p)) && blogByHandle[m[1]]) return { name: 'blog', ...tplFor('blog'), page_type: 'blog', title: blogByHandle[m[1]].title, vars: { blog: blogByHandle[m[1]], current_tags: null } };
   if ((m = /^\/blogs\/([^/]+)\/tagged\/([^/]+)$/.exec(p)) && blogByHandle[m[1]]) {
@@ -816,7 +817,8 @@ async function renderPage(url) {
   const globals = globalsFor(route, url);
   const tplPath = path.join(THEME, 'templates', route.file);
   let content;
-  if (exists(tplPath)) content = await renderJsonSections(tplPath, globals, `template--${route.file.replace(/\.json$/, '').replace(/[^a-z0-9]+/gi, '-')}__`);
+  if (route.policy) content = `<div class="shopify-policy__container"><div class="shopify-policy__title"><h1>${route.policy.title}</h1></div><div class="shopify-policy__body"><div class="rte">${route.policy.content}</div></div></div>`;
+  else if (exists(tplPath)) content = await renderJsonSections(tplPath, globals, `template--${route.file.replace(/\.json$/, '').replace(/[^a-z0-9]+/gi, '-')}__`);
   else if (exists(tplPath.replace(/\.json$/, '.liquid'))) content = await engine.parseAndRender(fs.readFileSync(tplPath.replace(/\.json$/, '.liquid'), 'utf8'), {}, { globals });
   else content = `<div style="padding:120px 24px;text-align:center"><h1>No <code>templates/${route.file}</code> in this theme</h1><p>Shopify would fall back to a default; this preview has nothing to render.</p></div>`;
   const layout = fs.readFileSync(path.join(THEME, 'layout', `${route.layout || 'theme'}.liquid`), 'utf8');

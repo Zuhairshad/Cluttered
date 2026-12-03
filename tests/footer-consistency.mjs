@@ -3,7 +3,7 @@
 const base = (process.argv.find((a) => a.startsWith('http')) || 'http://localhost:9400').replace(/\/$/, '');
 const paths = ['/', '/collections', '/collections/all', '/collections/rings', '/products/halo-hoops', '/products/stacking-band', '/cart', '/search?q=ring',
   '/pages/about', '/pages/faqs', '/pages/contact', '/pages/customer-care', '/pages/shipping', '/pages/ring-size-guide', '/pages/necklace-size-guide',
-  '/pages/bracelet-size-guide', '/pages/press', '/policies/privacy-policy', '/blogs/news', '/blogs/news/how-to-care-for-gold-plated-jewellery',
+  '/pages/bracelet-size-guide', '/policies/privacy-policy', '/blogs/news', '/blogs/news/how-to-care-for-gold-plated-jewellery',
   '/account/login', '/account/register', '/nope'];
 const sig = (html) => {
   const footers = html.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/g) || [];
