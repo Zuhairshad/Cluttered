@@ -1,1 +1,15 @@
-{ "sections": { "main": { "type": "main-blog", "settings": {} } }, "order": ["main"] }
+{
+  "sections": {
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "eyebrow": "Journal",
+        "heading": "Notes on wearing, caring and gifting.",
+        "intro": "<p>Practical guides to looking after gold-plated jewellery, finding your ring size and choosing gifts, from our studio.</p>"
+      }
+    }
+  },
+  "order": [
+    "main"
+  ]
+}

@@ -1,21 +1,34 @@
-{%- comment -%} Article (measured on the reference article: centred header, full-width left-aligned body, share links). Owner: C1. {%- endcomment -%}
+{%- comment -%} Article: eyebrow link back to the journal, large title, reading time, wide image, 720px body, share links, more from the journal. Owner: C1. {%- endcomment -%}
 {{ 'page.css' | asset_url | stylesheet_tag }}
-<article class="page-width article" itemscope itemtype="http://schema.org/BlogPosting">
-  <header class="page-header article__header">
-    {% render 'breadcrumb', parent_title: blog.title, parent_url: blog.url %}
-    {%- if section.settings.show_date -%}<div class="article__date">{{ article.published_at | time_tag: '%b %d, %Y' }}</div>{%- endif -%}
-    <h1 class="title-caps" itemprop="headline">{{ article.title | escape }}</h1>
-    {%- if section.settings.show_author -%}<div class="article__author">{{ 'blogs.article.by' | t: author: article.author }}</div>{%- endif -%}
-  </header>
-  {%- if article.image and section.settings.show_image -%}
-    <div class="article__image">{% render 'responsive-image', image: article.image, sizes: '100vw', widths: '540,720,900,1080,1296,1520,1800', loading: 'eager' %}</div>
-  {%- endif -%}
-  <div class="article__body">
-    <div class="rte" itemprop="articleBody">{{ article.content }}</div>
-    {%- if section.settings.show_share -%}{% render 'share-buttons', url: canonical_url, title: article.title, image: article.image %}{%- endif -%}
-
+{{ 'content-blocks.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'content-blocks.js' | asset_url }}" defer="defer"></script>
+{%- liquid
+  assign words = article.content | strip_html | split: ' ' | size
+  assign minutes = words | divided_by: 200 | floor | at_least: 1
+-%}
+<article class="content-block article-ed">
+  <div class="page-width page-width--narrow">
+    <header class="article-ed__head">
+      <span class="cb-eyebrow"><a href="{{ blog.url }}">{{ blog.title | escape }}</a></span>
+      <h1 class="ed-title article-ed__title">{{ article.title | escape }}</h1>
+      <div class="journal-meta">
+        {%- if section.settings.show_date -%}<span>{{ article.published_at | time_tag: '%b %d, %Y' }}</span>{%- endif -%}
+        <span>{{ 'blogs.article.read_time' | t: minutes: minutes }}</span>
+        {%- if section.settings.show_author -%}<span>{{ 'blogs.article.by' | t: author: article.author }}</span>{%- endif -%}
+      </div>
+    </header>
+    {%- if article.image and section.settings.show_image -%}
+      <div class="article-ed__image">{% render 'responsive-image', image: article.image, sizes: '(min-width: 1160px) 1112px, 100vw', widths: '540,720,900,1080,1296,1520,1800', loading: 'eager' %}</div>
+    {%- endif -%}
+    <div class="article-ed__body">
+      <div class="rte">{{ article.content }}</div>
+      <div class="article-ed__footer">
+        <a class="cb-link" href="{{ blog.url }}"><span>{{ 'blogs.article.back' | t: blog: blog.title }}</span>{% render 'icons', icon: 'arrow-long' %}</a>
+        {%- if section.settings.show_share -%}{% render 'share-buttons', url: canonical_url, title: article.title, image: article.image %}{%- endif -%}
+      </div>
+    </div>
     {%- if blog.comments_enabled? -%}
-      <div class="article__comments" id="comments">
+      <div class="article-ed__comments" id="comments">
         {%- if article.comments_count > 0 -%}
           <h2 class="content-section__title">{{ 'blogs.comments.title' | t: count: article.comments_count }}</h2>
           {%- paginate article.comments by 20 -%}
@@ -32,14 +45,39 @@
           {%- elsif form.errors -%}
             <div class="form-message form-message--error" role="alert">{{ form.errors | default_errors }}</div>
           {%- endif -%}
-          <div class="contact-form__row">
-            <div class="contact-form__field"><label class="contact-form__label" for="CommentAuthor">{{ 'contact.name' | t }}</label><input class="contact-form__input" id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required autocomplete="name"></div>
-            <div class="contact-form__field"><label class="contact-form__label" for="CommentEmail">{{ 'contact.email' | t }}</label><input class="contact-form__input" id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required autocomplete="email"></div>
+          <div class="field-row">
+            <div class="field"><label class="field__label" for="CommentAuthor">{{ 'contact.name' | t }}</label><input class="field__input" id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required autocomplete="name"></div>
+            <div class="field"><label class="field__label" for="CommentEmail">{{ 'contact.email' | t }}</label><input class="field__input" id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required autocomplete="email"></div>
           </div>
-          <div class="contact-form__field"><label class="contact-form__label" for="CommentBody">{{ 'contact.message' | t }}</label><textarea class="contact-form__input" id="CommentBody" name="comment[body]" required>{{ form.body }}</textarea></div>
+          <div class="field"><label class="field__label" for="CommentBody">{{ 'contact.message' | t }}</label><textarea class="field__input" id="CommentBody" name="comment[body]" required>{{ form.body }}</textarea></div>
           {%- if blog.moderated? -%}<p class="text-small text-muted" style="margin-bottom:15px">{{ 'blogs.comments.moderated' | t }}</p>{%- endif -%}
-          <button type="submit" class="button button--alt button--caps">{{ 'blogs.comments.post' | t }}</button>
+          <button type="submit" class="cb-submit">{{ 'blogs.comments.post' | t }}</button>
         {%- endform -%}
+      </div>
+    {%- endif -%}
+
+    {%- if section.settings.show_more and blog.articles.size > 1 -%}
+      <div class="article-ed__more">
+        <span class="cb-eyebrow">{{ 'blogs.article.more' | t }}</span>
+        <index-list class="index-list__rows journal-rows">
+          <ol class="index-list__list" role="list">
+            {%- assign shown = 0 -%}
+            {%- for other in blog.articles -%}
+              {%- if other.id == article.id or shown >= 3 -%}{%- continue -%}{%- endif -%}
+              {%- assign shown = shown | plus: 1 -%}
+              <li class="index-row" data-index="{{ forloop.index0 }}">
+                <span class="index-row__num">{{ shown | prepend: '0' | slice: -2, 2 }}</span>
+                <h2 class="index-row__word"><a href="{{ other.url }}">{{ other.title | escape }}</a></h2>
+                <div class="index-row__text"><p>{% if other.excerpt.size > 0 %}{{ other.excerpt | strip_html | truncatewords: 20 }}{% else %}{{ other.content | strip_html | truncatewords: 20 }}{% endif %}</p></div>
+              </li>
+            {%- endfor -%}
+          </ol>
+          <div class="index-list__float" aria-hidden="true">
+            {%- for other in blog.articles -%}
+              {%- if other.image and other.id != article.id -%}{{ other.image | image_url: width: 400 | image_tag: widths: '200,400', sizes: '200px', loading: 'lazy', alt: '', data-index: forloop.index0 }}{%- endif -%}
+            {%- endfor -%}
+          </div>
+        </index-list>
       </div>
     {%- endif -%}
   </div>
@@ -51,9 +89,10 @@
   "class": "section",
   "settings": [
     { "type": "checkbox", "id": "show_date", "label": "t:sections.main_blog.show_date", "default": true },
-    { "type": "checkbox", "id": "show_image", "label": "t:sections.main_article.show_image", "info": "t:sections.main_article.show_image_info", "default": false },
+    { "type": "checkbox", "id": "show_image", "label": "t:sections.main_article.show_image", "default": true },
     { "type": "checkbox", "id": "show_share", "label": "t:sections.main_article.show_share", "default": true },
-    { "type": "checkbox", "id": "show_author", "label": "t:sections.main_blog.show_author", "default": true }
+    { "type": "checkbox", "id": "show_author", "label": "t:sections.main_blog.show_author", "default": true },
+    { "type": "checkbox", "id": "show_more", "label": "t:sections.main_article.show_more", "default": true }
   ]
 }
 {% endschema %}

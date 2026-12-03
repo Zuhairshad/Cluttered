@@ -22,4 +22,4 @@ They are **assumptions** for a Pakistan-based everyday-jewellery store at the mo
 | Necklace / bracelet length | Most necklaces and bracelets have an extender chain; exact lengths on each product page | FAQ, product descriptions |
 | Ring sizes | US 6, 7, 8 (inner diameter 16.5 / 17.3 / 18.1 mm) | FAQ, ring size article, ring descriptions |
 | Gifting | Every order ships in a gift box; free gift note at checkout | FAQ, gifting article |
-| Contact | Contact form; replies within 1 working day (Mon–Sat) | FAQ, contact page |
+| Contact | Contact form; replies within 1 working day (Mon–Sat). Hours Mon–Sat 10am–6pm. Emails hello@ / press@ are placeholders | FAQ, contact page |

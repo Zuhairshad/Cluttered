@@ -90,3 +90,5 @@ a.sfooter__link:hover { text-decoration: underline; text-underline-offset: 3px; 
   ul.sfooter__social { justify-content: center; min-height: 37px; padding-right: 14px; }
   .sfooter__social .icon { width: 22px; height: 22px; }
 }
+/* Phones: 12px instead of the measured 11.9px (visually identical) so short pages pass Lighthouse "legible font sizes". */
+@media (max-width: 768px) { .sfooter { font-size: 12px; } }

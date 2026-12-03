@@ -1,25 +1,55 @@
 {
   "sections": {
-    "intro": {
-      "type": "rich-text",
-      "settings": {
-        "heading": "Get in touch",
-        "heading_level": "h1",
-        "alignment": "center",
-        "underline_links": true,
-        "text": "<p>Questions about an order, a ring size or a gift? Send us a message using the form below and we'll reply within one working day, Monday to Saturday.</p><p>You can also email <a href=\"mailto:hello@example.com\">hello@example.com</a>. For delivery times, cash on delivery and returns, see <a href=\"/pages/shipping\">Delivery &amp; returns</a> or our <a href=\"/pages/faqs\">FAQs</a>. Press and collaborations: <a href=\"mailto:press@example.com\">press@example.com</a>.</p>"
-      }
-    },
     "form": {
       "type": "contact-form",
       "settings": {
-        "heading": "Contact us",
+        "eyebrow": "Contact",
+        "heading": "Let's talk.",
+        "heading_tag": "h1",
+        "text": "<p>Questions about an order, a ring size or a gift? Send us a message and we'll reply within one working day, Monday to Saturday.</p>",
+        "form_heading": "Send us a message",
+        "form_note": "We reply within one working day, Monday to Saturday.",
         "show_phone": true
-      }
+      },
+      "blocks": {
+        "email": {
+          "type": "detail",
+          "settings": {
+            "label": "Email",
+            "text": "<p><a href=\"mailto:hello@example.com\">hello@example.com</a></p>"
+          }
+        },
+        "hours": {
+          "type": "detail",
+          "settings": {
+            "label": "Hours",
+            "text": "<p>Monday to Saturday, 10am–6pm</p>"
+          }
+        },
+        "help": {
+          "type": "detail",
+          "settings": {
+            "label": "Help",
+            "text": "<p><a href=\"/pages/faqs\">FAQs</a> · <a href=\"/pages/shipping\">Delivery &amp; returns</a></p>"
+          }
+        },
+        "press": {
+          "type": "detail",
+          "settings": {
+            "label": "Press",
+            "text": "<p><a href=\"mailto:press@example.com\">press@example.com</a></p>"
+          }
+        }
+      },
+      "block_order": [
+        "email",
+        "hours",
+        "help",
+        "press"
+      ]
     }
   },
   "order": [
-    "intro",
     "form"
   ]
 }

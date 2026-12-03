@@ -134,7 +134,8 @@
       "enable_schema": "Add FAQ structured data",
       "enable_schema_info": "Helps search engines show your answers in results. Use on one FAQ page only.",
       "group": "Topic heading",
-      "group_title": "Title"
+      "group_title": "Title",
+      "eyebrow": "Eyebrow"
     },
     "rich_text": {
       "name": "Rich text",
@@ -150,20 +151,32 @@
     "contact_form": {
       "name": "Contact form",
       "heading": "Heading",
-      "show_phone": "Show phone field"
+      "show_phone": "Show phone field",
+      "eyebrow": "Eyebrow",
+      "heading_tag": "Heading level",
+      "text": "Text",
+      "form_heading": "Form heading",
+      "form_note": "Note under the button",
+      "detail": "Contact detail",
+      "label": "Label",
+      "detail_text": "Text"
     },
     "main_blog": {
       "name": "Blog posts",
       "per_page": "Articles per page",
       "show_date": "Show date",
       "show_author": "Show author",
-      "show_excerpt": "Show excerpt"
+      "show_excerpt": "Show excerpt",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "heading_info": "Leave empty to use the blog's title.",
+      "intro": "Intro"
     },
     "main_article": {
       "name": "Article",
       "show_image": "Show featured image",
-      "show_image_info": "The reference shows no featured image on articles.",
-      "show_share": "Show share links"
+      "show_share": "Show share links",
+      "show_more": "Show more articles"
     },
     "main_product": {
       "name": "Product information",

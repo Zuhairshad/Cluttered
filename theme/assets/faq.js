@@ -30,3 +30,17 @@
   run();
   document.addEventListener('shopify:section:load', run);
 })();
+/* Topic nav: highlight the topic currently in view. */
+(() => {
+  const links = [...document.querySelectorAll('[data-faq-nav]')];
+  if (!links.length || !('IntersectionObserver' in window)) return;
+  const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      links.forEach((a) => a.classList.remove('is-active'));
+      byId.get(e.target.id)?.classList.add('is-active');
+    });
+  }, { rootMargin: '-20% 0px -70% 0px' });
+  byId.forEach((_, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+})();

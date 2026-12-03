@@ -63,6 +63,9 @@
     "process_strip": {
       "previous": "Previous step",
       "next": "Next step"
+    },
+    "faq": {
+      "topics": "FAQ topics"
     }
   },
   "discovery": {
@@ -307,13 +310,17 @@
     "email": "Email",
     "phone": "Phone number",
     "message": "Message",
-    "send": "Send",
+    "send": "Send message",
     "success": "Thanks for contacting us. We'll get back to you as soon as possible."
   },
   "blogs": {
     "empty": "No articles yet.",
     "article": {
-      "by": "by {{ author }}"
+      "by": "by {{ author }}",
+      "read_time": "{{ minutes }} min read",
+      "read": "Read the article",
+      "back": "Back to {{ blog }}",
+      "more": "More from the journal"
     },
     "comments": {
       "title": {

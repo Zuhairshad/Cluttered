@@ -3,6 +3,7 @@
   Outputs FAQPage structured data (schema.org) from the question blocks unless turned off; use it on one FAQ page only.
 {%- endcomment -%}
 {{ 'page.css' | asset_url | stylesheet_tag }}
+{{ 'content-blocks.css' | asset_url | stylesheet_tag }}
 {%- liquid
   assign has_groups = false
   for block in section.blocks
@@ -28,32 +29,52 @@
     endif
   endif
 -%}
-<div class="page-width content-section faq" data-faq>
-  {%- if section.settings.heading != blank -%}
-    {%- if section.settings.heading_level == 'h1' -%}
-      <h1 class="content-section__title faq__title">{{ section.settings.heading | escape }}</h1>
-    {%- else -%}
-      <h2 class="content-section__title faq__title">{{ section.settings.heading | escape }}</h2>
+<div class="content-block faq-ed" data-faq>
+  <div class="page-width page-width--narrow">
+    {%- if section.settings.heading != blank -%}
+      <header class="ed-header">
+        {%- if section.settings.eyebrow != blank -%}<span class="cb-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+        <{{ section.settings.heading_level }} class="ed-title faq__title">{{ section.settings.heading | escape }}</{{ section.settings.heading_level }}>
+        {%- if section.settings.intro != blank -%}<div class="ed-note faq__intro">{{ section.settings.intro }}</div>{%- endif -%}
+      </header>
     {%- endif -%}
-  {%- endif -%}
-  {%- if section.settings.intro != blank -%}<div class="faq__intro rte">{{ section.settings.intro }}</div>{%- endif -%}
-  {%- for block in section.blocks -%}
-    {%- if block.type == 'group' -%}
-      <{{ group_tag }} class="faq__group" {{ block.shopify_attributes }}>{{ block.settings.title | escape }}</{{ group_tag }}>
-    {%- else -%}
-      <div class="faq__item" {{ block.shopify_attributes }}>
-        <{{ question_tag }} class="faq__question" style="margin:0;font:inherit;">
-          <button type="button" class="faq__trigger" id="FaqTrigger-{{ block.id }}" aria-expanded="false" aria-controls="FaqContent-{{ block.id }}">
-            <span class="faq__icon" aria-hidden="true">{% render 'icons', icon: 'chevron-down' %}</span>
-            <span>{{ block.settings.question | escape }}</span>
-          </button>
-        </{{ question_tag }}>
-        <div class="faq__content" id="FaqContent-{{ block.id }}" role="region" aria-labelledby="FaqTrigger-{{ block.id }}">
-          <div class="faq__content-inner rte">{{ block.settings.answer }}</div>
-        </div>
+    <div class="faq-ed__layout{% if has_groups %} faq-ed__layout--nav{% endif %}">
+      {%- if has_groups -%}
+        <nav class="faq-ed__nav" aria-label="{{ 'sections.faq.topics' | t }}">
+          <ol role="list">
+            {%- assign n = 0 -%}
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'group' -%}
+                {%- assign n = n | plus: 1 -%}
+                <li><a href="#FaqTopic-{{ block.id }}" data-faq-nav><span class="ed-num">{{ n | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.title | escape }}</a></li>
+              {%- endif -%}
+            {%- endfor -%}
+          </ol>
+        </nav>
+      {%- endif -%}
+      <div class="faq-ed__list">
+        {%- assign n = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.type == 'group' -%}
+            {%- assign n = n | plus: 1 -%}
+            <{{ group_tag }} class="faq-ed__group" id="FaqTopic-{{ block.id }}" {{ block.shopify_attributes }}><span class="ed-num">{{ n | prepend: '0' | slice: -2, 2 }}</span>{{ block.settings.title | escape }}</{{ group_tag }}>
+          {%- else -%}
+            <div class="faq__item" {{ block.shopify_attributes }}>
+              <{{ question_tag }} class="faq__question">
+                <button type="button" class="faq__trigger" id="FaqTrigger-{{ block.id }}" aria-expanded="false" aria-controls="FaqContent-{{ block.id }}">
+                  <span>{{ block.settings.question | escape }}</span>
+                  <span class="faq-ed__icon" aria-hidden="true"></span>
+                </button>
+              </{{ question_tag }}>
+              <div class="faq__content" id="FaqContent-{{ block.id }}" role="region" aria-labelledby="FaqTrigger-{{ block.id }}">
+                <div class="faq__content-inner">{{ block.settings.answer }}</div>
+              </div>
+            </div>
+          {%- endif -%}
+        {%- endfor -%}
       </div>
-    {%- endif -%}
-  {%- endfor -%}
+    </div>
+  </div>
 </div>
 {%- if section.settings.enable_schema -%}
   {%- assign first = true -%}
@@ -84,6 +105,7 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.faq.eyebrow", "default": "Help" },
     { "type": "text", "id": "heading", "label": "t:sections.faq.heading", "default": "Frequently asked questions" },
     { "type": "select", "id": "heading_level", "label": "t:sections.faq.heading_level", "default": "h2", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
     { "type": "richtext", "id": "intro", "label": "t:sections.faq.intro" },

@@ -3,10 +3,11 @@
     "faq": {
       "type": "faq",
       "settings": {
-        "heading": "Frequently asked questions",
+        "heading": "Your questions, answered.",
         "heading_level": "h1",
         "enable_schema": true,
-        "intro": "<p>Answers to the questions we hear most about delivery across Pakistan, cash on delivery, returns and exchanges, ring sizes and caring for gold-plated jewellery. Can't find what you're looking for? <a href=\"/pages/contact\">Contact us</a> and we'll reply within one working day.</p>"
+        "intro": "<p>Delivery across Pakistan, cash on delivery, returns, ring sizes and caring for gold-plated jewellery. Can't find it here? <a href=\"/pages/contact\">Contact us</a> and we'll reply within one working day.</p>",
+        "eyebrow": "FAQs"
       },
       "blocks": {
         "group-1": {
@@ -224,13 +225,13 @@
       ]
     },
     "help": {
-      "type": "rich-text",
+      "type": "statement-banner",
       "settings": {
-        "heading": "Still have a question?",
-        "heading_level": "h2",
-        "alignment": "left",
-        "underline_links": true,
-        "text": "<p>Our team replies within one working day, Monday to Saturday. <a href=\"/pages/contact\">Send us a message</a> or read our <a href=\"/pages/shipping\">delivery and returns policy</a>.</p>"
+        "quote": "Still have a question? We reply within one working day.",
+        "caption": "",
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "background": "soft"
       }
     }
   },

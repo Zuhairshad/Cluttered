@@ -57,3 +57,9 @@ Create a page in **Online Store → Pages**, then choose its template:
 - **Rich text → Narrow text column**: readable column for SEO copy (used above the home footer).
 - **Product page tabs**: a product's own metafield (e.g. `custom.care`) replaces the shared tab text for that product.
 - Page titles and meta descriptions are entered in Shopify admin; see `docs/SEO_CONTENT.md`.
+
+## Editorial pages (same typography as About)
+- **FAQ**: eyebrow + large heading + intro; topic headings become a numbered, sticky topic list on desktop; questions open with a plus/minus.
+- **Contact form**: eyebrow, large heading, text and numbered "Contact detail" blocks (label + text) beside the form. "Note under the button" is optional.
+- **Blog posts (Journal)**: eyebrow, heading (empty = blog title) and intro; the newest article is featured, the rest are numbered rows (hover image on desktop).
+- **Article**: link back to the journal, large title, reading time, wide image ("Show featured image"), "Show more articles" at the end.
