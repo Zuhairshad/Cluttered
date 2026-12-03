@@ -6,17 +6,17 @@
   {%- when 'necklace_lengths' -%}
     {%- comment -%} Bust outline; each necklace is a quadratic curve from the neck sides to its lowest point (control y = 2 × bottom − start). {%- endcomment -%}
     <svg class="rs-art" viewBox="0 0 430 300" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
-      <path d="M140 0 V70 c0 14 -4 22 -16 27 C96 108 52 116 34 138 C24 150 20 170 20 300 H300 C300 170 296 150 286 138 C268 116 224 108 196 97 C184 92 180 84 180 70 V0" class="rs-skin"/>
-      <path d="M140 0 V70 c0 14 -4 22 -16 27 C96 108 52 116 34 138 C24 150 20 170 20 300 M180 0 V70 c0 14 4 22 16 27 C224 108 268 116 286 138 C296 150 300 170 300 300" class="rs-line"/>
-      <path d="M100 116 q30 8 52 2 M220 116 q-30 8 -52 2" class="rs-crease"/>
+      <path d="M128 0 C128 34 127 60 122 78 C118 92 108 100 92 106 C68 115 46 123 34 138 C24 150 20 170 20 300 H300 C300 170 296 150 286 138 C274 123 252 115 228 106 C212 100 202 92 198 78 C193 60 192 34 192 0 Z" class="rs-skin"/>
+      <path d="M128 0 C128 34 127 60 122 78 C118 92 108 100 92 106 C68 115 46 123 34 138 C24 150 20 170 20 300 M192 0 C192 34 193 60 198 78 C202 92 212 100 228 106 C252 115 274 123 286 138 C296 150 300 170 300 300" class="rs-line"/>
+      <path d="M96 118 q32 8 54 2 M224 118 q-32 8 -54 2" class="rs-crease"/>
       {%- assign necklaces = '36:104:0:Choker,40:126:4:Collarbone,45:150:9:Classic,50:176:15:Neckline,60:224:24:Bust' | split: ',' -%}
       {%- for n in necklaces -%}
         {%- assign p = n | split: ':' -%}
         {%- assign bottom = p[1] | plus: 0 -%}
         {%- assign k = p[2] | plus: 0 -%}
-        {%- assign y0 = k | divided_by: 2 | plus: 96 -%}
-        {%- assign x1 = 140 | minus: k | minus: 8 -%}
-        {%- assign x2 = 180 | plus: k | plus: 8 -%}
+        {%- assign y0 = k | divided_by: 2 | plus: 92 -%}
+        {%- assign x1 = 120 | minus: k -%}
+        {%- assign x2 = 200 | plus: k -%}
         {%- assign cy = bottom | times: 2 | minus: y0 -%}
         {%- assign featured = false -%}{%- if p[0] == '40' or p[0] == '45' -%}{%- assign featured = true -%}{%- endif -%}
         <path d="M{{ x1 }} {{ y0 }} Q160 {{ cy }} {{ x2 }} {{ y0 }}" class="{% if featured %}rs-chain rs-chain--featured{% else %}rs-chain{% endif %}"/>
