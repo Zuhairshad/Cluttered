@@ -1,0 +1,138 @@
+{%- comment -%}
+  Ring size guide: heading, three illustrated steps (blocks: step), a size chart and a printable, true-to-scale ring sizer (blocks: size).
+  The sizer SVG uses millimetre units, so it prints at real size when printed at 100%. Owner: C1.
+{%- endcomment -%}
+{{ 'content-blocks.css' | asset_url | stylesheet_tag }}
+{%- liquid
+  assign steps = section.blocks | where: 'type', 'step'
+  assign sizes = section.blocks | where: 'type', 'size'
+-%}
+<div class="content-block ring-guide">
+  <div class="page-width page-width--narrow">
+    <header class="ed-header">
+      {%- if section.settings.eyebrow != blank -%}<span class="cb-eyebrow">{{ section.settings.eyebrow | escape }}</span>{%- endif -%}
+      <{{ section.settings.heading_tag }} class="ed-title">{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
+      {%- if section.settings.intro != blank -%}<div class="ed-note">{{ section.settings.intro }}</div>{%- endif -%}
+    </header>
+
+    {%- if steps.size > 0 -%}
+      <ol class="ring-guide__steps" role="list">
+        {%- for block in steps -%}
+          <li class="ring-step" {{ block.shopify_attributes }}>
+            <div class="ring-step__art">{% render 'ring-size-art', art: block.settings.art %}</div>
+            <div class="ring-step__meta">
+              <span class="ed-num">{{ forloop.index | prepend: '0' | slice: -2, 2 }}</span>
+              <h2 class="ring-step__title">{{ block.settings.title | escape }}</h2>
+            </div>
+            {%- if block.settings.text != blank -%}<div class="ring-step__text">{{ block.settings.text }}</div>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ol>
+    {%- endif -%}
+
+    {%- if sizes.size > 0 -%}
+      <div class="ring-guide__chart">
+        <div class="ring-guide__chart-head">
+          <span class="cb-eyebrow">{{ section.settings.chart_eyebrow | escape }}</span>
+          <h2 class="cb-heading ring-guide__chart-title">{{ section.settings.chart_heading | escape }}</h2>
+        </div>
+        <table class="ring-guide__table">
+          <thead><tr><th scope="col">{{ 'sections.ring_size.size' | t }}</th><th scope="col">{{ 'sections.ring_size.diameter' | t }}</th><th scope="col">{{ 'sections.ring_size.circumference' | t }}</th></tr></thead>
+          <tbody>
+            {%- for block in sizes -%}
+              {%- liquid
+                assign d = block.settings.diameter | plus: 0
+                assign c = block.settings.circumference | plus: 0
+                if c == 0
+                  assign c = d | times: 3.1416 | round: 1
+                endif
+              -%}
+              <tr {{ block.shopify_attributes }}><th scope="row">{{ block.settings.label | escape }}</th><td>{{ d }} mm</td><td>{{ c }} mm</td></tr>
+            {%- endfor -%}
+          </tbody>
+        </table>
+      </div>
+
+      {%- if section.settings.show_sizer -%}
+        <div class="ring-sizer" id="RingSizer">
+          <div class="ring-sizer__head">
+            <div>
+              <span class="cb-eyebrow">{{ section.settings.sizer_eyebrow | escape }}</span>
+              <h2 class="cb-heading ring-guide__chart-title">{{ section.settings.sizer_heading | escape }}</h2>
+            </div>
+            <button type="button" class="cb-submit ring-sizer__print" data-print-sizer>{{ 'sections.ring_size.print' | t }}{% render 'icons', icon: 'arrow-long' %}</button>
+          </div>
+          {%- if section.settings.sizer_note != blank -%}<div class="ed-note ring-sizer__note">{{ section.settings.sizer_note }}</div>{%- endif -%}
+          {%- assign sizer_w = sizes.size | times: 40 | plus: 20 -%}
+          <svg class="ring-sizer__svg" width="{{ sizer_w }}mm" height="62mm" viewBox="0 0 {{ sizer_w }} 62" role="img" aria-labelledby="RingSizerTitle" xmlns="http://www.w3.org/2000/svg">
+            <title id="RingSizerTitle">{{ 'sections.ring_size.sizer_alt' | t }}</title>
+            {%- for block in sizes -%}
+              {%- liquid
+                assign d = block.settings.diameter | plus: 0
+                assign r = d | divided_by: 2.0
+                assign cx = forloop.index0 | times: 40 | plus: 30
+              -%}
+              <circle cx="{{ cx }}" cy="20" r="{{ r }}" class="ring-sizer__circle"/>
+              <line x1="{{ cx | minus: r }}" y1="20" x2="{{ cx | plus: r }}" y2="20" class="ring-sizer__axis"/>
+              <text x="{{ cx }}" y="38" text-anchor="middle" class="ring-sizer__label">{{ block.settings.label | escape }}</text>
+              <text x="{{ cx }}" y="42.5" text-anchor="middle" class="ring-sizer__mm">{{ d }} mm</text>
+            {%- endfor -%}
+            <line x1="10" y1="52" x2="60" y2="52" class="ring-sizer__scale"/>
+            {%- for t in (0..5) -%}{%- assign tx = t | times: 10 | plus: 10 -%}<line x1="{{ tx }}" y1="50" x2="{{ tx }}" y2="54" class="ring-sizer__scale"/>{%- endfor -%}
+            <text x="64" y="53.2" class="ring-sizer__mm">{{ 'sections.ring_size.scale' | t }}</text>
+          </svg>
+        </div>
+      {%- endif -%}
+    {%- endif -%}
+  </div>
+</div>
+<script>
+  (() => {
+    const button = document.querySelector('#shopify-section-{{ section.id }} [data-print-sizer]');
+    if (!button) return;
+    button.addEventListener('click', () => {
+      const copy = document.createElement('div');
+      copy.className = 'print-sizer-copy';
+      copy.append(document.getElementById('RingSizer').cloneNode(true));
+      copy.querySelector('[id]')?.removeAttribute('id');
+      document.body.append(copy);
+      document.body.classList.add('is-printing-sizer');
+      const done = () => { document.body.classList.remove('is-printing-sizer'); copy.remove(); };
+      window.addEventListener('afterprint', done, { once: true });
+      window.print();
+    });
+  })();
+</script>
+{% schema %}
+{
+  "name": "t:sections.ring_size_guide.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "eyebrow", "label": "t:sections.ring_size_guide.eyebrow", "default": "Ring size guide" },
+    { "type": "text", "id": "heading", "label": "t:sections.ring_size_guide.heading", "default": "Find your ring size at home" },
+    { "type": "select", "id": "heading_tag", "label": "t:sections.ring_size_guide.heading_tag", "default": "h1", "options": [ { "value": "h1", "label": "H1" }, { "value": "h2", "label": "H2" } ] },
+    { "type": "richtext", "id": "intro", "label": "t:sections.ring_size_guide.intro" },
+    { "type": "text", "id": "chart_eyebrow", "label": "t:sections.ring_size_guide.chart_eyebrow", "default": "Size chart" },
+    { "type": "text", "id": "chart_heading", "label": "t:sections.ring_size_guide.chart_heading", "default": "Our ring sizes" },
+    { "type": "checkbox", "id": "show_sizer", "label": "t:sections.ring_size_guide.show_sizer", "default": true },
+    { "type": "text", "id": "sizer_eyebrow", "label": "t:sections.ring_size_guide.sizer_eyebrow", "default": "Printable sizer" },
+    { "type": "text", "id": "sizer_heading", "label": "t:sections.ring_size_guide.sizer_heading", "default": "Check against a ring you own" },
+    { "type": "richtext", "id": "sizer_note", "label": "t:sections.ring_size_guide.sizer_note" }
+  ],
+  "blocks": [
+    { "type": "step", "name": "t:sections.ring_size_guide.step", "limit": 6, "settings": [
+      { "type": "select", "id": "art", "label": "t:sections.ring_size_guide.art", "default": "measure_ring", "options": [
+        { "value": "measure_ring", "label": "t:sections.ring_size_guide.art_measure_ring" },
+        { "value": "wrap_finger", "label": "t:sections.ring_size_guide.art_wrap_finger" },
+        { "value": "measure_strip", "label": "t:sections.ring_size_guide.art_measure_strip" } ] },
+      { "type": "text", "id": "title", "label": "t:sections.ring_size_guide.title", "default": "Step" },
+      { "type": "richtext", "id": "text", "label": "t:sections.ring_size_guide.text" } ] },
+    { "type": "size", "name": "t:sections.ring_size_guide.size", "limit": 8, "settings": [
+      { "type": "text", "id": "label", "label": "t:sections.ring_size_guide.label", "default": "US 7" },
+      { "type": "text", "id": "diameter", "label": "t:sections.ring_size_guide.diameter", "info": "t:sections.ring_size_guide.diameter_info", "default": "17.3" },
+      { "type": "text", "id": "circumference", "label": "t:sections.ring_size_guide.circumference", "info": "t:sections.ring_size_guide.circumference_info" } ] }
+  ],
+  "presets": [ { "name": "t:sections.ring_size_guide.name", "settings": { "heading_tag": "h2" } } ]
+}
+{% endschema %}

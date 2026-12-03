@@ -1,0 +1,73 @@
+{%- comment -%}
+  Line drawings for the ring size guide. Usage: {% render 'ring-size-art', art: 'measure_ring' | 'wrap_finger' | 'measure_strip' %}.
+  Decorative (aria-hidden): the step text carries the instructions. Lines use currentColor, measurements the accent colour. Owner: C1.
+{%- endcomment -%}
+{%- case art -%}
+  {%- when 'measure_ring' -%}
+    {%- comment -%} Scale: 8px = 1 mm. Ruler 0–35 mm from x=20; ring inner diameter 17.3 mm (138px) from the 10 mm mark. {%- endcomment -%}
+    <svg class="rs-art" viewBox="0 0 320 236" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <rect x="14" y="150" width="292" height="50" rx="3" class="rs-ruler"/>
+      {%- for mm in (0..35) -%}
+        {%- assign x = mm | times: 8 | plus: 20 -%}
+        {%- assign rem5 = mm | modulo: 5 -%}{%- assign rem10 = mm | modulo: 10 -%}
+        {%- if rem10 == 0 -%}<line x1="{{ x }}" y1="150" x2="{{ x }}" y2="168" class="rs-tick"/><text x="{{ x }}" y="182" class="rs-num" text-anchor="middle">{{ mm | divided_by: 10 }}</text>
+        {%- elsif rem5 == 0 -%}<line x1="{{ x }}" y1="150" x2="{{ x }}" y2="163" class="rs-tick"/>
+        {%- else -%}<line x1="{{ x }}" y1="150" x2="{{ x }}" y2="157" class="rs-tick"/>{%- endif -%}
+      {%- endfor -%}
+      <text x="296" y="194" class="rs-num" text-anchor="end">cm</text>
+      <path d="M169 26a85 85 0 1 0 0.01 0ZM169 42a69 69 0 1 1 -0.01 0Z" class="rs-band" fill-rule="evenodd"/>
+      <circle cx="169" cy="111" r="85" class="rs-line"/>
+      <circle cx="169" cy="111" r="69" class="rs-line"/>
+      <path d="M120 60 q8 -10 20 -14" class="rs-shine"/>
+      <line x1="100" y1="111" x2="100" y2="150" class="rs-guide"/>
+      <line x1="238" y1="111" x2="238" y2="150" class="rs-guide"/>
+      <line x1="104" y1="111" x2="234" y2="111" class="rs-measure"/>
+      <path d="M110 105 L102 111 L110 117 M228 105 L236 111 L228 117" class="rs-measure"/>
+      <text x="169" y="101" class="rs-label" text-anchor="middle">INNER DIAMETER</text>
+      <text x="169" y="224" class="rs-value" text-anchor="middle">17.3 mm = US 7</text>
+    </svg>
+  {%- when 'wrap_finger' -%}
+    <svg class="rs-art" viewBox="0 0 320 236" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <path d="M126 236 V96 c0 -40 14 -66 34 -66 s34 26 34 66 V236" class="rs-skin"/>
+      <path d="M126 236 V96 c0 -40 14 -66 34 -66 s34 26 34 66 V236" class="rs-line"/>
+      <path d="M144 66 c0 -14 7 -22 16 -22 s16 8 16 22 c0 6 -7 9 -16 9 s-16 -3 -16 -9Z" class="rs-line rs-nail"/>
+      <path d="M134 120 q26 6 52 0" class="rs-crease"/>
+      <path d="M136 126 q24 5 48 0" class="rs-crease"/>
+      <path d="M118 158 q42 16 84 0 v26 q-42 16 -84 0Z" class="rs-strip"/>
+      <path d="M118 158 q42 16 84 0 v26 q-42 16 -84 0Z" class="rs-line"/>
+      <path d="M202 158 l36 -12 v26 l-36 12" class="rs-strip"/>
+      <path d="M202 158 l36 -12 v26 l-36 12" class="rs-line"/>
+      <line x1="210" y1="152" x2="210" y2="182" class="rs-mark"/>
+      <path d="M262 112 l-38 36" class="rs-pen"/>
+      <path d="M262 112 l10 -10 l8 8 l-10 10Z" class="rs-line"/>
+      <path d="M224 148 l4 -10 l6 6Z" class="rs-line"/>
+      <line x1="262" y1="200" x2="214" y2="176" class="rs-guide"/>
+      <text x="306" y="214" class="rs-label" text-anchor="end">MARK THE</text>
+      <text x="306" y="227" class="rs-label" text-anchor="end">OVERLAP</text>
+      <text x="62" y="160" class="rs-value" text-anchor="middle">Snug,</text>
+      <text x="62" y="181" class="rs-value" text-anchor="middle">not tight</text>
+    </svg>
+  {%- when 'measure_strip' -%}
+    {%- comment -%} Scale: 4.8px = 1 mm. Ruler 0–60 mm from x=16; mark at 54.3 mm. {%- endcomment -%}
+    <svg class="rs-art" viewBox="0 0 320 236" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+      <rect x="10" y="134" width="300" height="50" rx="3" class="rs-ruler"/>
+      {%- for mm in (0..60) -%}
+        {%- assign x = mm | times: 4.8 | plus: 16 -%}
+        {%- assign rem5 = mm | modulo: 5 -%}{%- assign rem10 = mm | modulo: 10 -%}
+        {%- if rem10 == 0 -%}<line x1="{{ x }}" y1="134" x2="{{ x }}" y2="152" class="rs-tick"/><text x="{{ x }}" y="166" class="rs-num" text-anchor="middle">{{ mm | divided_by: 10 }}</text>
+        {%- elsif rem5 == 0 -%}<line x1="{{ x }}" y1="134" x2="{{ x }}" y2="147" class="rs-tick"/>
+        {%- else -%}<line x1="{{ x }}" y1="134" x2="{{ x }}" y2="140" class="rs-tick"/>{%- endif -%}
+      {%- endfor -%}
+      <text x="304" y="178" class="rs-num" text-anchor="end">cm</text>
+      <rect x="16" y="104" width="284" height="22" class="rs-strip"/>
+      <rect x="16" y="104" width="284" height="22" class="rs-line"/>
+      <line x1="276.6" y1="100" x2="276.6" y2="130" class="rs-mark"/>
+      <line x1="276.6" y1="126" x2="276.6" y2="134" class="rs-guide"/>
+      <line x1="20" y1="80" x2="272" y2="80" class="rs-measure"/>
+      <path d="M26 74 L18 80 L26 86 M266 74 L274 80 L266 86" class="rs-measure"/>
+      <line x1="16" y1="72" x2="16" y2="104" class="rs-guide"/>
+      <line x1="276.6" y1="72" x2="276.6" y2="100" class="rs-guide"/>
+      <text x="146" y="68" class="rs-label" text-anchor="middle">CIRCUMFERENCE</text>
+      <text x="160" y="214" class="rs-value" text-anchor="middle">54.3 mm = US 7</text>
+    </svg>
+{%- endcase -%}

@@ -66,6 +66,14 @@
     },
     "faq": {
       "topics": "FAQ topics"
+    },
+    "ring_size": {
+      "size": "Size",
+      "diameter": "Inner diameter",
+      "circumference": "Inner circumference",
+      "print": "Print the sizer",
+      "sizer_alt": "Printable ring sizer: circles at actual size for each ring size, with a 5 cm scale line",
+      "scale": "This line measures 5 cm when printed at 100%"
     }
   },
   "discovery": {
@@ -154,7 +162,8 @@
       "pin_it": "Pin it",
       "share_facebook": "Share on Facebook",
       "share_x": "Share on X",
-      "share_pinterest": "Pin on Pinterest"
+      "share_pinterest": "Pin on Pinterest",
+      "size_guide": "Size guide"
     },
     "recently_viewed": {
       "from_price": "from {{ price }}"
@@ -342,7 +351,9 @@
       "phone": "Enter a valid phone number, like 0300 1234567 or +92 300 1234567.",
       "min": "Enter at least [count] characters.",
       "max": "Use [count] characters or fewer.",
-      "match": "These don’t match."
+      "match": "These don’t match.",
+      "words": "Use [count] words or fewer.",
+      "counter_words": "[count] / [max] words"
     }
   }
 }

@@ -1,12 +1,18 @@
 {%- comment -%}
-  Variant picker (button tiles). Owner: C4. Params: product (required), variant (may be blank = nothing selected), section_id.
+  Variant picker (button tiles). Owner: C4. Params: product (required), variant (may be blank = nothing selected), section_id,
+  size_guide_url + size_option (optional: a "Size guide" link beside the option with that name, e.g. Size).
   A value is "sold out" when no available variant has it together with the other currently selected values
   (reference: faded tile with a diagonal strike, still selectable). product.js keeps this in sync after changes.
 {%- endcomment -%}
 {%- for option in product.options_with_values -%}
   {%- assign option_index = forloop.index0 -%}
-  <fieldset class="variant-picker" data-option-index="{{ option_index }}">
+  {%- assign show_guide = false -%}
+  {%- if size_guide_url != blank and option.name == size_option -%}{%- assign show_guide = true -%}{%- endif -%}
+  <fieldset class="variant-picker{% if show_guide %} variant-picker--guide{% endif %}" data-option-index="{{ option_index }}">
     <legend class="variant-picker__label">{{ option.name | escape }}</legend>
+    {%- if show_guide -%}
+      <a class="variant-picker__guide" href="{{ size_guide_url }}">{{ 'products.product.size_guide' | t }}</a>
+    {%- endif -%}
     <div class="variant-picker__values">
       {%- for value in option.values -%}
         {%- liquid

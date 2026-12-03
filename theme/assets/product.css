@@ -200,3 +200,8 @@ body.has-sticky-atc { padding-bottom: 70px; }
 /* Description sub-headings are H2 (correct outline under the product H1) but keep the H3 size. */
 .pdp__description.rte h2 { font-size: 13.64px; }
 @media (min-width: 769px) { .pdp__description.rte h2 { font-size: 14.3px; } }
+
+/* "Size guide" link on the same line as the Size label: floating the legend takes it out of the fieldset's special legend layout. */
+.variant-picker--guide .variant-picker__label { float: left; }
+.variant-picker__guide { float: right; font-size: 12px; line-height: 1.2; letter-spacing: 0.04em; text-decoration: underline; text-underline-offset: 3px; color: var(--color-text-shell); }
+.variant-picker--guide .variant-picker__values { clear: both; }

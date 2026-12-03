@@ -49,7 +49,7 @@
             <div class="field"><label class="field__label" for="CommentAuthor">{{ 'contact.name' | t }}</label><input class="field__input" id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required autocomplete="name" maxlength="80" data-rule="name"></div>
             <div class="field"><label class="field__label" for="CommentEmail">{{ 'contact.email' | t }}</label><input class="field__input" id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required autocomplete="email" maxlength="254"></div>
           </div>
-          <div class="field"><label class="field__label" for="CommentBody">{{ 'contact.message' | t }}</label><textarea class="field__input" id="CommentBody" name="comment[body]" required minlength="2" maxlength="2000" data-counter>{{ form.body }}</textarea></div>
+          <div class="field"><label class="field__label" for="CommentBody">{{ 'contact.message' | t }}</label><textarea class="field__input" id="CommentBody" name="comment[body]" required minlength="2" maxlength="3000" data-max-words="300" data-counter>{{ form.body }}</textarea></div>
           {%- if blog.moderated? -%}<p class="text-small text-muted" style="margin-bottom:15px">{{ 'blogs.comments.moderated' | t }}</p>{%- endif -%}
           <button type="submit" class="cb-submit">{{ 'blogs.comments.post' | t }}</button>
         {%- endform -%}

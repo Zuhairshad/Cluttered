@@ -206,7 +206,11 @@
           "name": "Divider"
         },
         "variant_picker": {
-          "name": "Variant picker"
+          "name": "Variant picker",
+          "settings": {
+            "size_guide_link": "Size guide link",
+            "size_option_name": "Show the link beside this option"
+          }
         },
         "buy_buttons": {
           "name": "Buy buttons",
@@ -741,6 +745,32 @@
       "compact": "Compact spacing",
       "anchor": "Anchor",
       "anchor_info": "Lets links jump here, e.g. \"orders\" for /pages/customer-care#orders."
+    },
+    "ring_size_guide": {
+      "name": "Ring size guide",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "heading_tag": "Heading level",
+      "intro": "Intro",
+      "chart_eyebrow": "Chart eyebrow",
+      "chart_heading": "Chart heading",
+      "show_sizer": "Show printable sizer",
+      "sizer_eyebrow": "Sizer eyebrow",
+      "sizer_heading": "Sizer heading",
+      "sizer_note": "Sizer note",
+      "step": "Step",
+      "art": "Drawing",
+      "art_measure_ring": "Measure a ring you own",
+      "art_wrap_finger": "Wrap paper around a finger",
+      "art_measure_strip": "Measure the paper strip",
+      "title": "Title",
+      "text": "Text",
+      "size": "Size",
+      "label": "Label",
+      "diameter": "Inner diameter (mm)",
+      "diameter_info": "Numbers only, e.g. 17.3",
+      "circumference": "Inner circumference (mm)",
+      "circumference_info": "Leave empty to calculate from the diameter."
     }
   }
 }

@@ -9,9 +9,10 @@
   const S = Object.assign({
     required: 'This field is required.', email: 'Enter a valid email address, like name@example.com.',
     name: 'Use letters only (spaces, hyphens and apostrophes are fine).', phone: 'Enter a valid phone number, like 0300 1234567 or +92 300 1234567.',
-    min: 'Enter at least [count] characters.', max: 'Use [count] characters or fewer.', match: 'These don’t match.',
+    min: 'Enter at least [count] characters.', max: 'Use [count] characters or fewer.', match: 'These don’t match.', words: 'Use [count] words or fewer.', counter_words: '[count] / [max] words',
   }, window.themeStrings?.validation || {});
   const fill = (msg, n) => msg.replace('[count]', n);
+  const words = (v) => (v.trim().match(/\S+/g) || []).length;
   const EMAIL = /^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/;
   const NAME = /^[\p{L}\p{M}][\p{L}\p{M}' .-]*$/u;
 
@@ -28,6 +29,7 @@
     }
     const min = Number(el.getAttribute('minlength')); if (min && v.length < min) return fill(S.min, min);
     const max = Number(el.getAttribute('maxlength')); if (max && raw.length > max) return fill(S.max, max);
+    const maxWords = Number(el.dataset.maxWords); if (maxWords && words(v) > maxWords) return fill(S.words, maxWords);
     if (el.dataset.match) { const other = document.querySelector(el.dataset.match); if (other && other.value !== raw) return S.match; }
     return '';
   };
@@ -53,11 +55,21 @@
     return !msg;
   };
 
+  // Live counter: words when data-max-words is set (typing stops at the cap), otherwise characters against maxlength.
   const counter = (el) => {
-    const max = Number(el.getAttribute('maxlength')); if (!max) return;
+    const maxWords = Number(el.dataset.maxWords); const max = maxWords || Number(el.getAttribute('maxlength')); if (!max) return;
     const out = document.createElement('span'); out.className = 'field__counter'; out.setAttribute('aria-hidden', 'true');
     (el.closest('[data-field]') || el.parentElement).appendChild(out);
-    const update = () => { out.textContent = `${el.value.length} / ${max}`; out.classList.toggle('is-near', el.value.length > max * 0.9); };
+    const update = () => {
+      if (maxWords && words(el.value) > maxWords) {
+        // Keep the first maxWords words (and the text between them); drop the rest, e.g. after a paste.
+        const m = el.value.match(new RegExp(`^\\s*(?:\\S+\\s+){${maxWords - 1}}\\S+`));
+        if (m) el.value = m[0];
+      }
+      const n = maxWords ? words(el.value) : el.value.length;
+      out.textContent = maxWords ? S.counter_words.replace('[count]', n).replace('[max]', max) : `${n} / ${max}`;
+      out.classList.toggle('is-near', n > max * 0.9);
+    };
     el.addEventListener('input', update); update();
   };
 

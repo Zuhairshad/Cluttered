@@ -26,11 +26,11 @@ e = await errorOf('#ContactMessage'); check('contact: message min length', e.inv
 await page.fill('#ContactEmail', 'ali@gmail.com');
 e = await errorOf('#ContactEmail'); check('contact: email error clears when fixed', e.invalid === null && e.msg === null);
 // Caps.
-const caps = await page.evaluate(() => ['#ContactName', '#ContactEmail', '#ContactPhone', '#ContactMessage'].map((s) => document.querySelector(s).maxLength));
-check('contact: maxlength caps 80/254/20/2000', JSON.stringify(caps) === '[80,254,20,2000]', JSON.stringify(caps));
-await page.fill('#ContactMessage', 'x'.repeat(2500));
-const counter = await page.evaluate(() => ({ len: document.querySelector('#ContactMessage').value.length, text: document.querySelector('.field__counter')?.textContent }));
-check('contact: message capped at 2000 with counter', counter.len === 2000 && counter.text === '2000 / 2000', JSON.stringify(counter));
+const caps = await page.evaluate(() => ['#ContactName', '#ContactEmail', '#ContactPhone'].map((s) => document.querySelector(s).maxLength));
+check('contact: maxlength caps 80/254/20', JSON.stringify(caps) === '[80,254,20]', JSON.stringify(caps));
+await page.fill('#ContactMessage', Array.from({ length: 350 }, (_, i) => `word${i}`).join(' '));
+const counter = await page.evaluate(() => ({ words: document.querySelector('#ContactMessage').value.trim().split(/\s+/).length, text: document.querySelector('.field__counter')?.textContent }));
+check('contact: message capped at 300 words with counter', counter.words === 300 && counter.text === '300 / 300 words', JSON.stringify(counter));
 // Valid: Urdu name and +92 phone pass; submit goes through.
 await page.fill('#ContactName', 'Ayesha Khan-Ali'); await page.fill('#ContactPhone', '+92 300 1234567'); await page.fill('#ContactMessage', 'Do you deliver to Hyderabad?');
 const ok = await page.evaluate(() => [...document.querySelectorAll('#ContactForm [aria-invalid="true"]')].map((x) => x.id));

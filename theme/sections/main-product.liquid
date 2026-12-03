@@ -51,7 +51,7 @@
             {%- when 'variant_picker' -%}
               {%- unless product.has_only_default_variant -%}
                 <div class="pdp__block pdp__variants" {{ block.shopify_attributes }}>
-                  {% render 'variant-picker', product: product, variant: current_variant, section_id: section.id %}
+                  {% render 'variant-picker', product: product, variant: current_variant, section_id: section.id, size_guide_url: block.settings.size_guide_link, size_option: block.settings.size_option_name %}
                 </div>
               {%- endunless -%}
 
@@ -175,7 +175,10 @@
   "blocks": [
     { "type": "price", "name": "t:sections.main_product.blocks.price.name", "limit": 1 },
     { "type": "divider", "name": "t:sections.main_product.blocks.divider.name" },
-    { "type": "variant_picker", "name": "t:sections.main_product.blocks.variant_picker.name", "limit": 1 },
+    { "type": "variant_picker", "name": "t:sections.main_product.blocks.variant_picker.name", "limit": 1, "settings": [
+      { "type": "url", "id": "size_guide_link", "label": "t:sections.main_product.blocks.variant_picker.settings.size_guide_link" },
+      { "type": "text", "id": "size_option_name", "label": "t:sections.main_product.blocks.variant_picker.settings.size_option_name", "default": "Size" }
+    ] },
     { "type": "buy_buttons", "name": "t:sections.main_product.blocks.buy_buttons.name", "limit": 1, "settings": [
       { "type": "checkbox", "id": "show_buy_now", "label": "t:sections.main_product.blocks.buy_buttons.settings.show_buy_now", "default": true }
     ] },

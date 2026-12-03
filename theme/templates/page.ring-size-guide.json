@@ -1,0 +1,105 @@
+{
+  "sections": {
+    "guide": {
+      "type": "ring-size-guide",
+      "settings": {
+        "eyebrow": "Ring size guide",
+        "heading": "Find your ring size at home",
+        "heading_tag": "h1",
+        "intro": "<p>Three quick ways to measure, our US size chart in millimetres and a printable sizer. Rings come in US 6, 7 and 8, and if a size doesn't fit you can exchange it within 7 days.</p>",
+        "chart_eyebrow": "Size chart",
+        "chart_heading": "Our ring sizes, in millimetres",
+        "show_sizer": true,
+        "sizer_eyebrow": "Printable sizer",
+        "sizer_heading": "Check against a ring you own",
+        "sizer_note": "<p>Print this page at 100% (no \"fit to page\"), check that the scale line measures 5 cm, then lay a ring that fits you over the circles. The circle that matches the inside edge of your ring is your size.</p>"
+      },
+      "blocks": {
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "art": "measure_ring",
+            "title": "Measure a ring you own",
+            "text": "<p>Lay a ring that fits the finger you're buying for on a ruler. Measure straight across the inside, from inner edge to inner edge, at its widest point.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "art": "wrap_finger",
+            "title": "Or wrap your finger",
+            "text": "<p>No ring to hand? Wrap a strip of paper or non-stretchy string around the base of your finger. It should be snug but still slide over your knuckle. Mark where the end overlaps.</p>"
+          }
+        },
+        "step-3": {
+          "type": "step",
+          "settings": {
+            "art": "measure_strip",
+            "title": "Measure the strip",
+            "text": "<p>Lay the strip flat and measure from the end to your mark: that's your finger's circumference. Match it to the chart below. Between two sizes? Choose the larger one.</p>"
+          }
+        },
+        "us6": {
+          "type": "size",
+          "settings": {
+            "label": "US 6",
+            "diameter": "16.5",
+            "circumference": "51.8"
+          }
+        },
+        "us7": {
+          "type": "size",
+          "settings": {
+            "label": "US 7",
+            "diameter": "17.3",
+            "circumference": "54.3"
+          }
+        },
+        "us8": {
+          "type": "size",
+          "settings": {
+            "label": "US 8",
+            "diameter": "18.1",
+            "circumference": "56.9"
+          }
+        }
+      },
+      "block_order": [
+        "step-1",
+        "step-2",
+        "step-3",
+        "us6",
+        "us7",
+        "us8"
+      ]
+    },
+    "tips": {
+      "type": "heading-text",
+      "settings": {
+        "eyebrow": "Tips",
+        "heading": "For the most accurate fit",
+        "text": "<p>Measure at the end of the day, when fingers are slightly larger, and at room temperature rather than in the cold. If your knuckle is wider than the base of your finger, choose a size that slides over the knuckle. Wide bands like dome and signet rings fit more snugly, so size up if you're close to the next size.</p><p>Read the full <a href=\"/blogs/news/how-to-find-your-ring-size-at-home\">guide to measuring your ring size</a>, or <a href=\"/pages/contact\">ask us</a> and we'll help you choose.</p>",
+        "link_label": "Shop rings",
+        "link": "/collections/rings",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "exchange": {
+      "type": "statement-banner",
+      "settings": {
+        "quote": "Not quite right? Exchange your ring size within 7 days.",
+        "caption": "",
+        "button_label": "Delivery & returns",
+        "button_link": "/pages/shipping",
+        "background": "soft"
+      }
+    }
+  },
+  "order": [
+    "guide",
+    "tips",
+    "exchange"
+  ]
+}

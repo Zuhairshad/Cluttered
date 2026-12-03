@@ -11,7 +11,11 @@
           "type": "divider"
         },
         "variant_picker": {
-          "type": "variant_picker"
+          "type": "variant_picker",
+          "settings": {
+            "size_guide_link": "/pages/ring-size-guide",
+            "size_option_name": "Size"
+          }
         },
         "buy_buttons": {
           "type": "buy_buttons",

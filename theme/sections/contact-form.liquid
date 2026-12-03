@@ -49,7 +49,7 @@
         {%- endif -%}
         <div class="field">
           <label class="field__label" for="ContactMessage">{{ 'contact.message' | t }} <span aria-hidden="true">*</span></label>
-          <textarea class="field__input" id="ContactMessage" name="contact[body]" rows="5" required minlength="10" maxlength="2000" data-counter>{{ form.body }}</textarea>
+          <textarea class="field__input" id="ContactMessage" name="contact[body]" rows="5" required minlength="10" maxlength="3000" data-max-words="300" data-counter>{{ form.body }}</textarea>
         </div>
         <button type="submit" class="cb-submit">{{ 'contact.send' | t }}{% render 'icons', icon: 'arrow-long' %}</button>
         {%- if section.settings.form_note != blank -%}<p class="form-note">{{ section.settings.form_note | escape }}</p>{%- endif -%}

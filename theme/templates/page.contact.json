@@ -32,20 +32,12 @@
             "label": "Help",
             "text": "<p><a href=\"/pages/faqs\">FAQs</a> · <a href=\"/pages/shipping\">Delivery &amp; returns</a></p>"
           }
-        },
-        "press": {
-          "type": "detail",
-          "settings": {
-            "label": "Press",
-            "text": "<p><a href=\"mailto:press@example.com\">press@example.com</a></p>"
-          }
         }
       },
       "block_order": [
         "email",
         "hours",
-        "help",
-        "press"
+        "help"
       ]
     }
   },
