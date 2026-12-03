@@ -14,7 +14,7 @@
         "focal_desktop": "50% 50%",
         "focal_mobile": "50% 45%",
         "overlay_opacity": 35,
-        "heading": "The Atelier Edit.",
+        "heading": "Gold jewellery for every day",
         "button_label": "Explore the new pieces",
         "button_link": "/collections/new-arrivals",
         "extra_height": 150
@@ -239,14 +239,14 @@
         "info-2": {
           "type": "item",
           "settings": {
-            "text": "Shipping across the country",
+            "text": "Delivery across Pakistan",
             "link": "/pages/shipping"
           }
         },
         "info-3": {
           "type": "item",
           "settings": {
-            "text": "Dispatched within a week of your order",
+            "text": "Dispatched within 1–2 working days",
             "link": "/pages/shipping"
           }
         }
@@ -256,6 +256,17 @@
         "info-2",
         "info-3"
       ]
+    },
+    "seo-text": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Everyday jewellery, delivered across Pakistan",
+        "heading_level": "h2",
+        "alignment": "center",
+        "narrow": true,
+        "underline_links": true,
+        "text": "<p>Discover gold-plated and silver-tone jewellery made for everyday wear: <a href=\"/collections/earrings\">hoop and stud earrings</a>, <a href=\"/collections/necklaces\">pendant necklaces and chains</a>, <a href=\"/collections/rings\">stackable rings</a> and <a href=\"/collections/bracelets\">bracelets</a>, plus ready-to-gift <a href=\"/collections/sets\">jewellery sets</a>. Every piece is nickel-free and hypoallergenic, in 18k gold-plated or stainless steel that holds up to daily life.</p><p>Order online with cash on delivery anywhere in Pakistan, or pay by card for free delivery. Orders are dispatched within 1–2 working days, arrive in a gift box and can be exchanged within 7 days. Questions about sizing, care or delivery? Read our <a href=\"/pages/faqs\">FAQs</a>.</p>"
+      }
     }
   },
   "order": [
@@ -265,6 +276,7 @@
     "new-arrivals",
     "showcase",
     "category-row",
-    "info-strip"
+    "info-strip",
+    "seo-text"
   ]
 }

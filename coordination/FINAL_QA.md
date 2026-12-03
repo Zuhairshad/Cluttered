@@ -53,3 +53,10 @@ See `BUG_TRACKER.md`. All Stage 1 items are closed except B13 (optional dedupe).
 - About page: our own design at the user's request (2026-12-03): manifesto with inline image chips, index list with cursor-follow image, process strip, statement. No longer compared with the reference. Lighthouse 98 mobile / 100 desktop, CLS 0.001, a11y 0 violations (Chromium + WebKit).
 - Heading font fallback: Times scaled to Bodoni Moda's measured width (size-adjust 112.9%), so large headings don't re-wrap when the web font loads (About CLS went from 0.24 to 0.001).
 - Stores page: removed entirely at the user's request (2026-12-03).
+
+## SEO pass (2026-12-03)
+- Structured data (JSON-LD): Organization + WebSite/SearchAction (home), Product with per-variant Offers, BlogPosting, BreadcrumbList, FAQPage (21 questions). All blocks parse as valid JSON on every page type.
+- Unique meta descriptions on home, products, collections, pages and articles (preview reads SEO fields from fixtures; on Shopify they come from admin; see `docs/SEO_CONTENT.md`).
+- Copy: grouped FAQ (21 Q, 6 topics), homepage SEO paragraph, About and Contact copy, PDP sales points and tabs, 28 product descriptions, 6 collection descriptions (shown below the grid, page 1 only), 3 journal guides, Delivery & returns and Press pages. Facts are assumptions in `docs/CONTENT_FACTS.md` (verify before launch).
+- Lighthouse SEO 100 on home, FAQ, collection, PDP, article and About; performance 95–98 mobile / 100 desktop; a11y 0 violations on all changed pages. All functional suites pass; responsive 120/120 + 24/24; link crawl 0 broken.
+- Articles now use a 720px reading column (deliberate departure from the reference's full-width body).

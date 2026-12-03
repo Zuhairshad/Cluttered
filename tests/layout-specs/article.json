@@ -1,7 +1,7 @@
 {
   "name": "article",
   "refUrl": "https://reference.example/blogs/news/the-ultimate-unwind",
-  "localPath": "/blogs/news/the-everyday-edit",
+  "localPath": "/blogs/news/how-to-care-for-gold-plated-jewellery",
   "pairs": [
     { "label": "breadcrumb", "ref": "#MainContent .breadcrumb", "local": "#MainContent .breadcrumb", "props": ["y", "fontSize", "fontWeight", "letterSpacing", "textAlign"] },
     { "label": "date", "ref": "#MainContent .article__date", "local": "#MainContent .article__date", "props": ["y", "fontSize", "fontWeight", "letterSpacing", "marginBottom", "textAlign"] },

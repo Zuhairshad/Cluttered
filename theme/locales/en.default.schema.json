@@ -72,12 +72,15 @@
       "name": "Collection products",
       "settings": {
         "products_per_page": "Products per page",
-        "show_description": "Show collection description",
         "show_sort": "Enable sorting",
         "enable_filtering": "Enable filtering",
         "filter_layout": "Filter layout on desktop",
         "filter_sidebar": "Sidebar",
-        "filter_drawer": "Drawer"
+        "filter_drawer": "Drawer",
+        "description_position": "Collection description",
+        "description_none": "Hidden",
+        "description_top": "Under the title",
+        "description_bottom": "Below the products"
       }
     },
     "main_login": {
@@ -126,7 +129,12 @@
       "heading": "Heading",
       "question": "Question",
       "answer": "Answer",
-      "heading_level": "Heading level"
+      "heading_level": "Heading level",
+      "intro": "Intro",
+      "enable_schema": "Add FAQ structured data",
+      "enable_schema_info": "Helps search engines show your answers in results. Use on one FAQ page only.",
+      "group": "Topic heading",
+      "group_title": "Title"
     },
     "rich_text": {
       "name": "Rich text",
@@ -136,7 +144,8 @@
       "alignment": "Alignment",
       "left": "Left",
       "center": "Center",
-      "underline_links": "Underline links"
+      "underline_links": "Underline links",
+      "narrow": "Narrow text column"
     },
     "contact_form": {
       "name": "Contact form",
@@ -213,7 +222,7 @@
             "content": "Content",
             "content_info": "Connect a dynamic source to use a product metafield.",
             "metafield": "Fallback metafield",
-            "metafield_info": "namespace.key used when Content is empty, e.g. custom.care"
+            "metafield_info": "namespace.key, e.g. custom.care. When a product has this metafield it replaces the content above for that product."
           }
         },
         "share": {

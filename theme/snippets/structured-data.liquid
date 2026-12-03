@@ -1,0 +1,158 @@
+{%- comment -%}
+  schema.org JSON-LD for search engines: Organization + WebSite (with site search) on the home page, Product with offers on product pages,
+  BlogPosting on articles, and BreadcrumbList on product, collection, page, blog and article pages. FAQPage comes from the FAQ section.
+  Rendered once from layout/theme.liquid. Owner: C1.
+{%- endcomment -%}
+{%- liquid
+  assign origin = request.origin
+  assign home_url = origin | append: routes.root_url
+  assign org_logo = ''
+  if shop.brand.logo
+    assign org_logo = shop.brand.logo | image_url: width: 600
+  endif
+-%}
+{%- capture abs_logo -%}{%- if org_logo != blank -%}{%- if org_logo contains '://' -%}{{ org_logo }}{%- elsif org_logo contains '//' -%}https:{{ org_logo }}{%- else -%}{{ origin }}{{ org_logo }}{%- endif -%}{%- endif -%}{%- endcapture -%}
+
+{%- if request.page_type == 'index' -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "Organization",
+          "@id": {{ home_url | append: '#organization' | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ home_url | json }}
+          {%- if abs_logo != blank -%},"logo": {{ abs_logo | json }}{%- endif -%}
+          {%- if shop.description != blank -%},"description": {{ shop.description | json }}{%- endif -%}
+        },
+        {
+          "@type": "WebSite",
+          "@id": {{ home_url | append: '#website' | json }},
+          "name": {{ shop.name | json }},
+          "url": {{ home_url | json }},
+          "publisher": { "@id": {{ home_url | append: '#organization' | json }} },
+          "potentialAction": {
+            "@type": "SearchAction",
+            "target": { "@type": "EntryPoint", "urlTemplate": {{ origin | append: routes.search_url | append: '?q={search_term_string}' | json }} },
+            "query-input": "required name=search_term_string"
+          }
+        }
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'product' and product -%}
+  {%- liquid
+    assign current = product.selected_or_first_available_variant
+    assign product_url = origin | append: product.url
+  -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Product",
+      "@id": {{ product_url | append: '#product' | json }},
+      "name": {{ product.title | json }},
+      "url": {{ product_url | json }},
+      "description": {{ product.description | strip_html | strip_newlines | strip | truncate: 5000 | json }},
+      {%- if product.images.size > 0 -%}
+        "image": [
+          {%- for image in product.images limit: 5 -%}
+            {%- assign src = image | image_url: width: 1200 -%}
+            {%- if src contains '://' -%}{{ src | json }}{%- elsif src contains '//' -%}{{ 'https:' | append: src | json }}{%- else -%}{{ origin | append: src | json }}{%- endif -%}{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ],
+      {%- endif -%}
+      {%- if current.sku != blank -%}"sku": {{ current.sku | json }},{%- endif -%}
+      {%- if current.barcode != blank -%}"gtin": {{ current.barcode | json }},{%- endif -%}
+      {%- if product.type != blank -%}"category": {{ product.type | json }},{%- endif -%}
+      "brand": { "@type": "Brand", "name": {{ product.vendor | default: shop.name | json }} },
+      "offers": [
+        {%- for variant in product.variants -%}
+          {
+            "@type": "Offer",
+            "url": {{ product_url | append: '?variant=' | append: variant.id | json }},
+            {%- if variant.sku != blank -%}"sku": {{ variant.sku | json }},{%- endif -%}
+            {%- if product.variants.size > 1 -%}"name": {{ product.title | append: ' – ' | append: variant.title | json }},{%- endif -%}
+            "price": {{ variant.price | divided_by: 100.0 | json }},
+            "priceCurrency": {{ cart.currency.iso_code | json }},
+            "itemCondition": "https://schema.org/NewCondition",
+            "availability": "https://schema.org/{% if variant.available %}InStock{% else %}OutOfStock{% endif %}",
+            "seller": { "@type": "Organization", "name": {{ shop.name | json }} }
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+{%- endif -%}
+
+{%- if request.page_type == 'article' and article -%}
+  {%- assign article_image = article.image -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": {{ article.title | truncate: 110 | json }},
+      "url": {{ origin | append: article.url | json }},
+      "mainEntityOfPage": {{ origin | append: article.url | json }},
+      {%- if article_image != blank -%}
+        {%- assign src = article_image | image_url: width: 1200 -%}
+        "image": {%- if src contains '://' -%}{{ src | json }}{%- elsif src contains '//' -%}{{ 'https:' | append: src | json }}{%- else -%}{{ origin | append: src | json }}{%- endif -%},
+      {%- endif -%}
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      "dateModified": {{ article.updated_at | default: article.published_at | date: '%Y-%m-%dT%H:%M:%SZ' | json }},
+      {%- if article.excerpt != blank -%}"description": {{ article.excerpt | strip_html | strip_newlines | strip | json }},{%- endif -%}
+      "author": { "@type": "Person", "name": {{ article.author | default: shop.name | json }} },
+      "publisher": { "@type": "Organization", "name": {{ shop.name | json }}{%- if abs_logo != blank -%}, "logo": { "@type": "ImageObject", "url": {{ abs_logo | json }} }{%- endif -%} }
+    }
+  </script>
+{%- endif -%}
+
+{%- liquid
+  # Breadcrumb trail: Home › (collection | blog) › current item.
+  assign crumb_mid_name = ''
+  assign crumb_mid_url = ''
+  assign crumb_name = ''
+  assign crumb_url = ''
+  case request.page_type
+    when 'product'
+      if collection
+        assign crumb_mid_name = collection.title
+        assign crumb_mid_url = collection.url
+      endif
+      assign crumb_name = product.title
+      assign crumb_url = product.url
+    when 'collection'
+      assign crumb_name = collection.title
+      assign crumb_url = collection.url
+    when 'page'
+      assign crumb_name = page.title
+      assign crumb_url = page.url
+    when 'blog'
+      assign crumb_name = blog.title
+      assign crumb_url = blog.url
+    when 'article'
+      assign crumb_mid_name = blog.title
+      assign crumb_mid_url = blog.url
+      assign crumb_name = article.title
+      assign crumb_url = article.url
+  endcase
+-%}
+{%- if crumb_name != blank -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": {{ 'general.breadcrumb.home' | t | json }}, "item": {{ home_url | json }} },
+        {%- if crumb_mid_name != blank -%}
+          { "@type": "ListItem", "position": 2, "name": {{ crumb_mid_name | json }}, "item": {{ origin | append: crumb_mid_url | json }} },
+          { "@type": "ListItem", "position": 3, "name": {{ crumb_name | json }}, "item": {{ origin | append: crumb_url | json }} }
+        {%- else -%}
+          { "@type": "ListItem", "position": 2, "name": {{ crumb_name | json }}, "item": {{ origin | append: crumb_url | json }} }
+        {%- endif -%}
+      ]
+    }
+  </script>
+{%- endif -%}

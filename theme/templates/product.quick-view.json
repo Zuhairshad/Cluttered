@@ -23,35 +23,35 @@
           "type": "sales_point",
           "settings": {
             "icon": "truck",
-            "text": "Placeholder: delivery promise"
+            "text": "Delivered in 2–4 working days to major cities"
           }
         },
         "sales_point_2": {
           "type": "sales_point",
           "settings": {
             "icon": "check",
-            "text": "Placeholder: payment options"
+            "text": "Cash on delivery across Pakistan"
           }
         },
         "sales_point_3": {
           "type": "sales_point",
           "settings": {
             "icon": "gift",
-            "text": "Placeholder: shipping threshold"
+            "text": "Free delivery on prepaid orders"
           }
         },
         "sales_point_4": {
           "type": "sales_point",
           "settings": {
             "icon": "heart",
-            "text": "Placeholder: in-store try-on"
+            "text": "Nickel-free and hypoallergenic"
           }
         },
         "tab_delivery": {
           "type": "collapsible_tab",
           "settings": {
-            "heading": "Shipping and returns",
-            "content": "<p>Placeholder: shipping times, payment methods and the returns policy.</p>",
+            "heading": "Delivery and returns",
+            "content": "<p>Dispatched within 1–2 working days. Delivery takes 2–4 working days to Karachi, Lahore, Islamabad and Rawalpindi, and 4–7 working days to the rest of Pakistan.</p><p>Free delivery on prepaid orders; PKR 250 on cash on delivery. Exchange or return unworn pieces within 7 days of delivery (earrings are exchange-only unless faulty). <a href=\"/pages/shipping\">Full delivery and returns policy</a>.</p>",
             "metafield": "custom.delivery"
           }
         },
@@ -59,7 +59,7 @@
           "type": "collapsible_tab",
           "settings": {
             "heading": "Care guide",
-            "content": "",
+            "content": "<p>Take your jewellery off before showering, swimming, the gym or applying perfume and lotion. Wipe it gently with a soft, dry cloth after wearing and store each piece separately in its pouch or box to avoid scratches. Every piece has a 6-month plating warranty.</p>",
             "metafield": "custom.care"
           }
         }

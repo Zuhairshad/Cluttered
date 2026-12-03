@@ -80,8 +80,9 @@
 
             {%- when 'collapsible_tab' -%}
               {%- liquid
+                # A product's own metafield (e.g. its care notes) wins; the block content is the shared fallback.
                 assign tab_content = block.settings.content
-                if tab_content == blank and block.settings.metafield != blank
+                if block.settings.metafield != blank
                   assign mf_parts = block.settings.metafield | split: '.'
                   assign tab_metafield = product.metafields[mf_parts[0]][mf_parts[1]]
                   if tab_metafield != blank

@@ -1,8 +1,25 @@
 {
   "sections": {
-    "intro": { "type": "rich-text", "settings": { "heading": "Get in touch", "heading_level": "h1", "alignment": "center", "underline_links": true,
-      "text": "<p>For order enquiries, email <a href=\"mailto:hello@example.com\">hello@example.com</a> or message us on <a href=\"#\">Instagram</a>.</p><p>For press enquiries:<br/>Email <a href=\"mailto:press@example.com\">press@example.com</a></p>" } },
-    "form": { "type": "contact-form", "settings": { "heading": "Contact us", "show_phone": true } }
+    "intro": {
+      "type": "rich-text",
+      "settings": {
+        "heading": "Get in touch",
+        "heading_level": "h1",
+        "alignment": "center",
+        "underline_links": true,
+        "text": "<p>Questions about an order, a ring size or a gift? Send us a message using the form below and we'll reply within one working day, Monday to Saturday.</p><p>You can also email <a href=\"mailto:hello@example.com\">hello@example.com</a>. For delivery times, cash on delivery and returns, see <a href=\"/pages/shipping\">Delivery &amp; returns</a> or our <a href=\"/pages/faqs\">FAQs</a>. Press and collaborations: <a href=\"mailto:press@example.com\">press@example.com</a>.</p>"
+      }
+    },
+    "form": {
+      "type": "contact-form",
+      "settings": {
+        "heading": "Contact us",
+        "show_phone": true
+      }
+    }
   },
-  "order": ["intro", "form"]
+  "order": [
+    "intro",
+    "form"
+  ]
 }

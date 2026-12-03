@@ -169,7 +169,7 @@ const COLLECTIONS_DROP = Object.assign([...COLLECTIONS], collectionByHandle);
    /pages/<handle> renders templates/page.<template_suffix || handle>.json when that file exists, else page.json. */
 const fixturePages = FIXTURES.flatMap((fx) => fx.pages || []);
 const PAGES = [...snapshot.pages, ...(extras.policies || []).map((p) => ({ handle: p.handle, title: p.title, body: p.body })), ...fixturePages].map((p) => ({
-  id: gidNum(p.id) || Math.abs([...p.handle].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)), handle: p.handle, title: p.title, content: p.body || p.bodyHtml || '', url: `/pages/${p.handle}`,
+  id: gidNum(p.id) || Math.abs([...p.handle].reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)), handle: p.handle, title: p.title, content: p.body || p.bodyHtml || '', url: `/pages/${p.handle}`, seo_title: p.seo_title || p.seo?.title || null, seo_description: p.seo_description || p.seo?.description || null,
   template_suffix: p.template_suffix || null, author: p.author || '', published_at: p.published_at || p.publishedAt || null,
 }));
 const pageByHandle = Object.fromEntries(PAGES.map((p) => [p.handle, p]));
@@ -655,7 +655,7 @@ const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 const SHOP = {
   name: 'Atelier', url: `http://localhost:${PORT}`, secure_url: `http://localhost:${PORT}`, domain: `localhost:${PORT}`, permanent_domain: 'atelier-dev.myshopify.com',
   money_format: 'Rs.{{amount}}', money_with_currency_format: 'Rs.{{amount}} PKR', currency: 'PKR', email: THEME_SETTINGS.email || '',
-  customer_accounts_enabled: true, customer_accounts_optional: true, password_message: '', description: 'Placeholder jewellery store for the Stage 1 theme preview.', locale: 'en',
+  customer_accounts_enabled: true, customer_accounts_optional: true, password_message: '', description: 'Shop everyday gold-plated jewellery online in Pakistan: earrings, necklaces, rings and bracelets. Nickel-free, with cash on delivery nationwide.', locale: 'en',
   policies: (extras.policies || []).map((p) => ({ title: p.title, url: `/policies/${p.handle}`, body: p.body })),
   enabled_payment_types: [], brand: {}, metaobjects: SHOP_METAOBJECTS,
 };
@@ -729,7 +729,8 @@ function resolveRoute(url) {
   if (p === '/collections') return { name: 'list-collections', ...tplFor('list-collections'), page_type: 'list-collections', title: 'Collections' };
   if ((m = /^\/collections\/([^/]+)$/.exec(p)) && collectionByHandle[m[1]]) {
     const collection = applyFacets(collectionByHandle[m[1]], url);
-    return { name: 'collection', ...tplFor('collection'), page_type: 'collection', title: collection.title, vars: { collection, current_tags: null } };
+    const seo = snapshot.collections.find((c) => c.handle === m[1])?.seo || {};
+    return { name: 'collection', ...tplFor('collection'), page_type: 'collection', title: seo.title || collection.title, description: seo.description, vars: { collection, current_tags: null } };
   }
   if ((m = /^\/pages\/([a-z0-9_]+)\/([^/]+)$/.exec(p)) && METAOBJECTS[m[1]]?.[m[2]]?.system.published) {
     const metaobject = METAOBJECTS[m[1]][m[2]];
@@ -739,7 +740,7 @@ function resolveRoute(url) {
   if ((m = /^\/pages\/([^/]+)$/.exec(p)) && pageByHandle[m[1]]) {
     const page = pageByHandle[m[1]];
     const suffix = page.template_suffix || { quiz: 'sleep-quiz', favorites: 'wishlist' }[page.handle] || page.handle;
-    return { name: 'page', ...tplFor('page', suffix), page_type: 'page', title: page.title, vars: { page } };
+    return { name: 'page', ...tplFor('page', suffix), page_type: 'page', title: page.seo_title || page.title, description: page.seo_description, vars: { page } };
   }
   if ((m = /^\/policies\/([^/]+)$/.exec(p)) && pageByHandle[m[1]]) {
     return { name: 'page', ...tplFor('page', 'policy'), page_type: 'page', title: pageByHandle[m[1]].title, vars: { page: pageByHandle[m[1]] } };
@@ -756,7 +757,7 @@ function resolveRoute(url) {
   if ((m = /^\/blogs\/([^/]+)\/([^/]+)$/.exec(p)) && blogByHandle[m[1]]) {
     const blog = blogByHandle[m[1]];
     const article = blog.articles.find((a) => a.handle === m[2]);
-    if (article) return { name: 'article', ...tplFor('article'), page_type: 'article', title: article.title, vars: { blog, article } };
+    if (article) return { name: 'article', ...tplFor('article'), page_type: 'article', title: article.title, description: (article.excerpt || '').replace(/<[^>]+>/g, '').trim() || null, vars: { blog, article } };
   }
   if (p === '/cart') return { name: 'cart', ...tplFor('cart'), page_type: 'cart', title: 'Your cart' };
   if (p === '/search') {

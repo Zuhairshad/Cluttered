@@ -1,6 +1,6 @@
 {
  "snapshotOf": "placeholder",
- "takenAt": "2026-11-28T10:32:35.673Z",
+ "takenAt": "2026-12-03T10:53:55.134Z",
  "products": [
   {
    "id": "gid://shopify/Product/9000000000000",
@@ -12,13 +12,13 @@
     "earrings",
     "new"
    ],
-   "description": " Halo Hoops is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Halo Hoops is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Halo Hoops are the gold hoop earrings you reach for without thinking: a smooth, rounded tube in a mid-size hoop that sits close to the face. Wear them to the office, to a family dinner or with a weekend kurta. They also come in silver tone for cooler outfits. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Hoop diameter 25 mm, tube width 3 mm. Hinged click-top closure. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Halo Hoops are the gold hoop earrings you reach for without thinking: a smooth, rounded tube in a mid-size hoop that sits close to the face. Wear them to the office, to a family dinner or with a weekend kurta. They also come in silver tone for cooler outfits.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Hoop diameter 25 mm, tube width 3 mm</li><li>Hinged click-top closure</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-29T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Halo Hoops – Gold Hoop Earrings",
+    "description": "Halo Hoops: 25 mm gold hoop earrings in 18k gold-plated or silver-tone stainless steel. Nickel-free for daily wear. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -37,7 +37,7 @@
    ],
    "featuredImage": {
     "url": "/images/halo-hoops-gold-1.webp",
-    "altText": "Halo Hoops in gold",
+    "altText": "Halo Hoops gold hoop earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -45,25 +45,25 @@
     "nodes": [
      {
       "url": "/images/halo-hoops-gold-1.webp",
-      "altText": "Halo Hoops in gold",
+      "altText": "Halo Hoops gold hoop earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/halo-hoops-gold-2.webp",
-      "altText": "Halo Hoops in gold, detail",
+      "altText": "Halo Hoops gold hoop earrings, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/halo-hoops-silver-1.webp",
-      "altText": "Halo Hoops in silver",
+      "altText": "Halo Hoops silver-tone hoop earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/halo-hoops-silver-2.webp",
-      "altText": "Halo Hoops in silver, detail",
+      "altText": "Halo Hoops silver-tone hoop earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -87,7 +87,7 @@
       ],
       "image": {
        "url": "/images/halo-hoops-gold-1.webp",
-       "altText": "Halo Hoops in gold",
+       "altText": "Halo Hoops gold hoop earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -108,7 +108,7 @@
       ],
       "image": {
        "url": "/images/halo-hoops-silver-1.webp",
-       "altText": "Halo Hoops in silver",
+       "altText": "Halo Hoops silver-tone hoop earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -134,13 +134,13 @@
     "earrings",
     "new"
    ],
-   "description": " Lune Studs is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Lune Studs is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Small crescent studs in a soft rose gold finish, Lune Studs are the kind of minimalist stud earrings that suit a second piercing as easily as a first. The curved moon shape catches the light without shouting, so they work from early lectures right through to late dinners. DetailsRose-gold-plated stainless steel; 6-month plating warranty. Crescent measures 9 mm. Push-back butterfly closure. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Small crescent studs in a soft rose gold finish, Lune Studs are the kind of minimalist stud earrings that suit a second piercing as easily as a first. The curved moon shape catches the light without shouting, so they work from early lectures right through to late dinners.</p><h2>Details</h2><ul><li>Rose-gold-plated stainless steel; 6-month plating warranty</li><li>Crescent measures 9 mm</li><li>Push-back butterfly closure</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-28T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Lune Studs – Rose Gold Crescent Stud Earrings",
+    "description": "Lune Studs: minimalist rose gold crescent stud earrings, nickel-free and gentle on sensitive ears. Shop online with cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -155,7 +155,7 @@
    ],
    "featuredImage": {
     "url": "/images/lune-studs-rose-1.webp",
-    "altText": "Lune Studs in rose",
+    "altText": "Lune Studs rose gold crescent stud earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -163,13 +163,13 @@
     "nodes": [
      {
       "url": "/images/lune-studs-rose-1.webp",
-      "altText": "Lune Studs in rose",
+      "altText": "Lune Studs rose gold crescent stud earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/lune-studs-rose-2.webp",
-      "altText": "Lune Studs in rose, detail",
+      "altText": "Lune Studs rose gold crescent stud earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -193,7 +193,7 @@
       ],
       "image": {
        "url": "/images/lune-studs-rose-1.webp",
-       "altText": "Lune Studs in rose",
+       "altText": "Lune Studs rose gold crescent stud earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -219,13 +219,13 @@
     "earrings",
     "new"
    ],
-   "description": " Drop Pearl Earrings is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Drop Pearl Earrings is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A single round shell pearl hangs from a fine post on these pearl drop earrings, moving gently as you turn your head. They bring quiet polish to wedding guest outfits, Eid dressing and plain office shirts alike, and pair neatly with the Pearl Choker. DetailsShell pearls on stainless steel posts. 8 mm shell pearl, 22 mm total drop. Butterfly back closure. Nickel-free and hypoallergenic. Arrives in a gift box.",
+   "descriptionHtml": "<p>A single round shell pearl hangs from a fine post on these pearl drop earrings, moving gently as you turn your head. They bring quiet polish to wedding guest outfits, Eid dressing and plain office shirts alike, and pair neatly with the Pearl Choker.</p><h2>Details</h2><ul><li>Shell pearls on stainless steel posts</li><li>8 mm shell pearl, 22 mm total drop</li><li>Butterfly back closure</li><li>Nickel-free and hypoallergenic</li><li>Arrives in a gift box</li></ul>",
    "createdAt": "2026-11-27T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Drop Pearl Earrings – Shell Pearl Drops",
+    "description": "Elegant shell pearl drop earrings for weddings, Eid and office wear. Nickel-free, hypoallergenic and gift-boxed. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -240,7 +240,7 @@
    ],
    "featuredImage": {
     "url": "/images/drop-pearl-earrings-pearl-1.webp",
-    "altText": "Drop Pearl Earrings in pearl",
+    "altText": "Drop Pearl Earrings shell pearl drop earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -248,13 +248,13 @@
     "nodes": [
      {
       "url": "/images/drop-pearl-earrings-pearl-1.webp",
-      "altText": "Drop Pearl Earrings in pearl",
+      "altText": "Drop Pearl Earrings shell pearl drop earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/drop-pearl-earrings-pearl-2.webp",
-      "altText": "Drop Pearl Earrings in pearl, detail",
+      "altText": "Drop Pearl Earrings shell pearl drop earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -278,7 +278,7 @@
       ],
       "image": {
        "url": "/images/drop-pearl-earrings-pearl-1.webp",
-       "altText": "Drop Pearl Earrings in pearl",
+       "altText": "Drop Pearl Earrings shell pearl drop earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -304,13 +304,13 @@
     "earrings",
     "new"
    ],
-   "description": " Twist Huggies is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Twist Huggies is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Twist Huggies hug the lobe in a tight, rope-textured loop that reads as more detailed than a plain hoop. These small huggie earrings are easy to wear every day and stack well beside studs in a second or third piercing. Choose gold or silver tone. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Inner diameter 10 mm. Hinged click closure. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Twist Huggies hug the lobe in a tight, rope-textured loop that reads as more detailed than a plain hoop. These small huggie earrings are easy to wear every day and stack well beside studs in a second or third piercing. Choose gold or silver tone.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Inner diameter 10 mm</li><li>Hinged click closure</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-26T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Twist Huggies – Small Huggie Earrings",
+    "description": "Twist Huggies: small rope-twist huggie earrings in gold or silver tone stainless steel. Nickel-free and made to stack. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -329,7 +329,7 @@
    ],
    "featuredImage": {
     "url": "/images/twist-huggies-gold-1.webp",
-    "altText": "Twist Huggies in gold",
+    "altText": "Twist Huggies gold huggie earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -337,25 +337,25 @@
     "nodes": [
      {
       "url": "/images/twist-huggies-gold-1.webp",
-      "altText": "Twist Huggies in gold",
+      "altText": "Twist Huggies gold huggie earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/twist-huggies-gold-2.webp",
-      "altText": "Twist Huggies in gold, detail",
+      "altText": "Twist Huggies gold huggie earrings, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/twist-huggies-silver-1.webp",
-      "altText": "Twist Huggies in silver",
+      "altText": "Twist Huggies silver-tone huggie earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/twist-huggies-silver-2.webp",
-      "altText": "Twist Huggies in silver, detail",
+      "altText": "Twist Huggies silver-tone huggie earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -381,7 +381,7 @@
       ],
       "image": {
        "url": "/images/twist-huggies-gold-1.webp",
-       "altText": "Twist Huggies in gold",
+       "altText": "Twist Huggies gold huggie earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -404,7 +404,7 @@
       ],
       "image": {
        "url": "/images/twist-huggies-silver-1.webp",
-       "altText": "Twist Huggies in silver",
+       "altText": "Twist Huggies silver-tone huggie earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -430,13 +430,13 @@
     "earrings",
     "new"
    ],
-   "description": " Petal Studs is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Petal Studs is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Five rounded petals form a tiny flower on these silver-tone flower stud earrings. They are a sweet, low-key choice for school runs, university days or a gentle first pair for most sensitive ears, and they look just as good tucked under a dupatta as with a high ponytail. DetailsSilver-tone stainless steel. Flower measures 8 mm across, with a short post. Push-back butterfly closure. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Five rounded petals form a tiny flower on these silver-tone flower stud earrings. They are a sweet, low-key choice for school runs, university days or a gentle first pair for most sensitive ears, and they look just as good tucked under a dupatta as with a high ponytail.</p><h2>Details</h2><ul><li>Silver-tone stainless steel</li><li>Flower measures 8 mm across, with a short post</li><li>Push-back butterfly closure</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-25T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Petal Studs – Silver Flower Stud Earrings",
+    "description": "Petal Studs: dainty silver-tone flower stud earrings in nickel-free stainless steel, made for everyday wear. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -451,7 +451,7 @@
    ],
    "featuredImage": {
     "url": "/images/petal-studs-silver-1.webp",
-    "altText": "Petal Studs in silver",
+    "altText": "Petal Studs silver-tone flower stud earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -459,13 +459,13 @@
     "nodes": [
      {
       "url": "/images/petal-studs-silver-1.webp",
-      "altText": "Petal Studs in silver",
+      "altText": "Petal Studs silver-tone flower stud earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/petal-studs-silver-2.webp",
-      "altText": "Petal Studs in silver, detail",
+      "altText": "Petal Studs silver-tone flower stud earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -489,7 +489,7 @@
       ],
       "image": {
        "url": "/images/petal-studs-silver-1.webp",
-       "altText": "Petal Studs in silver",
+       "altText": "Petal Studs silver-tone flower stud earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -515,13 +515,13 @@
     "earrings",
     "new"
    ],
-   "description": " Orbit Drops is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Orbit Drops is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Orbit Drops pair a small stud with a free-swinging open circle, giving you rose gold drop earrings that move without feeling heavy. Wear them with an open neckline for evening events, or let them lift a simple lawn suit during the day. DetailsRose-gold-plated stainless steel; 6-month plating warranty. Circle diameter 15 mm, total drop 30 mm from the lobe. Butterfly back closure. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Orbit Drops pair a small stud with a free-swinging open circle, giving you rose gold drop earrings that move without feeling heavy. Wear them with an open neckline for evening events, or let them lift a simple lawn suit during the day.</p><h2>Details</h2><ul><li>Rose-gold-plated stainless steel; 6-month plating warranty</li><li>Circle diameter 15 mm, total drop 30 mm from the lobe</li><li>Butterfly back closure</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-24T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Orbit Drops – Rose Gold Drop Earrings",
+    "description": "Orbit Drops: lightweight rose gold drop earrings with an open circle that moves as you do. Nickel-free and hypoallergenic. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -536,7 +536,7 @@
    ],
    "featuredImage": {
     "url": "/images/orbit-drops-rose-1.webp",
-    "altText": "Orbit Drops in rose",
+    "altText": "Orbit Drops rose gold drop earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -544,13 +544,13 @@
     "nodes": [
      {
       "url": "/images/orbit-drops-rose-1.webp",
-      "altText": "Orbit Drops in rose",
+      "altText": "Orbit Drops rose gold drop earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/orbit-drops-rose-2.webp",
-      "altText": "Orbit Drops in rose, detail",
+      "altText": "Orbit Drops rose gold drop earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -574,7 +574,7 @@
       ],
       "image": {
        "url": "/images/orbit-drops-rose-1.webp",
-       "altText": "Orbit Drops in rose",
+       "altText": "Orbit Drops rose gold drop earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -600,13 +600,13 @@
     "earrings",
     "new"
    ],
-   "description": " Mini Hoops is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Mini Hoops is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "If larger hoops feel like too much, Mini Hoops keep the shape and lose the bulk. These small hoop earrings sit snugly on the lobe in gold or silver tone, making them an easy everyday pair for work, travel and long days out. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Hoop diameter 12 mm, tube width 2 mm. Hinged click-top closure. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>If larger hoops feel like too much, Mini Hoops keep the shape and lose the bulk. These small hoop earrings sit snugly on the lobe in gold or silver tone, making them an easy everyday pair for work, travel and long days out.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Hoop diameter 12 mm, tube width 2 mm</li><li>Hinged click-top closure</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-23T00:00:00.000Z",
    "availableForSale": false,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Mini Hoops – Small Gold Hoop Earrings",
+    "description": "Mini Hoops: 12 mm small hoop earrings in gold or silver tone, nickel-free and comfortable all day. Shop online with cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -625,7 +625,7 @@
    ],
    "featuredImage": {
     "url": "/images/mini-hoops-gold-1.webp",
-    "altText": "Mini Hoops in gold",
+    "altText": "Mini Hoops gold small hoop earrings on white",
     "width": 1000,
     "height": 1000
    },
@@ -633,25 +633,25 @@
     "nodes": [
      {
       "url": "/images/mini-hoops-gold-1.webp",
-      "altText": "Mini Hoops in gold",
+      "altText": "Mini Hoops gold small hoop earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/mini-hoops-gold-2.webp",
-      "altText": "Mini Hoops in gold, detail",
+      "altText": "Mini Hoops gold small hoop earrings, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/mini-hoops-silver-1.webp",
-      "altText": "Mini Hoops in silver",
+      "altText": "Mini Hoops silver-tone small hoop earrings on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/mini-hoops-silver-2.webp",
-      "altText": "Mini Hoops in silver, detail",
+      "altText": "Mini Hoops silver-tone small hoop earrings, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -675,7 +675,7 @@
       ],
       "image": {
        "url": "/images/mini-hoops-gold-1.webp",
-       "altText": "Mini Hoops in gold",
+       "altText": "Mini Hoops gold small hoop earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -696,7 +696,7 @@
       ],
       "image": {
        "url": "/images/mini-hoops-silver-1.webp",
-       "altText": "Mini Hoops in silver",
+       "altText": "Mini Hoops silver-tone small hoop earrings on white",
        "width": 1000,
        "height": 1000
       }
@@ -722,13 +722,13 @@
     "earrings",
     "new"
    ],
-   "description": " Starlit Ear Cuff is a placeholder earring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Starlit Ear Cuff is a placeholder earring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "No extra piercing needed: the Starlit Ear Cuff slides onto the middle of the ear and stays put with a gentle squeeze. A row of tiny star-shaped details gives this gold ear cuff a little sparkle for parties, and one is all you need for an off-balance look. Details18k gold-plated stainless steel; 6-month plating warranty. Cuff width 3 mm, fits the mid-ear. Open cuff that adjusts with a light squeeze. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>No extra piercing needed: the Starlit Ear Cuff slides onto the middle of the ear and stays put with a gentle squeeze. A row of tiny star-shaped details gives this gold ear cuff a little sparkle for parties, and one is all you need for an off-balance look.</p><h2>Details</h2><ul><li>18k gold-plated stainless steel; 6-month plating warranty</li><li>Cuff width 3 mm, fits the mid-ear</li><li>Open cuff that adjusts with a light squeeze</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-22T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Starlit Ear Cuff – Gold Ear Cuff, No Piercing",
+    "description": "Starlit Ear Cuff: a gold ear cuff with star details that needs no piercing. 18k gold-plated and nickel-free. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -743,7 +743,7 @@
    ],
    "featuredImage": {
     "url": "/images/starlit-ear-cuff-gold-1.webp",
-    "altText": "Starlit Ear Cuff in gold",
+    "altText": "Starlit Ear Cuff gold ear cuff on white",
     "width": 1000,
     "height": 1000
    },
@@ -751,13 +751,13 @@
     "nodes": [
      {
       "url": "/images/starlit-ear-cuff-gold-1.webp",
-      "altText": "Starlit Ear Cuff in gold",
+      "altText": "Starlit Ear Cuff gold ear cuff on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/starlit-ear-cuff-gold-2.webp",
-      "altText": "Starlit Ear Cuff in gold, detail",
+      "altText": "Starlit Ear Cuff gold ear cuff, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -783,7 +783,7 @@
       ],
       "image": {
        "url": "/images/starlit-ear-cuff-gold-1.webp",
-       "altText": "Starlit Ear Cuff in gold",
+       "altText": "Starlit Ear Cuff gold ear cuff on white",
        "width": 1000,
        "height": 1000
       }
@@ -809,13 +809,13 @@
     "necklaces",
     "new"
    ],
-   "description": " Solitaire Pendant is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Solitaire Pendant is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A single round clear stone in a four-prong setting hangs from a fine cable chain on this solitaire pendant necklace. It is understated enough for daily wear and polished enough for a nikkah or mehndi, and it makes a thoughtful birthday or anniversary gift. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Chain length 40 cm + 5 cm extender. Pendant 6 mm across. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>A single round clear stone in a four-prong setting hangs from a fine cable chain on this solitaire pendant necklace. It is understated enough for daily wear and polished enough for a nikkah or mehndi, and it makes a thoughtful birthday or anniversary gift.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Chain length 40 cm + 5 cm extender</li><li>Pendant 6 mm across</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-21T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Solitaire Pendant – Gold Pendant Necklace",
+    "description": "Solitaire Pendant: a dainty pendant necklace in 18k gold-plated or silver-tone stainless steel, ideal for gifting. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -834,7 +834,7 @@
    ],
    "featuredImage": {
     "url": "/images/solitaire-pendant-gold-1.webp",
-    "altText": "Solitaire Pendant in gold",
+    "altText": "Solitaire Pendant gold solitaire pendant necklace on white",
     "width": 1000,
     "height": 1000
    },
@@ -842,25 +842,25 @@
     "nodes": [
      {
       "url": "/images/solitaire-pendant-gold-1.webp",
-      "altText": "Solitaire Pendant in gold",
+      "altText": "Solitaire Pendant gold solitaire pendant necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/solitaire-pendant-gold-2.webp",
-      "altText": "Solitaire Pendant in gold, detail",
+      "altText": "Solitaire Pendant gold solitaire pendant necklace, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/solitaire-pendant-silver-1.webp",
-      "altText": "Solitaire Pendant in silver",
+      "altText": "Solitaire Pendant silver-tone solitaire pendant necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/solitaire-pendant-silver-2.webp",
-      "altText": "Solitaire Pendant in silver, detail",
+      "altText": "Solitaire Pendant silver-tone solitaire pendant necklace, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -884,7 +884,7 @@
       ],
       "image": {
        "url": "/images/solitaire-pendant-gold-1.webp",
-       "altText": "Solitaire Pendant in gold",
+       "altText": "Solitaire Pendant gold solitaire pendant necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -905,7 +905,7 @@
       ],
       "image": {
        "url": "/images/solitaire-pendant-silver-1.webp",
-       "altText": "Solitaire Pendant in silver",
+       "altText": "Solitaire Pendant silver-tone solitaire pendant necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -931,13 +931,13 @@
     "necklaces",
     "new"
    ],
-   "description": " Herringbone Chain is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Herringbone Chain is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Flat, closely woven links give the Herringbone Chain its liquid shine, lying smooth against the collarbone instead of twisting. This rose gold herringbone chain necklace looks considered on its own with a crew neck and layers well under a longer pendant. DetailsRose-gold-plated stainless steel; 6-month plating warranty. Chain length 42 cm + 5 cm extender, width 4 mm. Lobster clasp. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Flat, closely woven links give the Herringbone Chain its liquid shine, lying smooth against the collarbone instead of twisting. This rose gold herringbone chain necklace looks considered on its own with a crew neck and layers well under a longer pendant.</p><h2>Details</h2><ul><li>Rose-gold-plated stainless steel; 6-month plating warranty</li><li>Chain length 42 cm + 5 cm extender, width 4 mm</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-20T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Herringbone Chain – Rose Gold Chain Necklace",
+    "description": "Herringbone Chain: a flat, liquid-shine rose gold chain necklace that lies smooth and layers well. Nickel-free. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -952,7 +952,7 @@
    ],
    "featuredImage": {
     "url": "/images/herringbone-chain-rose-1.webp",
-    "altText": "Herringbone Chain in rose",
+    "altText": "Herringbone Chain rose gold herringbone chain necklace on white",
     "width": 1000,
     "height": 1000
    },
@@ -960,13 +960,13 @@
     "nodes": [
      {
       "url": "/images/herringbone-chain-rose-1.webp",
-      "altText": "Herringbone Chain in rose",
+      "altText": "Herringbone Chain rose gold herringbone chain necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/herringbone-chain-rose-2.webp",
-      "altText": "Herringbone Chain in rose, detail",
+      "altText": "Herringbone Chain rose gold herringbone chain necklace, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -990,7 +990,7 @@
       ],
       "image": {
        "url": "/images/herringbone-chain-rose-1.webp",
-       "altText": "Herringbone Chain in rose",
+       "altText": "Herringbone Chain rose gold herringbone chain necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -1016,13 +1016,13 @@
     "necklaces",
     "core"
    ],
-   "description": " Pearl Choker is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Pearl Choker is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Evenly sized shell pearls strung close together make this pearl choker necklace a classic that sits right at the base of the neck. Wear it with formal shalwar kameez, a black dress or a crisp white shirt; it photographs beautifully at weddings and graduations. DetailsShell pearls with a stainless steel clasp. 6 mm shell pearls, length 36 cm + 5 cm extender. Lobster clasp. Nickel-free and hypoallergenic. Arrives in a gift box.",
+   "descriptionHtml": "<p>Evenly sized shell pearls strung close together make this pearl choker necklace a classic that sits right at the base of the neck. Wear it with formal shalwar kameez, a black dress or a crisp white shirt; it photographs beautifully at weddings and graduations.</p><h2>Details</h2><ul><li>Shell pearls with a stainless steel clasp</li><li>6 mm shell pearls, length 36 cm + 5 cm extender</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li><li>Arrives in a gift box</li></ul>",
    "createdAt": "2026-11-19T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Pearl Choker – Shell Pearl Choker Necklace",
+    "description": "Pearl Choker: a classic shell pearl choker necklace for weddings, Eid and formal wear, with a 5 cm extender. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -1037,7 +1037,7 @@
    ],
    "featuredImage": {
     "url": "/images/pearl-choker-pearl-1.webp",
-    "altText": "Pearl Choker in pearl",
+    "altText": "Pearl Choker shell pearl choker necklace on white",
     "width": 1000,
     "height": 1000
    },
@@ -1045,13 +1045,13 @@
     "nodes": [
      {
       "url": "/images/pearl-choker-pearl-1.webp",
-      "altText": "Pearl Choker in pearl",
+      "altText": "Pearl Choker shell pearl choker necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/pearl-choker-pearl-2.webp",
-      "altText": "Pearl Choker in pearl, detail",
+      "altText": "Pearl Choker shell pearl choker necklace, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1075,7 +1075,7 @@
       ],
       "image": {
        "url": "/images/pearl-choker-pearl-1.webp",
-       "altText": "Pearl Choker in pearl",
+       "altText": "Pearl Choker shell pearl choker necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -1101,13 +1101,13 @@
     "necklaces",
     "core"
    ],
-   "description": " Initial Necklace is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Initial Necklace is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A neat block-letter charm on a delicate chain makes this initial necklace a personal piece to keep for yourself or give to a sister, friend or mother. Wear it alone with everyday tops or layer it with a longer chain; it comes in gold or silver tone. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Chain length 40 cm + 5 cm extender. Letter charm 10 mm tall. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>A neat block-letter charm on a delicate chain makes this initial necklace a personal piece to keep for yourself or give to a sister, friend or mother. Wear it alone with everyday tops or layer it with a longer chain; it comes in gold or silver tone.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Chain length 40 cm + 5 cm extender</li><li>Letter charm 10 mm tall</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-18T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Initial Necklace – Gold Letter Necklace",
+    "description": "Initial Necklace: a dainty letter charm necklace in gold or silver tone, nickel-free and gift-boxed. A personal present with cash on delivery in Pakistan."
    },
    "options": [
     {
@@ -1126,7 +1126,7 @@
    ],
    "featuredImage": {
     "url": "/images/initial-necklace-gold-1.webp",
-    "altText": "Initial Necklace in gold",
+    "altText": "Initial Necklace gold initial necklace on white",
     "width": 1000,
     "height": 1000
    },
@@ -1134,25 +1134,25 @@
     "nodes": [
      {
       "url": "/images/initial-necklace-gold-1.webp",
-      "altText": "Initial Necklace in gold",
+      "altText": "Initial Necklace gold initial necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/initial-necklace-gold-2.webp",
-      "altText": "Initial Necklace in gold, detail",
+      "altText": "Initial Necklace gold initial necklace, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/initial-necklace-silver-1.webp",
-      "altText": "Initial Necklace in silver",
+      "altText": "Initial Necklace silver-tone initial necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/initial-necklace-silver-2.webp",
-      "altText": "Initial Necklace in silver, detail",
+      "altText": "Initial Necklace silver-tone initial necklace, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1178,7 +1178,7 @@
       ],
       "image": {
        "url": "/images/initial-necklace-gold-1.webp",
-       "altText": "Initial Necklace in gold",
+       "altText": "Initial Necklace gold initial necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -1201,7 +1201,7 @@
       ],
       "image": {
        "url": "/images/initial-necklace-silver-1.webp",
-       "altText": "Initial Necklace in silver",
+       "altText": "Initial Necklace silver-tone initial necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -1227,13 +1227,13 @@
     "necklaces",
     "core"
    ],
-   "description": " Layered Chain is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Layered Chain is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Two fine chains at different lengths, joined on one clasp, give the Layered Chain an effortless stacked look without any of the tangling. This silver-tone layered necklace fills an open neckline nicely and suits casual weekends, brunch and relaxed office days. DetailsSilver-tone stainless steel. Lengths 40 cm and 45 cm, plus a 5 cm extender. Single lobster clasp keeps both strands aligned. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>Two fine chains at different lengths, joined on one clasp, give the Layered Chain an effortless stacked look without any of the tangling. This silver-tone layered necklace fills an open neckline nicely and suits casual weekends, brunch and relaxed office days.</p><h2>Details</h2><ul><li>Silver-tone stainless steel</li><li>Lengths 40 cm and 45 cm, plus a 5 cm extender</li><li>Single lobster clasp keeps both strands aligned</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-17T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Layered Chain – Silver Layered Necklace",
+    "description": "Layered Chain: a tangle-free silver-tone layered necklace with two chains on one clasp. Nickel-free stainless steel. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -1248,7 +1248,7 @@
    ],
    "featuredImage": {
     "url": "/images/layered-chain-silver-1.webp",
-    "altText": "Layered Chain in silver",
+    "altText": "Layered Chain silver-tone layered necklace on white",
     "width": 1000,
     "height": 1000
    },
@@ -1256,13 +1256,13 @@
     "nodes": [
      {
       "url": "/images/layered-chain-silver-1.webp",
-      "altText": "Layered Chain in silver",
+      "altText": "Layered Chain silver-tone layered necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/layered-chain-silver-2.webp",
-      "altText": "Layered Chain in silver, detail",
+      "altText": "Layered Chain silver-tone layered necklace, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1286,7 +1286,7 @@
       ],
       "image": {
        "url": "/images/layered-chain-silver-1.webp",
-       "altText": "Layered Chain in silver",
+       "altText": "Layered Chain silver-tone layered necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -1312,13 +1312,13 @@
     "necklaces",
     "core"
    ],
-   "description": " Coin Pendant is a placeholder necklace for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Coin Pendant is a placeholder necklace for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "The Coin Pendant takes a vintage idea, a small hammered disc on a fine chain, and gives it a soft rose gold finish. Wear this coin pendant necklace short at the collarbone, or pair it with the Herringbone Chain for a layered look over a plain kurta. DetailsRose-gold-plated stainless steel; 6-month plating warranty. Chain length 45 cm + 5 cm extender. Coin 14 mm across. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>The Coin Pendant takes a vintage idea, a small hammered disc on a fine chain, and gives it a soft rose gold finish. Wear this coin pendant necklace short at the collarbone, or pair it with the Herringbone Chain for a layered look over a plain kurta.</p><h2>Details</h2><ul><li>Rose-gold-plated stainless steel; 6-month plating warranty</li><li>Chain length 45 cm + 5 cm extender</li><li>Coin 14 mm across</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-16T00:00:00.000Z",
    "availableForSale": false,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Coin Pendant – Rose Gold Coin Necklace",
+    "description": "Coin Pendant: a vintage-inspired rose gold coin pendant necklace on a fine chain, nickel-free and easy to layer. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -1333,7 +1333,7 @@
    ],
    "featuredImage": {
     "url": "/images/coin-pendant-rose-1.webp",
-    "altText": "Coin Pendant in rose",
+    "altText": "Coin Pendant rose gold coin pendant necklace on white",
     "width": 1000,
     "height": 1000
    },
@@ -1341,13 +1341,13 @@
     "nodes": [
      {
       "url": "/images/coin-pendant-rose-1.webp",
-      "altText": "Coin Pendant in rose",
+      "altText": "Coin Pendant rose gold coin pendant necklace on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/coin-pendant-rose-2.webp",
-      "altText": "Coin Pendant in rose, detail",
+      "altText": "Coin Pendant rose gold coin pendant necklace, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1371,7 +1371,7 @@
       ],
       "image": {
        "url": "/images/coin-pendant-rose-1.webp",
-       "altText": "Coin Pendant in rose",
+       "altText": "Coin Pendant rose gold coin pendant necklace on white",
        "width": 1000,
        "height": 1000
       }
@@ -1397,13 +1397,13 @@
     "rings",
     "core"
    ],
-   "description": " Stacking Band is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Stacking Band is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Slim and smooth, the Stacking Band is the stackable ring to build around: wear one alone or line up three across a finger. Mix gold and silver tone together for a modern look, or keep it simple with a single band on your index finger. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Band width 2 mm. Polished finish with a comfort-fit inner edge. Nickel-free and hypoallergenic. US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm).",
+   "descriptionHtml": "<p>Slim and smooth, the Stacking Band is the stackable ring to build around: wear one alone or line up three across a finger. Mix gold and silver tone together for a modern look, or keep it simple with a single band on your index finger.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Band width 2 mm</li><li>Polished finish with a comfort-fit inner edge</li><li>Nickel-free and hypoallergenic</li><li>US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm)</li></ul>",
    "createdAt": "2026-11-15T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Stacking Band – Stackable Ring in Gold & Silver",
+    "description": "Stacking Band: a slim 2 mm stackable ring in gold or silver tone, US sizes 6 to 8. Nickel-free stainless steel. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -1439,7 +1439,7 @@
    ],
    "featuredImage": {
     "url": "/images/stacking-band-gold-1.webp",
-    "altText": "Stacking Band in gold",
+    "altText": "Stacking Band gold stackable ring on white",
     "width": 1000,
     "height": 1000
    },
@@ -1447,25 +1447,25 @@
     "nodes": [
      {
       "url": "/images/stacking-band-gold-1.webp",
-      "altText": "Stacking Band in gold",
+      "altText": "Stacking Band gold stackable ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/stacking-band-gold-2.webp",
-      "altText": "Stacking Band in gold, detail",
+      "altText": "Stacking Band gold stackable ring, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/stacking-band-silver-1.webp",
-      "altText": "Stacking Band in silver",
+      "altText": "Stacking Band silver-tone stackable ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/stacking-band-silver-2.webp",
-      "altText": "Stacking Band in silver, detail",
+      "altText": "Stacking Band silver-tone stackable ring, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1493,7 +1493,7 @@
       ],
       "image": {
        "url": "/images/stacking-band-gold-1.webp",
-       "altText": "Stacking Band in gold",
+       "altText": "Stacking Band gold stackable ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1518,7 +1518,7 @@
       ],
       "image": {
        "url": "/images/stacking-band-gold-1.webp",
-       "altText": "Stacking Band in gold",
+       "altText": "Stacking Band gold stackable ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1543,7 +1543,7 @@
       ],
       "image": {
        "url": "/images/stacking-band-gold-1.webp",
-       "altText": "Stacking Band in gold",
+       "altText": "Stacking Band gold stackable ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1568,7 +1568,7 @@
       ],
       "image": {
        "url": "/images/stacking-band-silver-1.webp",
-       "altText": "Stacking Band in silver",
+       "altText": "Stacking Band silver-tone stackable ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1593,7 +1593,7 @@
       ],
       "image": {
        "url": "/images/stacking-band-silver-1.webp",
-       "altText": "Stacking Band in silver",
+       "altText": "Stacking Band silver-tone stackable ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1618,7 +1618,7 @@
       ],
       "image": {
        "url": "/images/stacking-band-silver-1.webp",
-       "altText": "Stacking Band in silver",
+       "altText": "Stacking Band silver-tone stackable ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1644,13 +1644,13 @@
     "rings",
     "core"
    ],
-   "description": " Signet Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Signet Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A flat oval face and a softly tapered band give this gold signet ring a classic, slightly bold feel. It looks sharp on the little or index finger beside a watch, and it brings weight to otherwise minimal jewellery without needing anything else. Details18k gold-plated stainless steel; 6-month plating warranty. Oval face 10 x 8 mm, band tapers to 2 mm. Smooth polished face. Nickel-free and hypoallergenic. US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm).",
+   "descriptionHtml": "<p>A flat oval face and a softly tapered band give this gold signet ring a classic, slightly bold feel. It looks sharp on the little or index finger beside a watch, and it brings weight to otherwise minimal jewellery without needing anything else.</p><h2>Details</h2><ul><li>18k gold-plated stainless steel; 6-month plating warranty</li><li>Oval face 10 x 8 mm, band tapers to 2 mm</li><li>Smooth polished face</li><li>Nickel-free and hypoallergenic</li><li>US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm)</li></ul>",
    "createdAt": "2026-11-14T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Signet Ring – Gold Signet Ring for Women",
+    "description": "Signet Ring: a classic gold signet ring with a polished oval face, 18k gold-plated and nickel-free in US sizes 6 to 8. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -1673,7 +1673,7 @@
    ],
    "featuredImage": {
     "url": "/images/signet-ring-gold-1.webp",
-    "altText": "Signet Ring in gold",
+    "altText": "Signet Ring gold signet ring on white",
     "width": 1000,
     "height": 1000
    },
@@ -1681,13 +1681,13 @@
     "nodes": [
      {
       "url": "/images/signet-ring-gold-1.webp",
-      "altText": "Signet Ring in gold",
+      "altText": "Signet Ring gold signet ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/signet-ring-gold-2.webp",
-      "altText": "Signet Ring in gold, detail",
+      "altText": "Signet Ring gold signet ring, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1713,7 +1713,7 @@
       ],
       "image": {
        "url": "/images/signet-ring-gold-1.webp",
-       "altText": "Signet Ring in gold",
+       "altText": "Signet Ring gold signet ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1736,7 +1736,7 @@
       ],
       "image": {
        "url": "/images/signet-ring-gold-1.webp",
-       "altText": "Signet Ring in gold",
+       "altText": "Signet Ring gold signet ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1759,7 +1759,7 @@
       ],
       "image": {
        "url": "/images/signet-ring-gold-1.webp",
-       "altText": "Signet Ring in gold",
+       "altText": "Signet Ring gold signet ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1785,13 +1785,13 @@
     "rings",
     "core"
    ],
-   "description": " Halo Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Halo Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A centre stone framed by a ring of smaller stones gives the Halo Ring its bright, vintage-inspired face. In silver tone it suits cooler colours and evening wear, and it works as a promise ring or as a small statement for dinners out. DetailsSilver-tone stainless steel. Face 9 mm across, band width 2 mm. Clear stones in a halo setting. Nickel-free and hypoallergenic. US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm).",
+   "descriptionHtml": "<p>A centre stone framed by a ring of smaller stones gives the Halo Ring its bright, vintage-inspired face. In silver tone it suits cooler colours and evening wear, and it works as a promise ring or as a small statement for dinners out.</p><h2>Details</h2><ul><li>Silver-tone stainless steel</li><li>Face 9 mm across, band width 2 mm</li><li>Clear stones in a halo setting</li><li>Nickel-free and hypoallergenic</li><li>US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm)</li></ul>",
    "createdAt": "2026-11-13T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Halo Ring – Silver Halo Ring",
+    "description": "Halo Ring: a vintage-inspired silver-tone halo ring with a bright centre stone, nickel-free in US sizes 6, 7 and 8. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -1814,7 +1814,7 @@
    ],
    "featuredImage": {
     "url": "/images/halo-ring-silver-1.webp",
-    "altText": "Halo Ring in silver",
+    "altText": "Halo Ring silver-tone halo ring on white",
     "width": 1000,
     "height": 1000
    },
@@ -1822,13 +1822,13 @@
     "nodes": [
      {
       "url": "/images/halo-ring-silver-1.webp",
-      "altText": "Halo Ring in silver",
+      "altText": "Halo Ring silver-tone halo ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/halo-ring-silver-2.webp",
-      "altText": "Halo Ring in silver, detail",
+      "altText": "Halo Ring silver-tone halo ring, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -1852,7 +1852,7 @@
       ],
       "image": {
        "url": "/images/halo-ring-silver-1.webp",
-       "altText": "Halo Ring in silver",
+       "altText": "Halo Ring silver-tone halo ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1873,7 +1873,7 @@
       ],
       "image": {
        "url": "/images/halo-ring-silver-1.webp",
-       "altText": "Halo Ring in silver",
+       "altText": "Halo Ring silver-tone halo ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1894,7 +1894,7 @@
       ],
       "image": {
        "url": "/images/halo-ring-silver-1.webp",
-       "altText": "Halo Ring in silver",
+       "altText": "Halo Ring silver-tone halo ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -1920,13 +1920,13 @@
     "rings",
     "core"
    ],
-   "description": " Twisted Band is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Twisted Band is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Two strands wound together give the Twisted Band a rope-like texture that catches the light from every angle. This twisted ring is a natural partner for the Stacking Band, and it is easy to wear daily on its own in gold or silver tone. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Band width 2.5 mm. Rope-twist texture with a polished finish. Nickel-free and hypoallergenic. US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm).",
+   "descriptionHtml": "<p>Two strands wound together give the Twisted Band a rope-like texture that catches the light from every angle. This twisted ring is a natural partner for the Stacking Band, and it is easy to wear daily on its own in gold or silver tone.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Band width 2.5 mm</li><li>Rope-twist texture with a polished finish</li><li>Nickel-free and hypoallergenic</li><li>US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm)</li></ul>",
    "createdAt": "2026-11-12T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Twisted Band – Twisted Ring in Gold & Silver",
+    "description": "Twisted Band: a rope-texture twisted ring in gold or silver tone that stacks beautifully. Nickel-free, US sizes 6 to 8. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -1962,7 +1962,7 @@
    ],
    "featuredImage": {
     "url": "/images/twisted-band-gold-1.webp",
-    "altText": "Twisted Band in gold",
+    "altText": "Twisted Band gold twisted band ring on white",
     "width": 1000,
     "height": 1000
    },
@@ -1970,25 +1970,25 @@
     "nodes": [
      {
       "url": "/images/twisted-band-gold-1.webp",
-      "altText": "Twisted Band in gold",
+      "altText": "Twisted Band gold twisted band ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/twisted-band-gold-2.webp",
-      "altText": "Twisted Band in gold, detail",
+      "altText": "Twisted Band gold twisted band ring, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/twisted-band-silver-1.webp",
-      "altText": "Twisted Band in silver",
+      "altText": "Twisted Band silver-tone twisted band ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/twisted-band-silver-2.webp",
-      "altText": "Twisted Band in silver, detail",
+      "altText": "Twisted Band silver-tone twisted band ring, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2016,7 +2016,7 @@
       ],
       "image": {
        "url": "/images/twisted-band-gold-1.webp",
-       "altText": "Twisted Band in gold",
+       "altText": "Twisted Band gold twisted band ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2041,7 +2041,7 @@
       ],
       "image": {
        "url": "/images/twisted-band-gold-1.webp",
-       "altText": "Twisted Band in gold",
+       "altText": "Twisted Band gold twisted band ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2066,7 +2066,7 @@
       ],
       "image": {
        "url": "/images/twisted-band-gold-1.webp",
-       "altText": "Twisted Band in gold",
+       "altText": "Twisted Band gold twisted band ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2091,7 +2091,7 @@
       ],
       "image": {
        "url": "/images/twisted-band-silver-1.webp",
-       "altText": "Twisted Band in silver",
+       "altText": "Twisted Band silver-tone twisted band ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2116,7 +2116,7 @@
       ],
       "image": {
        "url": "/images/twisted-band-silver-1.webp",
-       "altText": "Twisted Band in silver",
+       "altText": "Twisted Band silver-tone twisted band ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2141,7 +2141,7 @@
       ],
       "image": {
        "url": "/images/twisted-band-silver-1.webp",
-       "altText": "Twisted Band in silver",
+       "altText": "Twisted Band silver-tone twisted band ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2167,13 +2167,13 @@
     "rings",
     "core"
    ],
-   "description": " Open Pearl Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Open Pearl Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "One shell pearl sits at the end of an open, gently curving band, so the Open Pearl Ring looks modern rather than formal. Wear this pearl ring for everyday elegance at work or with festive outfits, where it pairs well with the Drop Pearl Earrings. DetailsShell pearl on a stainless steel band. 6 mm shell pearl. Band width 1.5 mm, open-ended design. Nickel-free and hypoallergenic. US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm).",
+   "descriptionHtml": "<p>One shell pearl sits at the end of an open, gently curving band, so the Open Pearl Ring looks modern rather than formal. Wear this pearl ring for everyday elegance at work or with festive outfits, where it pairs well with the Drop Pearl Earrings.</p><h2>Details</h2><ul><li>Shell pearl on a stainless steel band</li><li>6 mm shell pearl</li><li>Band width 1.5 mm, open-ended design</li><li>Nickel-free and hypoallergenic</li><li>US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm)</li></ul>",
    "createdAt": "2026-11-11T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Open Pearl Ring – Shell Pearl Ring",
+    "description": "Open Pearl Ring: a modern shell pearl ring on an open band, nickel-free and hypoallergenic in US sizes 6, 7 and 8. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -2196,7 +2196,7 @@
    ],
    "featuredImage": {
     "url": "/images/open-pearl-ring-pearl-1.webp",
-    "altText": "Open Pearl Ring in pearl",
+    "altText": "Open Pearl Ring shell open pearl ring on white",
     "width": 1000,
     "height": 1000
    },
@@ -2204,13 +2204,13 @@
     "nodes": [
      {
       "url": "/images/open-pearl-ring-pearl-1.webp",
-      "altText": "Open Pearl Ring in pearl",
+      "altText": "Open Pearl Ring shell open pearl ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/open-pearl-ring-pearl-2.webp",
-      "altText": "Open Pearl Ring in pearl, detail",
+      "altText": "Open Pearl Ring shell open pearl ring, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2234,7 +2234,7 @@
       ],
       "image": {
        "url": "/images/open-pearl-ring-pearl-1.webp",
-       "altText": "Open Pearl Ring in pearl",
+       "altText": "Open Pearl Ring shell open pearl ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2255,7 +2255,7 @@
       ],
       "image": {
        "url": "/images/open-pearl-ring-pearl-1.webp",
-       "altText": "Open Pearl Ring in pearl",
+       "altText": "Open Pearl Ring shell open pearl ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2276,7 +2276,7 @@
       ],
       "image": {
        "url": "/images/open-pearl-ring-pearl-1.webp",
-       "altText": "Open Pearl Ring in pearl",
+       "altText": "Open Pearl Ring shell open pearl ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2302,13 +2302,13 @@
     "rings",
     "core"
    ],
-   "description": " Dome Ring is a placeholder ring for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Dome Ring is a placeholder ring for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Rounded and highly polished, the Dome Ring has a chunky, sculptural profile that makes a statement on its own. This gold dome ring is the one to wear with rolled sleeves and a simple watch, and it lifts a plain outfit for evenings out. Details18k gold-plated stainless steel; 6-month plating warranty. Dome 8 mm wide at the top. Smooth high-polish finish. Nickel-free and hypoallergenic. US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm).",
+   "descriptionHtml": "<p>Rounded and highly polished, the Dome Ring has a chunky, sculptural profile that makes a statement on its own. This gold dome ring is the one to wear with rolled sleeves and a simple watch, and it lifts a plain outfit for evenings out.</p><h2>Details</h2><ul><li>18k gold-plated stainless steel; 6-month plating warranty</li><li>Dome 8 mm wide at the top</li><li>Smooth high-polish finish</li><li>Nickel-free and hypoallergenic</li><li>US sizes 6, 7 and 8 (inner diameter 16.5, 17.3 and 18.1 mm)</li></ul>",
    "createdAt": "2026-11-10T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Dome Ring – Chunky Gold Statement Ring",
+    "description": "Dome Ring: a chunky gold statement ring with a high-polish dome, 18k gold-plated and nickel-free in US sizes 6 to 8. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -2331,7 +2331,7 @@
    ],
    "featuredImage": {
     "url": "/images/dome-ring-gold-1.webp",
-    "altText": "Dome Ring in gold",
+    "altText": "Dome Ring gold dome ring on white",
     "width": 1000,
     "height": 1000
    },
@@ -2339,13 +2339,13 @@
     "nodes": [
      {
       "url": "/images/dome-ring-gold-1.webp",
-      "altText": "Dome Ring in gold",
+      "altText": "Dome Ring gold dome ring on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/dome-ring-gold-2.webp",
-      "altText": "Dome Ring in gold, detail",
+      "altText": "Dome Ring gold dome ring, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2371,7 +2371,7 @@
       ],
       "image": {
        "url": "/images/dome-ring-gold-1.webp",
-       "altText": "Dome Ring in gold",
+       "altText": "Dome Ring gold dome ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2394,7 +2394,7 @@
       ],
       "image": {
        "url": "/images/dome-ring-gold-1.webp",
-       "altText": "Dome Ring in gold",
+       "altText": "Dome Ring gold dome ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2417,7 +2417,7 @@
       ],
       "image": {
        "url": "/images/dome-ring-gold-1.webp",
-       "altText": "Dome Ring in gold",
+       "altText": "Dome Ring gold dome ring on white",
        "width": 1000,
        "height": 1000
       }
@@ -2443,13 +2443,13 @@
     "bracelets",
     "core"
    ],
-   "description": " Tennis Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Tennis Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A continuous line of small clear stones in individual settings makes this tennis bracelet the piece for weddings, engagements and formal dinners. It sits flat on the wrist and moves easily, and it looks just as right stacked with a watch on an ordinary workday. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Length 16.5 cm + 3 cm extender. Stones 3 mm across. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>A continuous line of small clear stones in individual settings makes this tennis bracelet the piece for weddings, engagements and formal dinners. It sits flat on the wrist and moves easily, and it looks just as right stacked with a watch on an ordinary workday.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Length 16.5 cm + 3 cm extender</li><li>Stones 3 mm across</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-09T00:00:00.000Z",
    "availableForSale": false,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Tennis Bracelet – Gold & Silver Tennis Bracelet",
+    "description": "Tennis Bracelet: a classic line of clear stones in gold or silver tone for weddings and everyday stacking. Nickel-free. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -2468,7 +2468,7 @@
    ],
    "featuredImage": {
     "url": "/images/tennis-bracelet-gold-1.webp",
-    "altText": "Tennis Bracelet in gold",
+    "altText": "Tennis Bracelet gold tennis bracelet on white",
     "width": 1000,
     "height": 1000
    },
@@ -2476,25 +2476,25 @@
     "nodes": [
      {
       "url": "/images/tennis-bracelet-gold-1.webp",
-      "altText": "Tennis Bracelet in gold",
+      "altText": "Tennis Bracelet gold tennis bracelet on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/tennis-bracelet-gold-2.webp",
-      "altText": "Tennis Bracelet in gold, detail",
+      "altText": "Tennis Bracelet gold tennis bracelet, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/tennis-bracelet-silver-1.webp",
-      "altText": "Tennis Bracelet in silver",
+      "altText": "Tennis Bracelet silver-tone tennis bracelet on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/tennis-bracelet-silver-2.webp",
-      "altText": "Tennis Bracelet in silver, detail",
+      "altText": "Tennis Bracelet silver-tone tennis bracelet, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2518,7 +2518,7 @@
       ],
       "image": {
        "url": "/images/tennis-bracelet-gold-1.webp",
-       "altText": "Tennis Bracelet in gold",
+       "altText": "Tennis Bracelet gold tennis bracelet on white",
        "width": 1000,
        "height": 1000
       }
@@ -2539,7 +2539,7 @@
       ],
       "image": {
        "url": "/images/tennis-bracelet-silver-1.webp",
-       "altText": "Tennis Bracelet in silver",
+       "altText": "Tennis Bracelet silver-tone tennis bracelet on white",
        "width": 1000,
        "height": 1000
       }
@@ -2565,13 +2565,13 @@
     "bracelets",
     "core"
    ],
-   "description": " Cuff Bangle is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Cuff Bangle is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "The Cuff Bangle is a smooth, open rose gold band that slips on from the side of the wrist, with no clasp to fumble. Wear this cuff bangle alone for a clean look, or stack it alongside your favourite bangles during wedding season. DetailsRose-gold-plated stainless steel; 6-month plating warranty. Inner diameter 6 cm, width 4 mm. Open cuff, gently adjustable. Nickel-free and hypoallergenic. Water- and tarnish-resistant for daily wear.",
+   "descriptionHtml": "<p>The Cuff Bangle is a smooth, open rose gold band that slips on from the side of the wrist, with no clasp to fumble. Wear this cuff bangle alone for a clean look, or stack it alongside your favourite bangles during wedding season.</p><h2>Details</h2><ul><li>Rose-gold-plated stainless steel; 6-month plating warranty</li><li>Inner diameter 6 cm, width 4 mm</li><li>Open cuff, gently adjustable</li><li>Nickel-free and hypoallergenic</li><li>Water- and tarnish-resistant for daily wear</li></ul>",
    "createdAt": "2026-11-08T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Cuff Bangle – Rose Gold Cuff Bracelet",
+    "description": "Cuff Bangle: a smooth, open rose gold cuff bangle that slips on with no clasp. Nickel-free, water- and tarnish-resistant. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -2586,7 +2586,7 @@
    ],
    "featuredImage": {
     "url": "/images/cuff-bangle-rose-1.webp",
-    "altText": "Cuff Bangle in rose",
+    "altText": "Cuff Bangle rose gold cuff bangle on white",
     "width": 1000,
     "height": 1000
    },
@@ -2594,13 +2594,13 @@
     "nodes": [
      {
       "url": "/images/cuff-bangle-rose-1.webp",
-      "altText": "Cuff Bangle in rose",
+      "altText": "Cuff Bangle rose gold cuff bangle on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/cuff-bangle-rose-2.webp",
-      "altText": "Cuff Bangle in rose, detail",
+      "altText": "Cuff Bangle rose gold cuff bangle, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2624,7 +2624,7 @@
       ],
       "image": {
        "url": "/images/cuff-bangle-rose-1.webp",
-       "altText": "Cuff Bangle in rose",
+       "altText": "Cuff Bangle rose gold cuff bangle on white",
        "width": 1000,
        "height": 1000
       }
@@ -2650,13 +2650,13 @@
     "bracelets",
     "core"
    ],
-   "description": " Paperclip Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Paperclip Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Long, flat paperclip links are broken up by small shell pearls on this paperclip chain bracelet, mixing a modern chain with a softer detail. It is light enough for everyday wear and an easy upgrade for brunch, office days or a casual mehndi. DetailsStainless steel paperclip chain with shell pearl accents. Length 16.5 cm + 3 cm extender. Links 10 mm long, pearls 4 mm. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>Long, flat paperclip links are broken up by small shell pearls on this paperclip chain bracelet, mixing a modern chain with a softer detail. It is light enough for everyday wear and an easy upgrade for brunch, office days or a casual mehndi.</p><h2>Details</h2><ul><li>Stainless steel paperclip chain with shell pearl accents</li><li>Length 16.5 cm + 3 cm extender</li><li>Links 10 mm long, pearls 4 mm</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-07T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Paperclip Bracelet – Pearl Chain Bracelet",
+    "description": "Paperclip Bracelet: a modern paperclip chain bracelet with shell pearl accents, light and nickel-free for daily wear. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -2671,7 +2671,7 @@
    ],
    "featuredImage": {
     "url": "/images/paperclip-bracelet-pearl-1.webp",
-    "altText": "Paperclip Bracelet in pearl",
+    "altText": "Paperclip Bracelet shell pearl paperclip chain bracelet on white",
     "width": 1000,
     "height": 1000
    },
@@ -2679,13 +2679,13 @@
     "nodes": [
      {
       "url": "/images/paperclip-bracelet-pearl-1.webp",
-      "altText": "Paperclip Bracelet in pearl",
+      "altText": "Paperclip Bracelet shell pearl paperclip chain bracelet on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/paperclip-bracelet-pearl-2.webp",
-      "altText": "Paperclip Bracelet in pearl, detail",
+      "altText": "Paperclip Bracelet shell pearl paperclip chain bracelet, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2709,7 +2709,7 @@
       ],
       "image": {
        "url": "/images/paperclip-bracelet-pearl-1.webp",
-       "altText": "Paperclip Bracelet in pearl",
+       "altText": "Paperclip Bracelet shell pearl paperclip chain bracelet on white",
        "width": 1000,
        "height": 1000
       }
@@ -2735,13 +2735,13 @@
     "bracelets",
     "core"
    ],
-   "description": " Charm Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Charm Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Small heart, star and moon charms hang from a fine cable chain on this charm bracelet, giving it a playful movement as you go. It makes an easy birthday or Eid gift for a sister or best friend, and it arrives in a gift box ready to give. DetailsAvailable in 18k gold-plated or silver-tone stainless steel. Length 16.5 cm + 3 cm extender. Three charms, 6–8 mm each. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>Small heart, star and moon charms hang from a fine cable chain on this charm bracelet, giving it a playful movement as you go. It makes an easy birthday or Eid gift for a sister or best friend, and it arrives in a gift box ready to give.</p><h2>Details</h2><ul><li>Available in 18k gold-plated or silver-tone stainless steel</li><li>Length 16.5 cm + 3 cm extender</li><li>Three charms, 6–8 mm each</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-06T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Charm Bracelet – Heart, Star & Moon Charms",
+    "description": "Charm Bracelet: a dainty bracelet with heart, star and moon charms in gold or silver tone. Nickel-free and gift-boxed. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -2760,7 +2760,7 @@
    ],
    "featuredImage": {
     "url": "/images/charm-bracelet-gold-1.webp",
-    "altText": "Charm Bracelet in gold",
+    "altText": "Charm Bracelet gold charm bracelet on white",
     "width": 1000,
     "height": 1000
    },
@@ -2768,25 +2768,25 @@
     "nodes": [
      {
       "url": "/images/charm-bracelet-gold-1.webp",
-      "altText": "Charm Bracelet in gold",
+      "altText": "Charm Bracelet gold charm bracelet on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/charm-bracelet-gold-2.webp",
-      "altText": "Charm Bracelet in gold, detail",
+      "altText": "Charm Bracelet gold charm bracelet, styled detail",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/charm-bracelet-silver-1.webp",
-      "altText": "Charm Bracelet in silver",
+      "altText": "Charm Bracelet silver-tone charm bracelet on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/charm-bracelet-silver-2.webp",
-      "altText": "Charm Bracelet in silver, detail",
+      "altText": "Charm Bracelet silver-tone charm bracelet, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2812,7 +2812,7 @@
       ],
       "image": {
        "url": "/images/charm-bracelet-gold-1.webp",
-       "altText": "Charm Bracelet in gold",
+       "altText": "Charm Bracelet gold charm bracelet on white",
        "width": 1000,
        "height": 1000
       }
@@ -2835,7 +2835,7 @@
       ],
       "image": {
        "url": "/images/charm-bracelet-silver-1.webp",
-       "altText": "Charm Bracelet in silver",
+       "altText": "Charm Bracelet silver-tone charm bracelet on white",
        "width": 1000,
        "height": 1000
       }
@@ -2861,13 +2861,13 @@
     "bracelets",
     "core"
    ],
-   "description": " Bead Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Bead Bracelet is a placeholder bracelet for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Polished silver-tone beads spaced evenly along a fine chain give the Bead Bracelet a clean, minimal shine. This beaded bracelet is slim enough to wear every day and stacks neatly with a watch, a cuff or the Tennis Bracelet whenever you want a little more on the wrist. DetailsSilver-tone stainless steel. Length 16.5 cm + 3 cm extender. 3 mm polished beads spaced along the chain. Lobster clasp. Nickel-free and hypoallergenic.",
+   "descriptionHtml": "<p>Polished silver-tone beads spaced evenly along a fine chain give the Bead Bracelet a clean, minimal shine. This beaded bracelet is slim enough to wear every day and stacks neatly with a watch, a cuff or the Tennis Bracelet whenever you want a little more on the wrist.</p><h2>Details</h2><ul><li>Silver-tone stainless steel</li><li>Length 16.5 cm + 3 cm extender</li><li>3 mm polished beads spaced along the chain</li><li>Lobster clasp</li><li>Nickel-free and hypoallergenic</li></ul>",
    "createdAt": "2026-11-05T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Bead Bracelet – Silver Beaded Bracelet",
+    "description": "Bead Bracelet: a slim silver-tone beaded bracelet that stacks with watches and cuffs. Nickel-free and tarnish-resistant. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -2882,7 +2882,7 @@
    ],
    "featuredImage": {
     "url": "/images/bead-bracelet-silver-1.webp",
-    "altText": "Bead Bracelet in silver",
+    "altText": "Bead Bracelet silver-tone beaded bracelet on white",
     "width": 1000,
     "height": 1000
    },
@@ -2890,13 +2890,13 @@
     "nodes": [
      {
       "url": "/images/bead-bracelet-silver-1.webp",
-      "altText": "Bead Bracelet in silver",
+      "altText": "Bead Bracelet silver-tone beaded bracelet on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/bead-bracelet-silver-2.webp",
-      "altText": "Bead Bracelet in silver, detail",
+      "altText": "Bead Bracelet silver-tone beaded bracelet, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -2920,7 +2920,7 @@
       ],
       "image": {
        "url": "/images/bead-bracelet-silver-1.webp",
-       "altText": "Bead Bracelet in silver",
+       "altText": "Bead Bracelet silver-tone beaded bracelet on white",
        "width": 1000,
        "height": 1000
       }
@@ -2946,13 +2946,13 @@
     "sets",
     "core"
    ],
-   "description": " Bridal Set is a placeholder set for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Bridal Set is a placeholder set for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "Made for brides who prefer light, modern pieces to heavy traditional sets, this bridal jewellery set pairs a fine gold necklace with matching earrings. Wear it for the nikkah, a walima or as bridesmaid jewellery, and keep wearing it long after the wedding. Details18k gold-plated stainless steel; 6-month plating warranty. Necklace 40 cm + 5 cm extender; earrings 30 mm drop. Lobster clasp and butterfly backs. Nickel-free and hypoallergenic. Arrives in a gift box.",
+   "descriptionHtml": "<p>Made for brides who prefer light, modern pieces to heavy traditional sets, this bridal jewellery set pairs a fine gold necklace with matching earrings. Wear it for the nikkah, a walima or as bridesmaid jewellery, and keep wearing it long after the wedding.</p><h2>Details</h2><ul><li>18k gold-plated stainless steel; 6-month plating warranty</li><li>Necklace 40 cm + 5 cm extender; earrings 30 mm drop</li><li>Lobster clasp and butterfly backs</li><li>Nickel-free and hypoallergenic</li><li>Arrives in a gift box</li></ul>",
    "createdAt": "2026-11-04T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Bridal Set – Gold Bridal Jewellery Set",
+    "description": "Bridal Set: a light, modern gold bridal jewellery set with necklace and matching earrings for the nikkah or walima. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -2967,7 +2967,7 @@
    ],
    "featuredImage": {
     "url": "/images/bridal-set-gold-1.webp",
-    "altText": "Bridal Set in gold",
+    "altText": "Bridal Set gold bridal jewellery set on white",
     "width": 1000,
     "height": 1000
    },
@@ -2975,13 +2975,13 @@
     "nodes": [
      {
       "url": "/images/bridal-set-gold-1.webp",
-      "altText": "Bridal Set in gold",
+      "altText": "Bridal Set gold bridal jewellery set on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/bridal-set-gold-2.webp",
-      "altText": "Bridal Set in gold, detail",
+      "altText": "Bridal Set gold bridal jewellery set, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -3005,7 +3005,7 @@
       ],
       "image": {
        "url": "/images/bridal-set-gold-1.webp",
-       "altText": "Bridal Set in gold",
+       "altText": "Bridal Set gold bridal jewellery set on white",
        "width": 1000,
        "height": 1000
       }
@@ -3031,13 +3031,13 @@
     "sets",
     "core"
    ],
-   "description": " Everyday Set is a placeholder set for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Everyday Set is a placeholder set for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "The Everyday Set takes the guesswork out of getting dressed: a fine gold chain with a small pendant and a pair of matching huggie hoops. This gold jewellery set is made for daily wear, from office to evening, and makes a ready-made gift for graduations or new jobs. Details18k gold-plated stainless steel; 6-month plating warranty. Necklace 40 cm + 5 cm extender; hoops 12 mm. Lobster clasp and hinged click closure. Nickel-free and hypoallergenic. Arrives in a gift box.",
+   "descriptionHtml": "<p>The Everyday Set takes the guesswork out of getting dressed: a fine gold chain with a small pendant and a pair of matching huggie hoops. This gold jewellery set is made for daily wear, from office to evening, and makes a ready-made gift for graduations or new jobs.</p><h2>Details</h2><ul><li>18k gold-plated stainless steel; 6-month plating warranty</li><li>Necklace 40 cm + 5 cm extender; hoops 12 mm</li><li>Lobster clasp and hinged click closure</li><li>Nickel-free and hypoallergenic</li><li>Arrives in a gift box</li></ul>",
    "createdAt": "2026-11-03T00:00:00.000Z",
    "availableForSale": true,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Everyday Set – Gold Necklace & Earring Set",
+    "description": "Everyday Set: a gold necklace and huggie earring set for daily wear, 18k gold-plated and nickel-free. A ready-made gift. Free delivery on prepaid orders."
    },
    "options": [
     {
@@ -3052,7 +3052,7 @@
    ],
    "featuredImage": {
     "url": "/images/everyday-set-gold-1.webp",
-    "altText": "Everyday Set in gold",
+    "altText": "Everyday Set gold jewellery set on white",
     "width": 1000,
     "height": 1000
    },
@@ -3060,13 +3060,13 @@
     "nodes": [
      {
       "url": "/images/everyday-set-gold-1.webp",
-      "altText": "Everyday Set in gold",
+      "altText": "Everyday Set gold jewellery set on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/everyday-set-gold-2.webp",
-      "altText": "Everyday Set in gold, detail",
+      "altText": "Everyday Set gold jewellery set, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -3090,7 +3090,7 @@
       ],
       "image": {
        "url": "/images/everyday-set-gold-1.webp",
-       "altText": "Everyday Set in gold",
+       "altText": "Everyday Set gold jewellery set on white",
        "width": 1000,
        "height": 1000
       }
@@ -3116,13 +3116,13 @@
     "sets",
     "core"
    ],
-   "description": " Pearl Gift Set is a placeholder set for the Stage 1 preview catalogue.  Details   Placeholder material  Placeholder dimensions  ",
-   "descriptionHtml": "<p>Pearl Gift Set is a placeholder set for the Stage 1 preview catalogue.</p><h3>Details</h3><ul><li>Placeholder material</li><li>Placeholder dimensions</li></ul>",
+   "description": "A shell pearl pendant on a gold chain and a pair of matching pearl studs, presented together, make this pearl jewellery gift set an easy choice for birthdays, Mother’s Day or Eid. The soft pairing of pearl and gold suits both formal and everyday outfits. Details18k gold-plated stainless steel with shell pearls; 6-month plating warranty. Necklace 40 cm + 5 cm extender; 8 mm pearl pendant, 6 mm studs. Lobster clasp and butterfly backs. Nickel-free and hypoallergenic. Arrives in a gift box.",
+   "descriptionHtml": "<p>A shell pearl pendant on a gold chain and a pair of matching pearl studs, presented together, make this pearl jewellery gift set an easy choice for birthdays, Mother’s Day or Eid. The soft pairing of pearl and gold suits both formal and everyday outfits.</p><h2>Details</h2><ul><li>18k gold-plated stainless steel with shell pearls; 6-month plating warranty</li><li>Necklace 40 cm + 5 cm extender; 8 mm pearl pendant, 6 mm studs</li><li>Lobster clasp and butterfly backs</li><li>Nickel-free and hypoallergenic</li><li>Arrives in a gift box</li></ul>",
    "createdAt": "2026-11-02T00:00:00.000Z",
    "availableForSale": false,
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Pearl Gift Set – Pearl Necklace & Earrings",
+    "description": "Pearl Gift Set: a shell pearl pendant and matching studs in 18k gold-plated steel, gift-boxed for birthdays and Eid. Cash on delivery across Pakistan."
    },
    "options": [
     {
@@ -3137,7 +3137,7 @@
    ],
    "featuredImage": {
     "url": "/images/pearl-gift-set-gold-1.webp",
-    "altText": "Pearl Gift Set in gold",
+    "altText": "Pearl Gift Set gold pearl jewellery gift set on white",
     "width": 1000,
     "height": 1000
    },
@@ -3145,13 +3145,13 @@
     "nodes": [
      {
       "url": "/images/pearl-gift-set-gold-1.webp",
-      "altText": "Pearl Gift Set in gold",
+      "altText": "Pearl Gift Set gold pearl jewellery gift set on white",
       "width": 1000,
       "height": 1000
      },
      {
       "url": "/images/pearl-gift-set-gold-2.webp",
-      "altText": "Pearl Gift Set in gold, detail",
+      "altText": "Pearl Gift Set gold pearl jewellery gift set, styled detail",
       "width": 1000,
       "height": 1000
      }
@@ -3177,7 +3177,7 @@
       ],
       "image": {
        "url": "/images/pearl-gift-set-gold-1.webp",
-       "altText": "Pearl Gift Set in gold",
+       "altText": "Pearl Gift Set gold pearl jewellery gift set on white",
        "width": 1000,
        "height": 1000
       }
@@ -3199,11 +3199,11 @@
    "id": "gid://shopify/Collection/600008",
    "handle": "earrings",
    "title": "Earrings",
-   "description": "",
-   "descriptionHtml": "",
+   "description": "Earrings for every day and every occasion, from small studs and huggies to everyday hoops and pearl drops. Shop earrings online in Pakistan in 18k gold-plated, silver-tone and rose-gold-plated stainless steel, all nickel-free and hypoallergenic for most sensitive ears. Every order ships in a gift box, with cash on delivery available nationwide.",
+   "descriptionHtml": "<p>Earrings for every day and every occasion, from small studs and huggies to everyday hoops and pearl drops. Shop earrings online in Pakistan in 18k gold-plated, silver-tone and rose-gold-plated stainless steel, all nickel-free and hypoallergenic for most sensitive ears.</p><p>Every order ships in a gift box, with cash on delivery available nationwide.</p>",
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Earrings Online in Pakistan – Studs, Hoops & Huggies",
+    "description": "Shop earrings online in Pakistan: gold hoops, huggies, studs and pearl drops in nickel-free stainless steel. Cash on delivery across Pakistan."
    },
    "image": null,
    "productHandles": [
@@ -3221,11 +3221,11 @@
    "id": "gid://shopify/Collection/600009",
    "handle": "necklaces",
    "title": "Necklaces",
-   "description": "",
-   "descriptionHtml": "",
+   "description": "Fine chains, pendants and pearls designed to layer or wear alone. Our gold-plated necklaces, silver-tone chains and shell pearl chokers come with an extender, so one piece works with a crew neck, an open collar or a festive neckline. Nickel-free, water- and tarnish-resistant for daily wear, and delivered across Pakistan in a gift box.",
+   "descriptionHtml": "<p>Fine chains, pendants and pearls designed to layer or wear alone. Our gold-plated necklaces, silver-tone chains and shell pearl chokers come with an extender, so one piece works with a crew neck, an open collar or a festive neckline.</p><p>Nickel-free, water- and tarnish-resistant for daily wear, and delivered across Pakistan in a gift box.</p>",
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Gold-Plated Necklaces, Pendants & Pearl Chokers",
+    "description": "Gold-plated necklaces, pendants, layered chains and pearl chokers, nickel-free and made for daily wear. Free delivery on prepaid orders in Pakistan."
    },
    "image": null,
    "productHandles": [
@@ -3241,11 +3241,11 @@
    "id": "gid://shopify/Collection/600005",
    "handle": "rings",
    "title": "Rings",
-   "description": "",
-   "descriptionHtml": "",
+   "description": "Stackable bands, signet rings and sculptural domes: rings for women who wear their jewellery every day. Choose 18k gold-plated or silver-tone stainless steel, or a shell pearl, all nickel-free and hypoallergenic. Every style comes in US sizes 6, 7 and 8. Not sure of your size? Measure a ring you already own: the inner diameters are 16.5, 17.3 and 18.1 mm.",
+   "descriptionHtml": "<p>Stackable bands, signet rings and sculptural domes: rings for women who wear their jewellery every day. Choose 18k gold-plated or silver-tone stainless steel, or a shell pearl, all nickel-free and hypoallergenic.</p><p>Every style comes in US sizes 6, 7 and 8. Not sure of your size? Measure a ring you already own: the inner diameters are 16.5, 17.3 and 18.1 mm.</p>",
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Rings for Women – Stackable, Signet & Pearl Rings",
+    "description": "Rings for women: stackable bands, signet, halo and pearl rings in nickel-free stainless steel, US sizes 6, 7 and 8. Cash on delivery across Pakistan."
    },
    "image": null,
    "productHandles": [
@@ -3261,11 +3261,11 @@
    "id": "gid://shopify/Collection/600009",
    "handle": "bracelets",
    "title": "Bracelets",
-   "description": "",
-   "descriptionHtml": "",
+   "description": "Tennis bracelets for weddings, cuffs for stacking and fine chains for every day. Each bracelet is nickel-free and hypoallergenic, finished in gold, silver or rose gold tones, and chain styles come with a 3 cm extender for an easy fit. Shop bracelets online in Pakistan, gift-boxed, with free delivery on prepaid orders.",
+   "descriptionHtml": "<p>Tennis bracelets for weddings, cuffs for stacking and fine chains for every day. Each bracelet is nickel-free and hypoallergenic, finished in gold, silver or rose gold tones, and chain styles come with a 3 cm extender for an easy fit.</p><p>Shop bracelets online in Pakistan, gift-boxed, with free delivery on prepaid orders.</p>",
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Bracelets for Women – Tennis, Cuff & Charm Styles",
+    "description": "Shop bracelets online in Pakistan: tennis bracelets, cuff bangles, charm and chain bracelets, nickel-free for daily wear. Free delivery on prepaid orders."
    },
    "image": null,
    "productHandles": [
@@ -3280,11 +3280,11 @@
    "id": "gid://shopify/Collection/600004",
    "handle": "sets",
    "title": "Sets",
-   "description": "",
-   "descriptionHtml": "",
+   "description": "Matching jewellery sets that take the guesswork out of pairing: a necklace and earrings designed together and presented in a gift box. Choose a light bridal jewellery set for the nikkah or walima, an everyday set for work, or pearls for a thoughtful present. All sets are 18k gold-plated stainless steel, nickel-free and covered by our 6-month plating warranty.",
+   "descriptionHtml": "<p>Matching jewellery sets that take the guesswork out of pairing: a necklace and earrings designed together and presented in a gift box. Choose a light bridal jewellery set for the nikkah or walima, an everyday set for work, or pearls for a thoughtful present.</p><p>All sets are 18k gold-plated stainless steel, nickel-free and covered by our 6-month plating warranty.</p>",
    "seo": {
-    "title": null,
-    "description": null
+    "title": "Jewellery Sets – Bridal, Everyday & Pearl Gift Sets",
+    "description": "Matching jewellery sets: bridal, everyday and pearl gift sets in 18k gold-plated steel, gift-boxed and nickel-free. Cash on delivery across Pakistan."
    },
    "image": null,
    "productHandles": [
@@ -3297,11 +3297,11 @@
    "id": "gid://shopify/Collection/600900",
    "handle": "new-arrivals",
    "title": "New Arrivals",
-   "description": "",
-   "descriptionHtml": "",
+   "description": "The latest pieces to join the collection, from new hoops and studs to fresh pendants and a classic pearl choker. Browse new jewellery arrivals in 18k gold-plated, silver-tone and rose gold finishes, chosen for everyday wear and easy gifting. Every order ships in a gift box, with cash on delivery across Pakistan.",
+   "descriptionHtml": "<p>The latest pieces to join the collection, from new hoops and studs to fresh pendants and a classic pearl choker. Browse new jewellery arrivals in 18k gold-plated, silver-tone and rose gold finishes, chosen for everyday wear and easy gifting.</p><p>Every order ships in a gift box, with cash on delivery across Pakistan.</p>",
    "seo": {
-    "title": null,
-    "description": null
+    "title": "New Arrivals – New Jewellery Online in Pakistan",
+    "description": "New jewellery arrivals: the latest hoops, studs, pendants and pearl necklaces in gold-plated and silver-tone steel. Cash on delivery across Pakistan."
    },
    "image": null,
    "productHandles": [

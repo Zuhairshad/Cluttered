@@ -19,6 +19,7 @@
     </title>
     {%- if page_description -%}<meta name="description" content="{{ page_description | escape }}">{%- endif -%}
     {% render 'meta-tags' %}
+    {% render 'structured-data' %}
     {% render 'theme-styles' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>

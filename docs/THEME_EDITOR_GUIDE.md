@@ -50,3 +50,10 @@ Create a page in **Online Store → Pages**, then choose its template:
 
 ## Menus to create in Navigation
 `main-menu` (with nested mega-menu columns), `footer-shop` (footer link columns), `customer-care`, and the category bar menu. All menus are jewellery-only by default.
+
+## SEO-related settings
+- **FAQ section**: "Topic heading" blocks group questions (H2); "Add FAQ structured data" outputs FAQPage markup (keep it on one FAQ page only).
+- **Collection page → Collection description**: Hidden / Under the title / Below the products (default; page 1 only).
+- **Rich text → Narrow text column**: readable column for SEO copy (used above the home footer).
+- **Product page tabs**: a product's own metafield (e.g. `custom.care`) replaces the shared tab text for that product.
+- Page titles and meta descriptions are entered in Shopify admin; see `docs/SEO_CONTENT.md`.

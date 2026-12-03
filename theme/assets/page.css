@@ -120,3 +120,27 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
 .page-404__text { margin: 10px 0; font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); }
 .page-404__link { font-size: 12px; line-height: 16px; font-weight: 300; letter-spacing: 0.05em; color: var(--color-text-shell); text-decoration: underline; text-underline-offset: 3px; }
 .product-grid-section .card__info { padding-inline: 0; }
+
+/* FAQ intro and topic headings (our addition, not on the reference). */
+.faq__intro { max-width: 640px; margin: -12px 0 36px; font-size: 14px; line-height: 1.7; }
+.faq__intro p { margin-bottom: 10px; }
+.faq__group {
+  margin: 44px 0 10px; padding-top: 22px; border-top: 1px solid var(--color-border-soft); font-family: var(--font-body); font-size: 11px; font-weight: 400;
+  line-height: 1.4; letter-spacing: 0.28em; text-transform: uppercase; color: var(--color-text-muted);
+}
+.faq__intro + .faq__group, .faq__title + .faq__group { margin-top: 0; }
+.faq .rte a { text-decoration: underline; text-underline-offset: 3px; }
+
+/* Narrow rich text (e.g. SEO copy above the home footer): readable measure, quiet colour. */
+.content-section--narrow { max-width: 760px; padding-bottom: 8px; }
+.content-section--narrow .rte { font-size: 13px; line-height: 1.75; color: var(--color-text-muted); }
+.content-section--narrow .rte a { color: var(--color-text-shell); }
+
+/* Long-form articles: readable measure (~70 characters) and simple table styling (our addition; the reference body is full width). */
+.article__body .rte { max-width: 720px; margin-inline: auto; font-size: 13px; line-height: 1.75; }
+@media (min-width: 769px) { .article__body .rte { font-size: 14px; } }
+.article__body .rte table { width: 100%; border-collapse: collapse; margin-bottom: 25px; }
+.article__body .rte th, .article__body .rte td { padding: 10px 12px; border-bottom: 1px solid var(--color-border-soft); text-align: left; }
+.article__body .rte th { font-weight: 500; }
+.article__body .rte li + li { margin-top: 6px; }
+.article__body .rte a { text-decoration: underline; text-underline-offset: 3px; }

@@ -4,73 +4,238 @@
       "type": "faq",
       "settings": {
         "heading": "Frequently asked questions",
-        "heading_level": "h1"
+        "heading_level": "h1",
+        "enable_schema": true,
+        "intro": "<p>Answers to the questions we hear most about delivery across Pakistan, cash on delivery, returns and exchanges, ring sizes and caring for gold-plated jewellery. Can't find what you're looking for? <a href=\"/pages/contact\">Contact us</a> and we'll reply within one working day.</p>"
       },
       "blocks": {
+        "group-1": {
+          "type": "group",
+          "settings": {
+            "title": "Orders and delivery"
+          }
+        },
         "q1": {
           "type": "question",
           "settings": {
-            "question": "Where do you deliver?",
-            "answer": "<p>Placeholder answer: list the regions you ship to and typical delivery times.</p>"
+            "question": "Do you deliver across Pakistan?",
+            "answer": "<p>Yes. We deliver to every city and town in Pakistan through our courier partners, including Karachi, Lahore, Islamabad, Rawalpindi, Faisalabad, Multan, Peshawar and Quetta. See <a href=\"/pages/shipping\">Delivery &amp; returns</a> for full details.</p>"
           }
         },
         "q2": {
           "type": "question",
           "settings": {
-            "question": "Which payment methods do you accept?",
-            "answer": "<p>Placeholder answer: describe your card, wallet and cash-on-delivery options.</p>"
+            "question": "How long does delivery take?",
+            "answer": "<p>Orders are dispatched within 1–2 working days. Delivery then takes 2–4 working days in major cities (Karachi, Lahore, Islamabad and Rawalpindi) and 4–7 working days elsewhere in Pakistan. Public holidays and Eid can add a day or two.</p>"
           }
         },
         "q3": {
           "type": "question",
           "settings": {
-            "question": "Can I change or cancel my order?",
-            "answer": "<p>Placeholder answer: explain how and until when orders can be changed.</p>"
+            "question": "How much does shipping cost?",
+            "answer": "<p>Shipping is free on all prepaid orders (card or bank transfer). Cash on delivery orders have a flat delivery charge of PKR 250, shown at checkout before you place your order.</p>"
           }
         },
         "q4": {
           "type": "question",
           "settings": {
-            "question": "What is your returns policy?",
-            "answer": "<p>Placeholder answer: summarise your returns and exchange terms.</p>"
+            "question": "Can I track my order?",
+            "answer": "<p>Yes. As soon as your order is dispatched we send you a tracking number by SMS and email, so you can follow your parcel on the courier's website until it reaches your door.</p>"
           }
         },
         "q5": {
           "type": "question",
           "settings": {
-            "question": "How should I store my jewellery?",
-            "answer": "<p>Placeholder answer: share storage and cleaning tips for each finish.</p>"
+            "question": "Can I change or cancel my order?",
+            "answer": "<p>You can change your address, swap a size or cancel your order any time before it is dispatched. <a href=\"/pages/contact\">Contact us</a> with your order number as soon as possible. Once an order has shipped, you can return or exchange it under our returns policy.</p>"
+          }
+        },
+        "group-2": {
+          "type": "group",
+          "settings": {
+            "title": "Payment"
           }
         },
         "q6": {
           "type": "question",
           "settings": {
+            "question": "Which payment methods do you accept?",
+            "answer": "<p>We accept cash on delivery, debit and credit cards, and bank transfer. Card payments are processed securely at checkout; we never see or store your card details.</p>"
+          }
+        },
+        "q7": {
+          "type": "question",
+          "settings": {
+            "question": "Is cash on delivery available everywhere in Pakistan?",
+            "answer": "<p>Yes, cash on delivery (COD) is available on every order, anywhere we deliver in Pakistan. Please keep the exact amount ready for the courier. A PKR 250 delivery charge applies to COD orders; prepaid orders ship free.</p>"
+          }
+        },
+        "group-3": {
+          "type": "group",
+          "settings": {
+            "title": "Returns and exchanges"
+          }
+        },
+        "q8": {
+          "type": "question",
+          "settings": {
+            "question": "What is your return and exchange policy?",
+            "answer": "<p>You can return or exchange any piece within 7 days of delivery, as long as it is unworn and in its original packaging. For hygiene reasons, earrings can be exchanged but not refunded unless they arrive faulty. Read the full <a href=\"/pages/shipping\">returns policy</a>.</p>"
+          }
+        },
+        "q9": {
+          "type": "question",
+          "settings": {
+            "question": "How do I return or exchange an item?",
+            "answer": "<p><a href=\"/pages/contact\">Contact us</a> within 7 days of delivery with your order number and the piece you'd like to return or exchange. We'll reply within one working day with the return address and next steps.</p>"
+          }
+        },
+        "q10": {
+          "type": "question",
+          "settings": {
+            "question": "What if my order arrives damaged or incorrect?",
+            "answer": "<p>We're sorry if that happens. Message us within 48 hours of delivery with your order number and a photo, and we'll send a replacement or a full refund at no cost to you.</p>"
+          }
+        },
+        "q11": {
+          "type": "question",
+          "settings": {
+            "question": "How long do refunds take?",
+            "answer": "<p>Refunds are processed within 5–7 working days of us receiving your return. Card payments are refunded to the original card; cash on delivery and bank transfer orders are refunded by bank transfer.</p>"
+          }
+        },
+        "group-4": {
+          "type": "group",
+          "settings": {
+            "title": "Materials and care"
+          }
+        },
+        "q12": {
+          "type": "question",
+          "settings": {
+            "question": "What is your jewellery made of?",
+            "answer": "<p>Our gold pieces are 18k gold-plated stainless steel, our silver-tone pieces are stainless steel, and our rose pieces are rose-gold-plated stainless steel. Pearl designs use shell pearls. Each product page lists the exact materials and measurements.</p>"
+          }
+        },
+        "q13": {
+          "type": "question",
+          "settings": {
+            "question": "Is your jewellery hypoallergenic and nickel-free?",
+            "answer": "<p>Yes. All of our jewellery is nickel-free and hypoallergenic, so it suits most sensitive skin and pierced ears. If you have a known metal allergy, check the materials on the product page or <a href=\"/pages/contact\">ask us</a> before ordering.</p>"
+          }
+        },
+        "q14": {
+          "type": "question",
+          "settings": {
+            "question": "Will gold-plated jewellery tarnish or fade?",
+            "answer": "<p>Stainless steel is naturally tarnish-resistant, and our 18k plating is made for daily wear. Like all plated jewellery, it lasts longest if you keep it away from perfume, lotions, chlorine and sweat. With simple care, your pieces keep their colour for a long time.</p>"
+          }
+        },
+        "q15": {
+          "type": "question",
+          "settings": {
+            "question": "Can I wear my jewellery in the shower or while swimming?",
+            "answer": "<p>Our pieces are water-resistant, so a splash of water or rain won't harm them. To keep the plating bright, we recommend taking them off before swimming, showering, the gym or applying perfume.</p>"
+          }
+        },
+        "q16": {
+          "type": "question",
+          "settings": {
+            "question": "How do I clean and store my jewellery?",
+            "answer": "<p>Wipe each piece gently with a soft, dry cloth after wearing. Store pieces separately in the pouch or box they came in, so they don't scratch or tangle. Avoid jewellery cleaners and abrasive cloths on plated pieces. Read our full <a href=\"/blogs/news/how-to-care-for-gold-plated-jewellery\">guide to caring for gold-plated jewellery</a>.</p>"
+          }
+        },
+        "q17": {
+          "type": "question",
+          "settings": {
+            "question": "Do you offer a warranty?",
+            "answer": "<p>Yes. Every piece comes with a 6-month warranty against plating defects. If your jewellery shows a plating fault within 6 months of delivery, <a href=\"/pages/contact\">contact us</a> with your order number and a photo, and we'll repair or replace it.</p>"
+          }
+        },
+        "group-5": {
+          "type": "group",
+          "settings": {
+            "title": "Sizing"
+          }
+        },
+        "q18": {
+          "type": "question",
+          "settings": {
+            "question": "How do I find my ring size?",
+            "answer": "<p>Our rings come in US sizes 6, 7 and 8, with inner diameters of 16.5 mm, 17.3 mm and 18.1 mm. Measure the inside of a ring that fits you well and choose the closest size. If you're between sizes, size up. Our <a href=\"/blogs/news/how-to-find-your-ring-size-at-home\">ring size guide</a> explains how to measure at home.</p>"
+          }
+        },
+        "q19": {
+          "type": "question",
+          "settings": {
+            "question": "Are your necklaces and bracelets adjustable?",
+            "answer": "<p>Most of our necklaces and bracelets come with an extender chain, so you can adjust the length. The exact length and extender size are listed under Details on each product page.</p>"
+          }
+        },
+        "group-6": {
+          "type": "group",
+          "settings": {
+            "title": "Gifts"
+          }
+        },
+        "q20": {
+          "type": "question",
+          "settings": {
             "question": "Do you offer gift wrapping?",
-            "answer": "<p>Placeholder answer: describe gift wrapping and gift messages.</p>"
+            "answer": "<p>Every order ships in our signature gift box at no extra cost. You can add a free gift note at checkout, and we'll include it in the parcel. We never put prices or invoices inside gift orders.</p>"
+          }
+        },
+        "q21": {
+          "type": "question",
+          "settings": {
+            "question": "Can I send jewellery as a gift to someone else?",
+            "answer": "<p>Of course. Enter the recipient's name and address at checkout and add your message as a gift note. For cash on delivery gifts, let the recipient know that payment will be collected on delivery, or choose a prepaid method instead.</p>"
           }
         }
       },
       "block_order": [
+        "group-1",
         "q1",
         "q2",
         "q3",
         "q4",
         "q5",
-        "q6"
+        "group-2",
+        "q6",
+        "q7",
+        "group-3",
+        "q8",
+        "q9",
+        "q10",
+        "q11",
+        "group-4",
+        "q12",
+        "q13",
+        "q14",
+        "q15",
+        "q16",
+        "q17",
+        "group-5",
+        "q18",
+        "q19",
+        "group-6",
+        "q20",
+        "q21"
       ]
     },
-    "policy": {
+    "help": {
       "type": "rich-text",
       "settings": {
-        "heading": "Privacy",
+        "heading": "Still have a question?",
         "heading_level": "h2",
         "alignment": "left",
-        "text": "<p>Placeholder policy text. Replace it with your own privacy policy summary or link to the full policy page.</p>"
+        "underline_links": true,
+        "text": "<p>Our team replies within one working day, Monday to Saturday. <a href=\"/pages/contact\">Send us a message</a> or read our <a href=\"/pages/shipping\">delivery and returns policy</a>.</p>"
       }
     }
   },
   "order": [
     "faq",
-    "policy"
+    "help"
   ]
 }

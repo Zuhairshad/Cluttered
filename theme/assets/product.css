@@ -197,3 +197,6 @@ body.has-sticky-atc { padding-bottom: 70px; }
   .pdp-recs__grid { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 39vw; gap: 0; }
   .pdp-recs__item { padding-left: 16px; scroll-snap-align: start; }
 }
+/* Description sub-headings are H2 (correct outline under the product H1) but keep the H3 size. */
+.pdp__description.rte h2 { font-size: 13.64px; }
+@media (min-width: 769px) { .pdp__description.rte h2 { font-size: 14.3px; } }

@@ -3,22 +3,22 @@
   "metafields": {
     "stacking-band": {
       "custom": {
-        "care": "<p>Placeholder: care instructions for this piece (stacking-band).</p>"
+        "care": "<p>This band is water- and tarnish-resistant for daily wear, but take it off before swimming, the gym or applying perfume and hand cream. Wipe it with a soft, dry cloth after wearing to keep the plating bright. Store it on its own in the pouch or gift box so it doesn’t rub against other rings.</p>"
       }
     },
     "signet-ring": {
       "custom": {
-        "care": "<p>Placeholder: care instructions for this piece (signet-ring).</p>"
+        "care": "<p>Remove your signet ring before swimming, workouts or spraying perfume, as chemicals and friction wear plating down faster. After wearing, wipe the face and band with a soft cloth to lift oils and moisture. Keep it separately in its pouch or box to avoid scratches on the polished face.</p>"
       }
     },
     "halo-hoops": {
       "custom": {
-        "care": "<p>Placeholder: care instructions for this piece (halo-hoops).</p>"
+        "care": "<p>Put your hoops on after perfume, hairspray and lotion, and take them off for swimming and the gym. Wipe them gently with a soft, dry cloth and close the hinge before storing. Keep each pair separately in the pouch or gift box so the tubes stay free of scratches.</p>"
       }
     },
     "coin-pendant": {
       "custom": {
-        "care": "<p>Placeholder: care instructions for this piece (coin-pendant).</p>"
+        "care": "<p>The rose gold plating stays brightest when it is kept away from perfume, pools and gym sweat, so put the necklace on last and take it off first. Wipe the coin and chain with a soft cloth after wearing. Fasten the clasp and store it flat on its own in the pouch or box to prevent tangles.</p>"
       }
     }
   },

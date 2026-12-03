@@ -7,7 +7,7 @@
   <header class="collection__header">
     {% render 'breadcrumb' %}
     <h1 class="collection__title title-caps">{{ collection.title | escape }}</h1>
-    {%- if section.settings.show_description and collection.description != blank -%}
+    {%- if section.settings.description_position == 'top' and collection.description != blank -%}
       <div class="collection__description rte">{{ collection.description }}</div>
     {%- endif -%}
   </header>
@@ -23,6 +23,10 @@
       show_sort: section.settings.show_sort
     %}
   {%- endpaginate -%}
+  {%- comment -%} Below the grid keeps the reference layout while giving search engines the collection copy; first page only (no duplicate text on page 2+). {%- endcomment -%}
+  {%- if section.settings.description_position == 'bottom' and collection.description != blank and current_page == 1 -%}
+    <div class="collection__description collection__description--bottom rte">{{ collection.description }}</div>
+  {%- endif -%}
 </div>
 
 <script src="{{ 'facets.js' | asset_url }}" defer></script>
@@ -33,7 +37,8 @@
   "class": "section section--collection",
   "settings": [
     { "type": "range", "id": "products_per_page", "label": "t:sections.main_collection.settings.products_per_page", "min": 8, "max": 48, "step": 4, "default": 48 },
-    { "type": "checkbox", "id": "show_description", "label": "t:sections.main_collection.settings.show_description", "default": false },
+    { "type": "select", "id": "description_position", "label": "t:sections.main_collection.settings.description_position", "default": "bottom",
+      "options": [ { "value": "none", "label": "t:sections.main_collection.settings.description_none" }, { "value": "top", "label": "t:sections.main_collection.settings.description_top" }, { "value": "bottom", "label": "t:sections.main_collection.settings.description_bottom" } ] },
     { "type": "checkbox", "id": "show_sort", "label": "t:sections.main_collection.settings.show_sort", "default": true },
     { "type": "checkbox", "id": "enable_filtering", "label": "t:sections.main_collection.settings.enable_filtering", "default": false },
     { "type": "select", "id": "filter_layout", "label": "t:sections.main_collection.settings.filter_layout", "default": "sidebar", "options": [
