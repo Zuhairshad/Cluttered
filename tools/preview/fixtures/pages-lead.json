@@ -58,6 +58,22 @@
    "template_suffix": "ring-size-guide",
    "seo_title": "Ring Size Guide – Chart in mm & Printable Ring Sizer",
    "seo_description": "Find your ring size at home: measure a ring or your finger, match it to our US 6, 7 and 8 chart in millimetres, or print our true-to-size ring sizer."
+  },
+  {
+   "handle": "necklace-size-guide",
+   "title": "Necklace size guide",
+   "body": "",
+   "template_suffix": "necklace-size-guide",
+   "seo_title": "Necklace Length Guide – Chart, Extenders & Layering",
+   "seo_description": "See where 36, 40, 45, 50 and 60 cm necklaces sit, measure a necklace you own and use the 5 cm extender to fine-tune your length."
+  },
+  {
+   "handle": "bracelet-size-guide",
+   "title": "Bracelet size guide",
+   "body": "",
+   "template_suffix": "bracelet-size-guide",
+   "seo_title": "Bracelet Size Guide – Measure Your Wrist",
+   "seo_description": "Measure your wrist at home, add room for a comfortable fit and match it to our bracelet chart. Chain bracelets adjust from 16.5 to 19.5 cm."
   }
  ],
  "blogs": [

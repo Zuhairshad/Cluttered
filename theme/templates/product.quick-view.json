@@ -66,12 +66,22 @@
             "content": "<p>Take your jewellery off before showering, swimming, the gym or applying perfume and lotion. Wipe it gently with a soft, dry cloth after wearing and store each piece separately in its pouch or box to avoid scratches. Every piece has a 6-month plating warranty.</p>",
             "metafield": "custom.care"
           }
+        },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "label": "",
+            "necklace_link": "/pages/necklace-size-guide",
+            "bracelet_link": "/pages/bracelet-size-guide",
+            "ring_link": ""
+          }
         }
       },
       "block_order": [
         "price",
         "divider",
         "variant_picker",
+        "size_guide",
         "buy_buttons",
         "sales_point_1",
         "sales_point_2",

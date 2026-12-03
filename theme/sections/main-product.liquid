@@ -60,6 +60,26 @@
                 {% render 'product-form', product: product, variant: current_variant, section_id: section.id, context: 'pdp', show_buy_now: block.settings.show_buy_now %}
               </div>
 
+            {%- when 'size_guide' -%}
+              {%- liquid
+                # Pick the guide from the product type: necklaces and sets → necklace guide, bracelets → bracelet guide, rings → ring guide.
+                assign ptype = product.type | downcase
+                assign guide_url = blank
+                if ptype contains 'necklace' or ptype contains 'set'
+                  assign guide_url = block.settings.necklace_link
+                elsif ptype contains 'bracelet'
+                  assign guide_url = block.settings.bracelet_link
+                elsif ptype contains 'ring' and ptype != 'earring'
+                  assign guide_url = block.settings.ring_link
+                endif
+              -%}
+              {%- if guide_url != blank -%}
+                <div class="pdp__block pdp__size-guide" {{ block.shopify_attributes }}>
+                  {%- assign guide_label = block.settings.label -%}
+                  {%- if guide_label == blank -%}{%- assign guide_label = 'products.product.size_guide' | t -%}{%- endif -%}
+                  <a href="{{ guide_url }}" class="pdp__size-guide-link"><span>{{ guide_label | escape }}</span>{% render 'icons', icon: 'arrow-long' %}</a>
+                </div>
+              {%- endif -%}
             {%- when 'sales_point' -%}
               {%- if block.settings.text != blank -%}
                 <p class="pdp__sales-point" {{ block.shopify_attributes }}>
@@ -181,6 +201,12 @@
     ] },
     { "type": "buy_buttons", "name": "t:sections.main_product.blocks.buy_buttons.name", "limit": 1, "settings": [
       { "type": "checkbox", "id": "show_buy_now", "label": "t:sections.main_product.blocks.buy_buttons.settings.show_buy_now", "default": true }
+    ] },
+    { "type": "size_guide", "name": "t:sections.main_product.blocks.size_guide.name", "limit": 1, "settings": [
+      { "type": "text", "id": "label", "label": "t:sections.main_product.blocks.size_guide.settings.label" },
+      { "type": "url", "id": "necklace_link", "label": "t:sections.main_product.blocks.size_guide.settings.necklace_link", "info": "t:sections.main_product.blocks.size_guide.settings.necklace_info" },
+      { "type": "url", "id": "bracelet_link", "label": "t:sections.main_product.blocks.size_guide.settings.bracelet_link" },
+      { "type": "url", "id": "ring_link", "label": "t:sections.main_product.blocks.size_guide.settings.ring_link", "info": "t:sections.main_product.blocks.size_guide.settings.ring_info" }
     ] },
     { "type": "sales_point", "name": "t:sections.main_product.blocks.sales_point.name", "settings": [
       { "type": "select", "id": "icon", "label": "t:sections.main_product.blocks.sales_point.settings.icon", "default": "truck", "options": [

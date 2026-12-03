@@ -71,12 +71,22 @@
         },
         "share": {
           "type": "share"
+        },
+        "size_guide": {
+          "type": "size_guide",
+          "settings": {
+            "label": "",
+            "necklace_link": "/pages/necklace-size-guide",
+            "bracelet_link": "/pages/bracelet-size-guide",
+            "ring_link": ""
+          }
         }
       },
       "block_order": [
         "price",
         "divider",
         "variant_picker",
+        "size_guide",
         "buy_buttons",
         "sales_point_1",
         "sales_point_2",

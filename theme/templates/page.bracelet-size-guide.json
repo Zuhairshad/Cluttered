@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "guide": {
+      "type": "size-guide",
+      "settings": {
+        "eyebrow": "Bracelet size guide",
+        "heading": "Find your bracelet size",
+        "heading_tag": "h1",
+        "intro": "<p>Measure your wrist, add a little room and match it to our chart. Our chain bracelets are 16.5 cm with a 3 cm extender, so they adjust to fit most wrists.</p>",
+        "chart_eyebrow": "Size chart",
+        "chart_heading": "Wrist size to bracelet length",
+        "chart_note": "<p>For a comfortable fit, choose a bracelet 1.5–2 cm longer than your wrist. Want it looser? Add 2.5 cm.</p>",
+        "feature_art": "bracelet_fit",
+        "col_1": "Wrist",
+        "col_2": "Comfortable length",
+        "col_3": "How our chain bracelets fit",
+        "col_4": "",
+        "steps_eyebrow": "Measure at home",
+        "steps_heading": "Measure your wrist in two steps"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "c1": "14.5 cm",
+            "c2": "16–16.5 cm",
+            "c3": "Shortest setting"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "c1": "15.5 cm",
+            "c2": "17–17.5 cm",
+            "c3": "First links of the extender"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "c1": "16.5 cm",
+            "c2": "18–18.5 cm",
+            "c3": "Middle of the extender"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "c1": "17.5 cm",
+            "c2": "19–19.5 cm",
+            "c3": "Longest setting"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "c1": "Cuff Bangle",
+            "c2": "Inner diameter 6 cm",
+            "c3": "Open at the back, so it slips on from the side of the wrist"
+          }
+        },
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "art": "wrap_wrist",
+            "title": "Wrap your wrist",
+            "text": "<p>Wrap a strip of paper or a soft tape measure around your wrist, just below the wrist bone. Keep it snug but not tight, and mark where the end overlaps.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "art": "measure_wrist",
+            "title": "Measure and add room",
+            "text": "<p>Lay the strip flat and measure to your mark. Add 1.5–2 cm for a comfortable fit, then find that length in the chart.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "step-1",
+        "step-2"
+      ]
+    },
+    "tips": {
+      "type": "heading-text",
+      "settings": {
+        "eyebrow": "Tips",
+        "heading": "For the right fit",
+        "text": "<p>Measure the wrist you'll wear it on; your dominant wrist is often slightly larger. Charm and bead bracelets feel snugger than fine chains, so add a little more room. If you're between sizes, choose the longer setting.</p><p>Read our <a href=\"/blogs/news/how-to-care-for-gold-plated-jewellery\">care guide</a> to keep chains bright, or browse all <a href=\"/collections/bracelets\">bracelets</a>.</p>",
+        "link_label": "Shop bracelets",
+        "link": "/collections/bracelets",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "exchange": {
+      "type": "statement-banner",
+      "settings": {
+        "quote": "Not quite the right fit? Exchange it within 7 days.",
+        "button_label": "Delivery & returns",
+        "button_link": "/pages/shipping",
+        "caption": "",
+        "background": "soft"
+      }
+    }
+  },
+  "order": [
+    "guide",
+    "tips",
+    "exchange"
+  ]
+}

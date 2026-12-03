@@ -244,6 +244,17 @@
         },
         "share": {
           "name": "Share buttons"
+        },
+        "size_guide": {
+          "name": "Size guide link",
+          "settings": {
+            "label": "Label",
+            "necklace_link": "Necklace size guide",
+            "necklace_info": "Shown on products whose type contains \"necklace\" or \"set\".",
+            "bracelet_link": "Bracelet size guide",
+            "ring_link": "Ring size guide",
+            "ring_info": "Leave empty if the Variant picker already shows a size guide link for rings."
+          }
         }
       }
     },
@@ -771,6 +782,41 @@
       "diameter_info": "Numbers only, e.g. 17.3",
       "circumference": "Inner circumference (mm)",
       "circumference_info": "Leave empty to calculate from the diameter."
+    },
+    "size_guide": {
+      "name": "Size guide",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "heading_tag": "Heading level",
+      "intro": "Intro",
+      "chart": "Chart",
+      "chart_eyebrow": "Chart eyebrow",
+      "chart_heading": "Chart heading",
+      "chart_note": "Chart note",
+      "feature_art": "Drawing beside the chart",
+      "art_none": "None",
+      "art_necklace_lengths": "Necklace lengths",
+      "art_measure_necklace": "Measure a necklace",
+      "art_extender": "Extender chain",
+      "art_wrap_wrist": "Wrap paper around a wrist",
+      "art_measure_wrist": "Measure the wrist strip",
+      "art_bracelet_fit": "Bracelet with extender",
+      "col_1": "Column 1 heading",
+      "col_2": "Column 2 heading",
+      "col_3": "Column 3 heading",
+      "col_4": "Column 4 heading",
+      "steps": "Steps",
+      "steps_eyebrow": "Steps eyebrow",
+      "steps_heading": "Steps heading",
+      "row": "Chart row",
+      "c1": "Column 1",
+      "c2": "Column 2",
+      "c3": "Column 3",
+      "c4": "Column 4",
+      "step": "Step",
+      "art": "Drawing",
+      "title": "Title",
+      "text": "Text"
     }
   }
 }

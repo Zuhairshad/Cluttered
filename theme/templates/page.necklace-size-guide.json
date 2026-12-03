@@ -1,0 +1,118 @@
+{
+  "sections": {
+    "guide": {
+      "type": "size-guide",
+      "settings": {
+        "eyebrow": "Necklace size guide",
+        "heading": "Find your necklace length",
+        "heading_tag": "h1",
+        "intro": "<p>See where each length sits, measure a necklace you already own and use the extender to fine-tune. Every Cluttered necklace has a 5 cm extender, so one chain gives you a range of lengths.</p>",
+        "chart_eyebrow": "Length chart",
+        "chart_heading": "Where each length sits",
+        "chart_note": "<p>Lengths are measured clasp to clasp, without the extender. The extender adds up to 5 cm.</p>",
+        "feature_art": "necklace_lengths",
+        "col_1": "Length",
+        "col_2": "Where it sits",
+        "col_3": "Our pieces",
+        "col_4": "",
+        "steps_eyebrow": "Measure at home",
+        "steps_heading": "Two ways to check a length"
+      },
+      "blocks": {
+        "row-1": {
+          "type": "row",
+          "settings": {
+            "c1": "36 cm",
+            "c2": "Choker: snug at the base of the neck",
+            "c3": "Pearl Choker (36–41 cm)"
+          }
+        },
+        "row-2": {
+          "type": "row",
+          "settings": {
+            "c1": "40 cm",
+            "c2": "Collarbone: just above or on the collarbone",
+            "c3": "Solitaire Pendant, Initial Necklace, every set (40–45 cm)"
+          }
+        },
+        "row-3": {
+          "type": "row",
+          "settings": {
+            "c1": "42–45 cm",
+            "c2": "Below the collarbone: the easy everyday length",
+            "c3": "Herringbone Chain (42–47 cm), Coin Pendant (45–50 cm), Layered Chain (40 and 45 cm)"
+          }
+        },
+        "row-4": {
+          "type": "row",
+          "settings": {
+            "c1": "50 cm",
+            "c2": "Neckline: sits at a crew or round neckline",
+            "c3": "Wear a 45 cm chain at full extender"
+          }
+        },
+        "row-5": {
+          "type": "row",
+          "settings": {
+            "c1": "60 cm",
+            "c2": "Bust: a long layering length",
+            "c3": "Not in the current collection"
+          }
+        },
+        "step-1": {
+          "type": "step",
+          "settings": {
+            "art": "measure_necklace",
+            "title": "Measure a necklace you own",
+            "text": "<p>Lay a necklace you like the fit of flat on a table and measure it from end to end, clasp to clasp. Compare the number with the chart.</p>"
+          }
+        },
+        "step-2": {
+          "type": "step",
+          "settings": {
+            "art": "extender",
+            "title": "Use the extender",
+            "text": "<p>Clip the clasp to any link of the 5 cm extender to wear the chain a little longer, so a 40 cm necklace can sit anywhere between 40 and 45 cm.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "row-1",
+        "row-2",
+        "row-3",
+        "row-4",
+        "row-5",
+        "step-1",
+        "step-2"
+      ]
+    },
+    "tips": {
+      "type": "heading-text",
+      "settings": {
+        "eyebrow": "Tips",
+        "heading": "Choosing and layering lengths",
+        "text": "<p>Pendants look best at 42–45 cm, where they sit just below the collarbone. For a layered look, leave about 5 cm between chains: try a 40 cm chain with a 45 cm pendant. Higher necklines suit shorter chains, and open or V-necks suit longer ones.</p><p>Not sure? <a href=\"/pages/contact\">Ask us</a> and we'll help you choose, or browse all <a href=\"/collections/necklaces\">necklaces</a>.</p>",
+        "link_label": "Shop necklaces",
+        "link": "/collections/necklaces",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "exchange": {
+      "type": "statement-banner",
+      "settings": {
+        "quote": "Not the length you hoped for? Exchange it within 7 days.",
+        "button_label": "Delivery & returns",
+        "button_link": "/pages/shipping",
+        "caption": "",
+        "background": "soft"
+      }
+    }
+  },
+  "order": [
+    "guide",
+    "tips",
+    "exchange"
+  ]
+}

@@ -99,8 +99,8 @@
 }
 .variant-picker__input:checked + .variant-picker__tile { border: 2px solid var(--color-text-shell); padding: 6px 14px; }
 .variant-picker__input:focus-visible + .variant-picker__tile { outline: 1px solid var(--color-text-shell); outline-offset: 2px; }
-/* Sold out (reference): text in the border colour, 1px strike as a full-height ::after rotated 45deg. */
-.variant-picker__tile.is-unavailable { color: var(--color-border); }
+/* Sold out: muted text (the reference's border-colour text fails WCAG contrast at 1.2:1) and a 1px strike as a full-height ::after rotated 45deg. */
+.variant-picker__tile.is-unavailable { color: var(--color-text-muted); }
 .variant-picker__tile.is-unavailable::after {
   content: ''; position: absolute; top: 0; bottom: 0; left: 50%; width: 1px; background: var(--color-border); transform: rotate(45deg); pointer-events: none;
 }
@@ -205,3 +205,8 @@ body.has-sticky-atc { padding-bottom: 70px; }
 .variant-picker--guide .variant-picker__label { float: left; }
 .variant-picker__guide { float: right; font-size: 12px; line-height: 1.2; letter-spacing: 0.04em; text-decoration: underline; text-underline-offset: 3px; color: var(--color-text-shell); }
 .variant-picker--guide .variant-picker__values { clear: both; }
+.pdp__size-guide-link { display: inline-flex; align-items: center; gap: 10px; min-height: 32px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--color-text-shell); }
+.pdp__size-guide-link span { border-bottom: 1px solid currentColor; padding-bottom: 2px; }
+.pdp__size-guide-link svg { width: 18px; height: 10px; transition: transform 0.3s ease; }
+.pdp__size-guide-link:hover svg { transform: translateX(5px); }
+.pdp__size-guide { margin-bottom: 6px; }

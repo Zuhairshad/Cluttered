@@ -322,3 +322,30 @@ textarea.field__input { min-height: 132px; resize: vertical; }
   .print-sizer-copy .ring-sizer__svg { max-width: none; background: none; }
 }
 .ring-guide__table tbody th { white-space: nowrap; }
+
+/* ---------- Necklace / bracelet size guides (reuses the ring guide's step cards and table) ---------- */
+.size-guide__chart { display: grid; gap: 32px; }
+@media (min-width: 900px) {
+  .size-guide__chart { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); row-gap: 40px; align-items: start; }
+  .size-guide__chart--art .size-guide__chart-head { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
+  .size-guide__chart--art .size-guide__chart-head .size-guide__note { margin-top: 0; }
+}
+.size-guide__chart-head .cb-eyebrow { margin-bottom: 18px; }
+.size-guide__note { margin-top: 18px; }
+.size-guide__feature { padding: 28px 20px 12px; background: var(--color-bg-soft); color: var(--color-heading); }
+.size-guide__table-wrap { overflow-x: auto; }
+.size-guide__table td { font-size: 14px; line-height: 1.55; }
+.size-guide__table tbody th { white-space: nowrap; }
+.size-guide__steps-head { margin: 104px 0 40px; padding-top: 40px; border-top: 1px solid var(--color-border-soft); }
+.size-guide__steps-head .cb-eyebrow { margin-bottom: 18px; }
+.rs-art .rs-chain { fill: none; stroke: currentColor; stroke-width: 1.3; stroke-linecap: round; }
+.rs-art .rs-chain--featured { stroke: var(--color-accent); stroke-width: 1.8; }
+.rs-art .rs-chain--straight { stroke-width: 2.4; stroke-dasharray: 3.5 1.5; }
+.rs-art .rs-chain--extender { stroke-width: 2.4; stroke-dasharray: 2 3; opacity: 0.75; }
+.rs-art .rs-metal { fill: #E4CF9F; }
+.rs-art .rs-link { fill: none; }
+.rs-art .rs-label--muted { fill: currentColor; opacity: 0.6; }
+.rs-art .rs-cm { font-family: var(--font-heading); font-size: 13px; fill: currentColor; }
+.rs-art .rs-measure--dash { stroke-dasharray: 4 3; }
+@media (min-width: 900px) { .size-guide .ring-guide__steps { grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr)); } }
+.rs-art .rs-cm--featured { fill: var(--color-accent); }
