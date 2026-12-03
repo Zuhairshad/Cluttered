@@ -66,8 +66,12 @@ ul.footer__social { display: flex; gap: 16px; margin: 24px 0 0 -6px; padding: 0;
 @media (min-width: 1001px) {
   .footer__logo-text { font-size: 28px; line-height: 1; }
   .footer__tagline { font-size: 14px; }
-  .footer__heading { font-size: 14px; margin-bottom: 22px; }
-  .footer__links { font-size: 13px; gap: 12px; }
+  .footer__heading { font-size: 16px; margin-bottom: 24px; }
+  .footer__links { font-size: 15px; gap: 14px; }
   .footer__signup { max-width: 420px; }
   .footer__bottom { margin-top: 24px; padding-top: 28px; font-size: 12px; }
 }
+/* Tablets and phones: larger footer links too. */
+@media (max-width: 1000px) { .footer__links { font-size: 14px; gap: 12px; } .footer__heading { font-size: 15px; } }
+.footer__brand-link { font-size: 14px; }
+@media (min-width: 1001px) { .footer__brand-link { font-size: 15px; } }
