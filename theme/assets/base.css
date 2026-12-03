@@ -13,7 +13,7 @@
   --ease-drawer: cubic-bezier(0.165, 0.84, 0.44, 1);   /* drawers, measured */
   --ease-menu: cubic-bezier(0.2, 0.06, 0.05, 0.95);     /* mega menu, measured */
   --duration-fast: 0.2s; --duration-base: 0.3s; --duration-slow: 0.45s;
-  --page-width-narrow: 1160px; --page-gutter-narrow: 24px;
+  --page-width-narrow: 1400px; --page-gutter-narrow: clamp(24px, 3vw, 40px);
   --grid-gutter: 17px; --drawer-gutter: 20px;
   --fs-caps-title: 22px; --ls-caps: 0.1em;
   --z-header: 20; --z-drawer: 30; --z-modal: 40;
@@ -47,7 +47,7 @@ ul[role="list"], ol[role="list"] { list-style: none; margin: 0; padding: 0; }
 
 .page-width { width: 100%; max-width: var(--page-width); margin-inline: auto; padding-inline: var(--page-gutter); }
 @media (max-width: 768px) { .page-width { padding-inline: var(--page-gutter-mobile); } }
-/* Homepage/editorial column: 1160px max, 24px padding (16px ≤767) = 1112px content (measured, D8). */
+/* Homepage/editorial column: 1400px max with a 24–40px gutter (16px ≤767) = up to 1320px content. Widened from the reference's 1112px (D21). */
 .page-width--narrow { max-width: var(--page-width-narrow); padding-inline: var(--page-gutter-narrow); }
 @media (max-width: 767px) { .page-width--narrow { padding-inline: 16px; } }
 

@@ -12,3 +12,4 @@
 - D18 Roboto Flex is self-hosted (theme/assets/roboto-flex-latin.woff2, OFL, latin subset with wght 300–700) instead of Google Fonts: no render-blocking third-party CSS, and theme check is clean. This replaces D5's Google Fonts loading.
 - D19 (2026-12-03) Store name is "Cluttered" (replaces the D2 placeholder "Atelier"). On Shopify the logo text comes from the store name in Settings → Store details.
 - D20 (2026-12-03) One footer on every page (the editorial footer, "show on: all"); the reference-style non-home footer is removed at the user's request for consistency.
+- D21 (2026-12-03) Homepage/editorial column widened from the reference's 1112px to up to 1320px (--page-width-narrow 1400px, gutter clamp(24px, 3vw, 40px)); the footer follows the same column. User request.

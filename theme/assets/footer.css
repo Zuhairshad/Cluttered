@@ -1,8 +1,8 @@
 /* Footer + newsletter. Owner: C2. Measured values: reference/notes/homepage.md (Footer).
-   Side padding max(36px, 50vw - 556px) aligns the content with the 1112px homepage column (D8). */
+   Side padding lines the content up with the homepage/editorial column (--page-width-narrow, D21). */
 .footer {
   display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px 55px; align-items: start;
-  padding: 48px max(36px, calc(50vw - 556px)); background: var(--color-footer-bg); color: var(--color-text);
+  padding: 48px max(var(--page-gutter-narrow), calc((100vw - var(--page-width-narrow)) / 2 + var(--page-gutter-narrow))); background: var(--color-footer-bg); color: var(--color-text);
   font-size: 14px; line-height: 1.5;
 }
 .footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
