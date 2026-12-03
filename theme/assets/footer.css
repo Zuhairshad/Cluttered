@@ -1,8 +1,9 @@
 /* Footer + newsletter. Owner: C2. Measured values: reference/notes/homepage.md (Footer).
-   Side padding lines the content up with the homepage/editorial column (--page-width-narrow, D21). */
+   Full viewport width (D22): side padding grows with the screen (24px phones → 72px large screens); brand + newsletter left, three menus spread across. */
 .footer {
-  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 48px 55px; align-items: start;
-  padding: 48px max(var(--page-gutter-narrow), calc((100vw - var(--page-width-narrow)) / 2 + var(--page-gutter-narrow))); background: var(--color-footer-bg); color: var(--color-text);
+  --footer-gutter: clamp(24px, 4.5vw, 72px);
+  display: grid; grid-template-columns: minmax(320px, 1.6fr) repeat(3, minmax(0, 1fr)); gap: 56px clamp(40px, 5vw, 96px); align-items: start;
+  padding: clamp(64px, 6vw, 96px) var(--footer-gutter) 36px; background: var(--color-footer-bg); color: var(--color-text);
   font-size: 14px; line-height: 1.5;
 }
 .footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -60,3 +61,13 @@ ul.footer__social { display: flex; gap: 16px; margin: 24px 0 0 -6px; padding: 0;
 .footer__social .icon { width: 20px; height: 20px; }
 /* Phones: nothing under 12px, so short pages (login, contact) pass Lighthouse "legible font sizes". */
 @media (max-width: 768px) { .footer__links, .footer__bottom, .footer__signup-label { font-size: 12px; } }
+
+/* Desktop: a touch larger type to suit the full-width layout. */
+@media (min-width: 1001px) {
+  .footer__logo-text { font-size: 28px; line-height: 1; }
+  .footer__tagline { font-size: 14px; }
+  .footer__heading { font-size: 14px; margin-bottom: 22px; }
+  .footer__links { font-size: 13px; gap: 12px; }
+  .footer__signup { max-width: 420px; }
+  .footer__bottom { margin-top: 24px; padding-top: 28px; font-size: 12px; }
+}
