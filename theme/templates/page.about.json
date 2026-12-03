@@ -1,7 +1,72 @@
 {
   "sections": {
-    "main": { "type": "main-page", "settings": { "show_breadcrumb": true, "show_content": false } },
-    "story": { "type": "image-with-rich-text", "settings": { "image": "shopify://shop_images/story-1.webp", "image_width": "third", "image_position": "left", "use_page_content": true, "padding_top": 0, "padding_bottom": 0 } }
+    "intro": {
+      "type": "media-text",
+      "settings": {
+        "image": "shopify://shop_images/about-1.webp",
+        "image_position": "right",
+        "image_ratio": "portrait",
+        "eyebrow": "About us",
+        "heading": "Jewellery for every day, made to stay with you",
+        "heading_size": "display",
+        "heading_tag": "h1",
+        "text": "<p>We design small collections of rings, earrings, necklaces and bracelets: clean shapes in warm gold, cool silver and soft pearl, made to be worn daily and kept for years.</p>",
+        "button_label": "Shop the collection",
+        "button_link": "/collections/all",
+        "background": "default"
+      }
+    },
+    "values": {
+      "type": "feature-columns",
+      "settings": { "eyebrow": "Our approach", "heading": "Fewer pieces, made with more care", "background": "soft" },
+      "blocks": {
+        "value-1": { "type": "column", "settings": { "label": "01", "title": "Small batches", "text": "<p>Each design is made in limited runs, so every piece gets a proper look before it reaches you.</p>" } },
+        "value-2": { "type": "column", "settings": { "label": "02", "title": "Gentle on skin", "text": "<p>Metals and finishes chosen to be comfortable for all-day wear. Full material details sit on every product page.</p>" } },
+        "value-3": { "type": "column", "settings": { "label": "03", "title": "Finished by hand", "text": "<p>Clasps, settings and polish are checked by hand, then packed in a box worth keeping.</p>" } }
+      },
+      "block_order": ["value-1", "value-2", "value-3"]
+    },
+    "story": {
+      "type": "media-text",
+      "settings": {
+        "image": "shopify://shop_images/about-2.webp",
+        "image_position": "left",
+        "image_ratio": "portrait",
+        "eyebrow": "Our story",
+        "heading": "It started with one pair of hoops",
+        "heading_size": "large",
+        "heading_tag": "h2",
+        "text": "<p>Placeholder copy. Tell customers how the brand began: the first piece, the person behind it and the gap you wanted to fill.</p><p>Two short paragraphs work best here. Keep it personal and specific, and leave the product details to the product pages.</p>",
+        "background": "default"
+      }
+    },
+    "craft": {
+      "type": "media-text",
+      "settings": {
+        "image": "shopify://shop_images/about-3.webp",
+        "image_position": "right",
+        "image_ratio": "portrait",
+        "eyebrow": "How it's made",
+        "heading": "From first sketch to final polish",
+        "heading_size": "large",
+        "heading_tag": "h2",
+        "text": "<p>Placeholder copy. Walk through how a piece comes together: design, sampling, finishing and the checks before it ships.</p>",
+        "button_label": "Read the journal",
+        "button_link": "/blogs/news",
+        "background": "default",
+        "flush_top": true
+      }
+    },
+    "promise": {
+      "type": "statement-banner",
+      "settings": {
+        "quote": "The pieces you reach for without thinking, and keep for years.",
+        "caption": "Our promise",
+        "button_label": "Shop new arrivals",
+        "button_link": "/collections/new-arrivals",
+        "background": "accent"
+      }
+    }
   },
-  "order": ["main", "story"]
+  "order": ["intro", "values", "story", "craft", "promise"]
 }

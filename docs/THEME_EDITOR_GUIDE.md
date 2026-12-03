@@ -40,10 +40,9 @@ Sections can be added, removed and reordered:
 ## Content pages
 Create a page in **Online Store → Pages**, then choose its template:
 - `page` (default): breadcrumb, caps title, page content.
-- `page.about`: header plus image-with-rich-text that can show the page's own content ("Use page content").
+- `page.about`: our own layout (not the reference): intro "Image with text" (H1), "Feature columns" (values), two more "Image with text" rows, and a "Statement" band. All three sections can be added to any page template.
 - `page.faq`: FAQ accordion (one block per question) plus rich text.
 - `page.contact`: centred rich text plus the contact form (submissions go to the store email).
-- `page.stores`: store locations (one block per store: image, name, address lines, directions link).
 
 ## 404 and cart
 - **404**: message, then a Product grid ("Popular picks", choose a collection).

@@ -29,12 +29,12 @@ Real devices (iPhone Safari, Android Chrome) are not tested. Run `BROWSER=webkit
 `tests/build-report.mjs` → `qa/report/index.html`: 13 templates × 1440/390, reference left / ours right, with pixel diff overlays.
 Reference captures taken at 2× DPR are scaled to CSS pixels before comparing (an earlier run compared 2× vs 1× at 390 and was invalid; corrected).
 Similarity (image areas masked) is 90.5–98.6% (1440: 91.3–98.6%, 390: 90.5–96.9%). Ink similarity (non-background pixels only, much stricter) is 2–66%, and it's dominated by content differences by design (product names, copy, photography, catalogue size: 28 placeholder products vs 532, so collections and search are much shorter).
-Best static pages at 1440: stores 98.6%, 404 98.4%, PDP 98.3%, contact 98.2%, blog 97.7%, home 97.6%.
+Best static pages at 1440 (measured before the Stores page was removed): 404 98.4%, PDP 98.3%, contact 98.2%, blog 97.7%, home 97.6%.
 Structural fidelity is checked with live `compare-layout` specs (bounding boxes + computed type/spacing/colour per component):
-- **Pixel-exact boxes or within 1–4px:** about, stores, 404 (390 fully, 1440 except a 4px card-title offset), FAQ, contact, header and both footers, PDP gallery and meta, cart drawer, card/collection (47/48 rows across 8 viewports).
+- **Pixel-exact boxes or within 1–4px:** 404 (390 fully, 1440 except a 4px card-title offset), FAQ, contact, header and both footers, PDP gallery and meta, cart drawer, card/collection (47/48 rows across 8 viewports).
 - **Known, documented gaps:** search page (C2R1–R7 assigned to C3); mobile SEND button 12px narrower (B7); PDP at exactly 390 (the reference shrinks its main image only at that width, so not replicated).
 
-Against the 98% target: full-page masked similarity reaches 98.2–98.6% on stores, 404, PDP and contact at 1440, and 97.6–97.7% on home and blog. Per-region similarity (e.g. header only) has not been measured separately. Component geometry from compare-layout is the stronger structural evidence. Full-page figures on collections/search are lower because content and catalogue size differ.
+Against the 98% target: full-page masked similarity reaches 98.2–98.6% on 404, PDP and contact at 1440, and 97.6–97.7% on home and blog. Per-region similarity (e.g. header only) has not been measured separately. Component geometry from compare-layout is the stronger structural evidence. Full-page figures on collections/search are lower because content and catalogue size differ.
 
 ## Not verifiable without the dev store (BLOCKED, then UNVERIFIED)
 - Shopify-rendered "Buy it now" (dynamic checkout), checkout handoff, discount-code validation.
@@ -49,4 +49,6 @@ See `BUG_TRACKER.md`. All Stage 1 items are closed except B13 (optional dedupe).
 ## Reference behaviours deliberately not copied
 - The FAQ accordion on the reference does not open on mobile (no response to tap or click at 390 in repeated runs). Ours opens with the reference's desktop timing.
 - The reference shrinks its PDP main image only at exactly 390×844. Ours stays full-width 2:3.
-- Hero: +100px (user request), as an "Extra height" setting; 0 restores the reference.
+- Hero: +150px (user request, 2026-12-03), as an "Extra height" setting; 0 restores the reference.
+- About page: replaced with our own design at the user's request (2026-12-03), so it is no longer compared with the reference. Lighthouse 98 mobile / 100 desktop, a11y 0 violations.
+- Stores page: removed entirely at the user's request (2026-12-03).

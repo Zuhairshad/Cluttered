@@ -1,4 +1,4 @@
-/* Content pages: image-with-rich-text, FAQ, stores, contact, blog. Owner: C1. */
+/* Content pages: image-with-rich-text, FAQ, contact, blog. Owner: C1. */
 .image-rich-text { display: grid; gap: 22px; }
 .image-rich-text__media img, .image-rich-text__media svg { width: 100%; height: auto; }
 @media (min-width: 769px) {
@@ -54,21 +54,6 @@ textarea.contact-form__input { min-height: 130px; resize: vertical; }
 .button--caps { min-height: 36px; min-width: 90px; padding: 9px 17px; font-size: 11px; font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; line-height: 1.42; }
 @media (min-width: 769px) { .button--caps { min-height: 42px; padding: 11px 20px; font-size: 13px; } }
 .rte--links-underline a { text-decoration: none; border-bottom: 1px solid currentColor; padding-bottom: 1px; }
-
-/* Store locations (measured /pages/our-stores). Column 1096px (16px padding ≤768). */
-.stores { max-width: 1128px; margin-inline: auto; padding: 40px 16px 64px; }
-@media (min-width: 769px) { .stores { padding: 64px 16px 96px; } }
-.stores__heading { font-family: var(--font-heading); font-size: 38px; line-height: 1.1; letter-spacing: -0.015em; color: var(--color-heading); margin: 0 0 12px; }
-@media (min-width: 769px) { .stores__heading { font-size: 52px; } }
-.stores__intro { max-width: 19.2em; font-size: 15px; line-height: 1.55; color: var(--color-text-muted); margin: 0 0 32px; }
-@media (min-width: 769px) { .stores__intro { font-size: 16px; margin-bottom: 48px; } }
-.stores__grid { display: grid; gap: 40px; }
-@media (min-width: 769px) { .stores__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; } }
-.stores__card img, .stores__card svg { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
-.stores__name { font-family: var(--font-heading); font-size: 27px; line-height: 1.15; letter-spacing: -0.01em; color: var(--color-heading); margin: 16px 0 6px; }
-@media (min-width: 769px) { .stores__name { font-size: 26px; } }
-.stores__line { display: block; font-size: 14px; line-height: 1.5; color: var(--color-text-muted); }
-.stores__link { display: inline-flex; align-items: center; min-height: 44px; margin-top: 14px; font-size: 14px; font-weight: 500; line-height: 1.55; color: var(--color-accent); text-decoration: underline; text-underline-offset: 4px; }
 
 /* Blog listing (measured /blogs/news): 3 columns, images 457px with a 10px gap at 1440, left 18px / right ~31px; ≤768 image one third beside meta. */
 .blog-grid { display: grid; gap: 0 10px; padding: 0 30px 0 18px; }

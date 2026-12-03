@@ -97,6 +97,7 @@ collections.push({ id: 'gid://shopify/Collection/600900', handle: 'new-arrivals'
 for (const [f, w, h, tone, label] of [
   ['hero-1.webp', 2400, 1200, 'gold', 'placeholder hero'], ['hero-mobile-1.webp', 1000, 1400, 'gold', 'placeholder hero'],
   ['editorial-1.webp', 2400, 1000, 'rose', 'placeholder editorial'], ['story-1.webp', 1400, 1600, 'pearl', 'placeholder story'],
+  ['about-1.webp', 1200, 1500, 'gold', 'placeholder about'], ['about-2.webp', 1200, 1500, 'rose', 'placeholder about'], ['about-3.webp', 1200, 1500, 'silver', 'placeholder about'],
 ]) await banner(f, w, h, tone, label);
 // Category tiles: packshot style on the tile grey (reference tiles show a product on #F1EFEF).
 for (const [i, k] of Object.keys(CATS).entries()) {

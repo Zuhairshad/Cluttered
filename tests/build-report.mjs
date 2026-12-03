@@ -28,7 +28,6 @@ const PAGES = [
   ['about', 'About', '/pages/about', 'page-about-1440', 'page-about-390'],
   ['faq', 'FAQ', '/pages/faqs', 'page-faq-1440', 'page-faq-390'],
   ['contact', 'Contact', '/pages/contact', 'page-contact-1440', 'page-contact-390'],
-  ['stores', 'Our stores', '/pages/our-stores', 'page-stores-1440', 'page-stores-390'],
   ['blog', 'Blog', '/blogs/news', 'blog-1440', 'blog-390'],
   ['404', '404', '/this-page-does-not-exist', '404-1440', '404-390'],
 ];

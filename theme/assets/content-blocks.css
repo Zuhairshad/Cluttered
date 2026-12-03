@@ -1,0 +1,57 @@
+/* Editorial content blocks: media-text, feature-columns, statement-banner (About page and any page template). Owner: C1. */
+.content-block { padding-block: var(--cb-pad-mobile, 56px); }
+@media (min-width: 769px) { .content-block { padding-block: var(--cb-pad, 96px); } }
+.content-block--soft { background: var(--color-bg-soft); }
+.content-block--accent { background: var(--color-accent); color: var(--color-accent-text); }
+.content-block--flush-top { padding-top: 0; }
+
+.cb-eyebrow {
+  display: block; margin: 0 0 18px; font-family: var(--font-body); font-size: 11px; font-weight: 400; line-height: 1.4;
+  letter-spacing: 0.28em; text-transform: uppercase; color: var(--color-text-muted);
+}
+.content-block--accent .cb-eyebrow { color: inherit; opacity: 0.8; }
+.cb-heading { font-family: var(--font-heading); font-weight: var(--font-heading-weight); color: var(--color-heading); margin: 0; text-wrap: balance; }
+.cb-heading--display { font-size: clamp(38px, 4.4vw, 64px); line-height: 1.06; letter-spacing: -0.025em; }
+.cb-heading--large { font-size: clamp(30px, 3vw, 42px); line-height: 1.12; letter-spacing: -0.015em; }
+.cb-heading--medium { font-size: clamp(24px, 2.2vw, 30px); line-height: 1.18; letter-spacing: -0.01em; }
+.cb-text { margin-top: 22px; font-size: 15px; line-height: 1.7; font-weight: 300; color: var(--color-text); }
+.cb-text p + p { margin-top: 14px; }
+.cb-text a { text-decoration: underline; text-underline-offset: 3px; }
+@media (min-width: 769px) { .cb-text { font-size: 16px; } }
+.cb-button {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 32px; padding: 0 28px;
+  border: 1px solid currentColor; font-size: 11px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--color-heading);
+  transition: background-color var(--duration-fast) ease, color var(--duration-fast) ease;
+}
+.cb-button:hover { background: var(--color-heading); color: var(--color-bg); }
+.content-block--accent .cb-button { color: var(--color-accent-text); }
+.content-block--accent .cb-button:hover { background: var(--color-accent-text); color: var(--color-accent); }
+
+/* Media + text: image one side, copy the other; stacks image-first on mobile. */
+.media-text { display: grid; gap: 32px; align-items: center; }
+@media (min-width: 769px) {
+  .media-text { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 96px); }
+  .media-text--image-right .media-text__media { order: 2; }
+}
+.media-text__media { position: relative; overflow: hidden; background: var(--color-bg-image); aspect-ratio: var(--media-ratio, 4 / 5); }
+.media-text__media img, .media-text__media svg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-text__content { max-width: 520px; }
+.media-text--image-right .media-text__content { justify-self: end; }
+@media (max-width: 768px) { .media-text--image-right .media-text__content { justify-self: start; } }
+
+/* Feature columns: numbered points under a heading. */
+.feature-columns__header { max-width: 640px; margin: 0 auto 44px; text-align: center; }
+@media (min-width: 769px) { .feature-columns__header { margin-bottom: 64px; } }
+.feature-columns__grid { display: grid; gap: 0; }
+@media (min-width: 769px) { .feature-columns__grid { grid-template-columns: repeat(var(--columns, 3), minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); } }
+.feature-column { padding-block: 28px; border-top: 1px solid var(--color-border-soft); }
+@media (min-width: 769px) { .feature-column { padding-block: 32px 0; } }
+.feature-column__label { display: block; margin-bottom: 18px; font-family: var(--font-heading); font-size: 15px; letter-spacing: 0.04em; color: var(--color-accent); }
+.feature-column__title { font-family: var(--font-heading); font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; color: var(--color-heading); margin: 0; }
+.feature-column__text { margin-top: 12px; font-size: 14px; line-height: 1.7; font-weight: 300; color: var(--color-text); }
+
+/* Statement banner: one large centred line. */
+.statement { max-width: 920px; margin-inline: auto; text-align: center; }
+.statement__quote { margin: 0; font-family: var(--font-heading); font-size: clamp(26px, 3.2vw, 44px); line-height: 1.22; letter-spacing: -0.015em; color: inherit; text-wrap: balance; }
+.content-block:not(.content-block--accent) .statement__quote { color: var(--color-heading); }
+.statement__caption { display: block; margin-top: 26px; font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; opacity: 0.8; }

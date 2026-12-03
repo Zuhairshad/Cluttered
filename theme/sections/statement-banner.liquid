@@ -1,0 +1,27 @@
+{%- comment -%} One large centred statement with caption and button, on accent, soft or plain background. Owner: C1. {%- endcomment -%}
+{{ 'content-blocks.css' | asset_url | stylesheet_tag }}
+<div class="content-block content-block--{{ section.settings.background }}">
+  <div class="page-width page-width--narrow statement">
+    {%- if section.settings.quote != blank -%}<p class="statement__quote">{{ section.settings.quote | escape }}</p>{%- endif -%}
+    {%- if section.settings.caption != blank -%}<span class="statement__caption">{{ section.settings.caption | escape }}</span>{%- endif -%}
+    {%- if section.settings.button_label != blank -%}
+      <a class="cb-button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">{{ section.settings.button_label | escape }}</a>
+    {%- endif -%}
+  </div>
+</div>
+{% schema %}
+{
+  "name": "t:sections.statement_banner.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "textarea", "id": "quote", "label": "t:sections.statement_banner.quote", "default": "A short line that sums up what your brand stands for." },
+    { "type": "text", "id": "caption", "label": "t:sections.statement_banner.caption" },
+    { "type": "text", "id": "button_label", "label": "t:sections.statement_banner.button_label" },
+    { "type": "url", "id": "button_link", "label": "t:sections.statement_banner.button_link" },
+    { "type": "select", "id": "background", "label": "t:sections.statement_banner.background", "default": "accent",
+      "options": [ { "value": "accent", "label": "t:sections.statement_banner.background_accent" }, { "value": "soft", "label": "t:sections.statement_banner.background_soft" }, { "value": "default", "label": "t:sections.statement_banner.background_default" } ] }
+  ],
+  "presets": [ { "name": "t:sections.statement_banner.name" } ]
+}
+{% endschema %}

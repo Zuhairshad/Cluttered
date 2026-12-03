@@ -19,12 +19,6 @@
    "template_suffix": "contact"
   },
   {
-   "handle": "our-stores",
-   "title": "Our stores",
-   "body": "",
-   "template_suffix": "stores"
-  },
-  {
    "handle": "shipping",
    "title": "Delivery & returns",
    "body": "<h2>Delivery</h2><p>Placeholder copy for the Stage 1 preview. Orders are dispatched within a week and delivered nationwide; cash on delivery is available.</p><h2>Returns</h2><p>Placeholder copy. Unworn pieces in their original packaging can be returned within 7 days of delivery.</p>"

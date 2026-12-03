@@ -7,7 +7,7 @@ Stage 1 recreates the reference's layout and behaviour with placeholder assets. 
 - Palette: accent (currently #420303), secondary button (#3E4857), text and backgrounds.
 - Typefaces, if not Bodoni Moda + Roboto Flex. Any Shopify font-library font works via Theme settings; custom fonts need licensed WOFF2 files.
 - Photography: hero (desktop + mobile), category tiles, editorial "chapter" images, product packshots (square on white, matching the reference style) and lifestyle shots.
-- Copy: announcement messages, hero line, about/FAQ/contact/stores content, policies.
+- Copy: announcement messages, hero line, about/FAQ/contact content, policies.
 - Store data: real collections, products, metafields (material, care), menus, store locations.
 
 ## 2. Changes by layer
