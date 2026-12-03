@@ -230,7 +230,7 @@ const blogsRaw = [...snapshot.blogs.filter((b) => !fixtureBlogs.some((f) => f.ha
 const fixtureImage = (ref) => (typeof ref === 'string' && ref.startsWith('image:') ? image({ url: `/images/${ref.slice(6)}`, altText: '', width: 1600, height: 2000 }) : image(ref));
 const BLOGS = blogsRaw.map((b) => {
   const articles = (b.articles || []).map((a, i) => ({
-    id: i + 1, handle: a.handle, title: a.title, author: a.author || 'Atelier', user: { first_name: (a.author || 'Atelier').split(' ')[0], last_name: (a.author || '').split(' ').slice(1).join(' ') },
+    id: i + 1, handle: a.handle, title: a.title, author: a.author || 'Cluttered', user: { first_name: (a.author || 'Cluttered').split(' ')[0], last_name: (a.author || '').split(' ').slice(1).join(' ') },
     published_at: a.published_at || a.created_at, created_at: a.created_at || a.published_at, updated_at: a.updated_at || a.published_at,
     excerpt: a.excerpt || '', content: a.content || '', excerpt_or_content: a.excerpt || String(a.content || '').replace(/<[^>]+>/g, ' ').slice(0, 200),
     url: `/blogs/${b.handle}/${a.handle}`, image: fixtureImage(a.image), tags: a.tags || [], comments_count: 0, comments: [], moderated: true, comments_enabled: false, metafields: {}, object_type: 'article',
@@ -653,7 +653,7 @@ const escapeHtml = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '
 /* -------------------------------------------------------------- routing */
 
 const SHOP = {
-  name: 'Atelier', url: `http://localhost:${PORT}`, secure_url: `http://localhost:${PORT}`, domain: `localhost:${PORT}`, permanent_domain: 'atelier-dev.myshopify.com',
+  name: 'Cluttered', url: `http://localhost:${PORT}`, secure_url: `http://localhost:${PORT}`, domain: `localhost:${PORT}`, permanent_domain: 'cluttered-dev.myshopify.com',
   money_format: 'Rs.{{amount}}', money_with_currency_format: 'Rs.{{amount}} PKR', currency: 'PKR', email: THEME_SETTINGS.email || '',
   customer_accounts_enabled: true, customer_accounts_optional: true, password_message: '', description: 'Shop everyday gold-plated jewellery online in Pakistan: earrings, necklaces, rings and bracelets. Nickel-free, with cash on delivery nationwide.', locale: 'en',
   policies: (extras.policies || []).map((p) => ({ title: p.title, url: `/policies/${p.handle}`, body: p.body })),

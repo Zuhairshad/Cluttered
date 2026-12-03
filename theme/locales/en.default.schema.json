@@ -719,6 +719,18 @@
       "image": "Image",
       "title": "Title",
       "text": "Text"
+    },
+    "heading_text": {
+      "name": "Heading and text",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "text": "Text",
+      "link_label": "Link label",
+      "link": "Link",
+      "background": "Background",
+      "background_default": "None",
+      "background_soft": "Soft",
+      "rule": "Show divider above"
     }
   }
 }

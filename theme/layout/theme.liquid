@@ -23,6 +23,13 @@
     {% render 'theme-styles' %}
     {{ 'base.css' | asset_url | stylesheet_tag }}
     <script src="{{ 'theme.js' | asset_url }}" defer></script>
+    <script src="{{ 'form-validate.js' | asset_url }}" defer></script>
+    <script>
+      window.themeStrings = { validation: {
+        required: {{ 'forms.validation.required' | t | json }}, email: {{ 'forms.validation.email' | t | json }}, name: {{ 'forms.validation.name' | t | json }},
+        phone: {{ 'forms.validation.phone' | t | json }}, min: {{ 'forms.validation.min' | t | json }}, max: {{ 'forms.validation.max' | t | json }}, match: {{ 'forms.validation.match' | t | json }}
+      } };
+    </script>
     {{ content_for_header }}
     <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
   </head>

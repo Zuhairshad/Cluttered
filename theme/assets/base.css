@@ -115,3 +115,13 @@ body.overflow-hidden { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Form feedback (all forms): server messages and inline field errors from form-validate.js. */
+.form-message { padding: 12px 15px; margin-bottom: 20px; border: 1px solid currentColor; font-size: var(--fs-small); line-height: 1.5; }
+.form-message--success { color: #1F6B3A; }
+.form-message--error { color: #A1251B; }
+.field__error { margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: #A1251B; }
+.field__error::before { content: "! "; font-weight: 600; }
+[aria-invalid="true"] { border-color: #A1251B !important; }
+.field__counter { display: block; margin-top: 6px; text-align: right; font-size: 11px; letter-spacing: 0.05em; color: var(--color-text-muted); font-variant-numeric: tabular-nums; }
+.field__counter.is-near { color: #A1251B; }

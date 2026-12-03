@@ -61,3 +61,4 @@ See `BUG_TRACKER.md`. All Stage 1 items are closed except B13 (optional dedupe).
 - Lighthouse SEO 100 on home, FAQ, collection, PDP, article and About; performance 95–98 mobile / 100 desktop; a11y 0 violations on all changed pages. All functional suites pass; responsive 120/120 + 24/24; link crawl 0 broken.
 - Articles now use a 720px reading column (deliberate departure from the reference's full-width body).
 - Editorial redesign (2026-12-03, user request): FAQ, Contact, Journal and Article now share the About page's typography (content-blocks.css). Dead reference-era styles removed from page.css. Lighthouse 96–98 mobile / 100 desktop, best practices and SEO 100; a11y 0 violations (Chromium + WebKit); responsive 56/56 + 32/32 (WebKit).
+- Brand name "Atelier" → "Cluttered" everywhere (D19). Form checks on all 10 forms (`tests/form-validation.mjs` 16/16 Chromium + WebKit). Home SEO copy moved into the editorial "Heading and text" section.

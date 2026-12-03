@@ -331,7 +331,7 @@ for (const [kind, titles] of Object.entries(CATS)) {
     });
     if (!options.length) options.push({ name: 'Title', optionValues: [{ name: 'Default Title', swatch: null }] });
     products.push({
-      id: `gid://shopify/Product/${pid++}`, handle, title, vendor: 'Atelier', productType: kind.replace(/s$/, ''), tags: [kind, n <= 10 ? 'new' : 'core'],
+      id: `gid://shopify/Product/${pid++}`, handle, title, vendor: 'Cluttered', productType: kind.replace(/s$/, ''), tags: [kind, n <= 10 ? 'new' : 'core'],
       description: plain(DESC(title, tones)), descriptionHtml: DESC(title, tones),
       createdAt: new Date(Date.UTC(2026, 10, 30 - n)).toISOString(), availableForSale: variants.some((v) => v.availableForSale),
       seo: { ...COPY[title].seo }, options, featuredImage: images[0], images: { nodes: images }, variants: { nodes: variants },

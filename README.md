@@ -26,6 +26,7 @@ No Shopify store is needed for the preview. Use `shopify theme dev --path theme 
 node tests/test-journey.mjs            # full shopper journey, desktop + mobile
 node tests/commerce-pdp.mjs --base http://localhost:9400
 node tests/commerce-cart.mjs --base http://localhost:9400
+node tests/form-validation.mjs --base http://localhost:9400
 node tests/test-a11y.mjs --base http://localhost:9400
 node tests/test-responsive.mjs --base http://localhost:9400
 node tests/lighthouse.mjs --base http://localhost:9400

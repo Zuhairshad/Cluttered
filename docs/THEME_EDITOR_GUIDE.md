@@ -63,3 +63,7 @@ Create a page in **Online Store → Pages**, then choose its template:
 - **Contact form**: eyebrow, large heading, text and numbered "Contact detail" blocks (label + text) beside the form. "Note under the button" is optional.
 - **Blog posts (Journal)**: eyebrow, heading (empty = blog title) and intro; the newest article is featured, the rest are numbered rows (hover image on desktop).
 - **Article**: link back to the journal, large title, reading time, wide image ("Show featured image"), "Show more articles" at the end.
+- **Heading and text**: eyebrow + serif heading beside rich text and a link (used for the home page's SEO copy).
+
+## Form checks
+Every form (contact, newsletter sign-ups, comments, login, register, password reset) is checked in the browser before it's sent (`assets/form-validate.js`): required fields, valid email, names (letters in any script, spaces, hyphens, apostrophes), Pakistani/international phone numbers (10–13 digits), minimum lengths and matching password confirmation. Character caps: name 80, email 254, phone 20, message and comment 2,000 (with a live counter), passwords 5–40. Error text lives in `locales/en.default.json` → `forms.validation`. Shopify still validates on the server.

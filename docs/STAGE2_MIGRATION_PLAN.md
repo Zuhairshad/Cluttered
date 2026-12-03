@@ -18,7 +18,7 @@ Stage 1 recreates the reference's layout and behaviour with placeholder assets. 
 | Homepage imagery and copy | templates/index.json via the editor | Settings only |
 | Menus | Navigation (main-menu, footer-shop, customer-care, category bar) | Admin |
 | Product data and metafields | Shopify admin (`custom.material`, `custom.care`) | Admin |
-| Placeholder defaults in locales and schema | `theme/locales/*.json` (e.g. "Atelier") | Small code edit |
+| Placeholder defaults in locales and schema | `theme/locales/*.json` (e.g. "Cluttered") | Small code edit |
 | Brand-specific layout changes (if any) | Owning section's CSS | Code, per approval |
 
 ## 3. Things to revisit consciously

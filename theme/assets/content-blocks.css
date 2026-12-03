@@ -249,3 +249,16 @@ textarea.field__input { min-height: 132px; resize: vertical; }
 @media (max-width: 768px) {
   .cb-eyebrow, .field__label, .contact-ed__label, .ed-num, .journal-meta, .index-row__num, .process-step__num, .form-note, .cb-link, .cb-submit { font-size: 12px; }
 }
+
+/* Heading + text (two columns from 769px). */
+.heading-text { display: grid; gap: 24px; }
+@media (min-width: 769px) { .heading-text { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(40px, 7vw, 112px); align-items: start; } }
+.heading-text__head .cb-eyebrow { margin-bottom: 22px; }
+.heading-text__heading { font-size: clamp(30px, 3.2vw, 46px); line-height: 1.1; letter-spacing: -0.02em; }
+.heading-text__text { font-size: 15px; line-height: 1.75; font-weight: 300; color: var(--color-text-muted); }
+@media (min-width: 769px) { .heading-text__body { padding-top: 38px; } }
+.heading-text__text p + p { margin-top: 14px; }
+.heading-text__text a { color: var(--color-heading); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.heading-text .cb-link { margin-top: 24px; }
+.field__input[aria-invalid="true"] { border-bottom-color: #A1251B; box-shadow: 0 1px 0 0 #A1251B; }
+.heading-text__heading { text-wrap: pretty; max-width: 13em; }

@@ -23,11 +23,11 @@
             <div class="sfooter__item sfooter__item--newsletter" {{ block.shopify_attributes }}>
               {%- if block.settings.heading != blank -%}<p class="sfooter__heading">{{ block.settings.heading | escape }}</p>{%- endif -%}
               {%- if block.settings.text != blank -%}<p class="sfooter__text">{{ block.settings.text | escape }}</p>{%- endif -%}
-              {%- form 'customer', id: 'StandardFooterNewsletter', class: 'sfooter__form' -%}
+              {%- form 'customer', id: 'StandardFooterNewsletter', class: 'sfooter__form', data-validate: 'true', data-field: 'true' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
                 <div class="sfooter__field">
                   <label for="StandardFooterEmail-{{ section.id }}" class="visually-hidden">{{ 'homepage.footer.email_label' | t }}</label>
-                  <input type="email" id="StandardFooterEmail-{{ section.id }}" name="contact[email]" required autocomplete="email" placeholder="{{ 'homepage.footer.email_placeholder_standard' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="StandardFooterMsg-{{ section.id }}"{% endif %}>
+                  <input type="email" id="StandardFooterEmail-{{ section.id }}" name="contact[email]" required autocomplete="email" maxlength="254" placeholder="{{ 'homepage.footer.email_placeholder_standard' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="StandardFooterMsg-{{ section.id }}"{% endif %}>
                   <button type="submit" class="sfooter__submit">
                     {% render 'footer-icons', icon: 'envelope' %}
                     <span class="visually-hidden">{{ 'homepage.footer.subscribe' | t }}</span>

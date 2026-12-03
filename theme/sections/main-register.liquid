@@ -2,23 +2,23 @@
 <div class="customer page-width">
   <div class="customer__narrow">
     <h1 class="customer__title title-caps">{{ 'customer.register.title' | t }}</h1>
-    {%- form 'create_customer', novalidate: 'novalidate' -%}
+    {%- form 'create_customer', novalidate: 'novalidate', data-validate: 'true' -%}
       {% render 'form-errors', form: form %}
       <div class="field">
         <label class="field__label" for="RegisterFirstName">{{ 'customer.fields.first_name' | t }}</label>
-        <input class="field__input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name" value="{{ form.first_name }}">
+        <input class="field__input" type="text" name="customer[first_name]" id="RegisterFirstName" autocomplete="given-name" maxlength="50" data-rule="name" value="{{ form.first_name }}">
       </div>
       <div class="field">
         <label class="field__label" for="RegisterLastName">{{ 'customer.fields.last_name' | t }}</label>
-        <input class="field__input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name" value="{{ form.last_name }}">
+        <input class="field__input" type="text" name="customer[last_name]" id="RegisterLastName" autocomplete="family-name" maxlength="50" data-rule="name" value="{{ form.last_name }}">
       </div>
       <div class="field">
         <label class="field__label" for="RegisterEmail">{{ 'customer.fields.email' | t }}</label>
-        <input class="field__input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" autocapitalize="off" value="{{ form.email }}" required {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}>
+        <input class="field__input" type="email" name="customer[email]" id="RegisterEmail" autocomplete="email" autocapitalize="off" maxlength="254" value="{{ form.email }}" required {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}>
       </div>
       <div class="field">
         <label class="field__label" for="RegisterPassword">{{ 'customer.fields.password' | t }}</label>
-        <input class="field__input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" required {% if form.errors contains 'password' %}aria-invalid="true"{% endif %}>
+        <input class="field__input" type="password" name="customer[password]" id="RegisterPassword" autocomplete="new-password" minlength="5" maxlength="40" required {% if form.errors contains 'password' %}aria-invalid="true"{% endif %}>
       </div>
       <button type="submit" class="button button--full">{{ 'customer.register.submit' | t }}</button>
     {%- endform -%}

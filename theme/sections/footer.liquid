@@ -42,11 +42,11 @@
               {%- if block.settings.newsletter_text != blank -%}
                 <p class="footer__signup-text">{{ block.settings.newsletter_text | escape }}</p>
               {%- endif -%}
-              {%- form 'customer', id: 'FooterNewsletter', class: 'footer__signup-form' -%}
+              {%- form 'customer', id: 'FooterNewsletter', class: 'footer__signup-form', data-validate: 'true', data-field: 'true' -%}
                 <input type="hidden" name="contact[tags]" value="newsletter">
                 <label for="FooterNewsletterEmail-{{ section.id }}" class="footer__signup-label">{{ 'homepage.footer.email_label' | t }}</label>
                 <div class="footer__signup-row">
-                  <input type="email" id="FooterNewsletterEmail-{{ section.id }}" name="contact[email]" required autocomplete="email" placeholder="{{ 'homepage.footer.email_placeholder' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="FooterNewsletterMsg-{{ section.id }}"{% endif %}>
+                  <input type="email" id="FooterNewsletterEmail-{{ section.id }}" name="contact[email]" required autocomplete="email" maxlength="254" placeholder="{{ 'homepage.footer.email_placeholder' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="FooterNewsletterMsg-{{ section.id }}"{% endif %}>
                   <button type="submit">{{ block.settings.newsletter_button | default: 'Sign up' | escape }}</button>
                 </div>
                 {%- if form.posted_successfully? -%}

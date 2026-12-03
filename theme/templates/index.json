@@ -258,14 +258,15 @@
       ]
     },
     "seo-text": {
-      "type": "rich-text",
+      "type": "heading-text",
       "settings": {
+        "eyebrow": "About Cluttered",
         "heading": "Everyday jewellery, delivered across Pakistan",
-        "heading_level": "h2",
-        "alignment": "center",
-        "narrow": true,
-        "underline_links": true,
-        "text": "<p>Discover gold-plated and silver-tone jewellery made for everyday wear: <a href=\"/collections/earrings\">hoop and stud earrings</a>, <a href=\"/collections/necklaces\">pendant necklaces and chains</a>, <a href=\"/collections/rings\">stackable rings</a> and <a href=\"/collections/bracelets\">bracelets</a>, plus ready-to-gift <a href=\"/collections/sets\">jewellery sets</a>. Every piece is nickel-free and hypoallergenic, in 18k gold-plated or stainless steel that holds up to daily life.</p><p>Order online with cash on delivery anywhere in Pakistan, or pay by card for free delivery. Orders are dispatched within 1–2 working days, arrive in a gift box and can be exchanged within 7 days. Questions about sizing, care or delivery? Read our <a href=\"/pages/faqs\">FAQs</a>.</p>"
+        "text": "<p>Discover gold-plated and silver-tone jewellery made for everyday wear: <a href=\"/collections/earrings\">hoop and stud earrings</a>, <a href=\"/collections/necklaces\">pendant necklaces and chains</a>, <a href=\"/collections/rings\">stackable rings</a> and <a href=\"/collections/bracelets\">bracelets</a>, plus ready-to-gift <a href=\"/collections/sets\">jewellery sets</a>. Every piece is nickel-free and hypoallergenic, in 18k gold-plated or stainless steel that holds up to daily life.</p><p>Order online with cash on delivery anywhere in Pakistan, or pay by card for free delivery. Orders are dispatched within 1–2 working days, arrive in a gift box and can be exchanged within 7 days. Questions about sizing, care or delivery? Read our <a href=\"/pages/faqs\">FAQs</a>.</p>",
+        "link_label": "Our story",
+        "link": "/pages/about",
+        "background": "default",
+        "rule": false
       }
     }
   },

@@ -1,12 +1,12 @@
 {
  "snapshotOf": "placeholder",
- "takenAt": "2026-12-03T10:53:55.134Z",
+ "takenAt": "2026-12-03T11:18:00.698Z",
  "products": [
   {
    "id": "gid://shopify/Product/9000000000000",
    "handle": "halo-hoops",
    "title": "Halo Hoops",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -128,7 +128,7 @@
    "id": "gid://shopify/Product/9000000000001",
    "handle": "lune-studs",
    "title": "Lune Studs",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -213,7 +213,7 @@
    "id": "gid://shopify/Product/9000000000002",
    "handle": "drop-pearl-earrings",
    "title": "Drop Pearl Earrings",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -298,7 +298,7 @@
    "id": "gid://shopify/Product/9000000000003",
    "handle": "twist-huggies",
    "title": "Twist Huggies",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -424,7 +424,7 @@
    "id": "gid://shopify/Product/9000000000004",
    "handle": "petal-studs",
    "title": "Petal Studs",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -509,7 +509,7 @@
    "id": "gid://shopify/Product/9000000000005",
    "handle": "orbit-drops",
    "title": "Orbit Drops",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -594,7 +594,7 @@
    "id": "gid://shopify/Product/9000000000006",
    "handle": "mini-hoops",
    "title": "Mini Hoops",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -716,7 +716,7 @@
    "id": "gid://shopify/Product/9000000000007",
    "handle": "starlit-ear-cuff",
    "title": "Starlit Ear Cuff",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "earring",
    "tags": [
     "earrings",
@@ -803,7 +803,7 @@
    "id": "gid://shopify/Product/9000000000008",
    "handle": "solitaire-pendant",
    "title": "Solitaire Pendant",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "necklace",
    "tags": [
     "necklaces",
@@ -925,7 +925,7 @@
    "id": "gid://shopify/Product/9000000000009",
    "handle": "herringbone-chain",
    "title": "Herringbone Chain",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "necklace",
    "tags": [
     "necklaces",
@@ -1010,7 +1010,7 @@
    "id": "gid://shopify/Product/9000000000010",
    "handle": "pearl-choker",
    "title": "Pearl Choker",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "necklace",
    "tags": [
     "necklaces",
@@ -1095,7 +1095,7 @@
    "id": "gid://shopify/Product/9000000000011",
    "handle": "initial-necklace",
    "title": "Initial Necklace",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "necklace",
    "tags": [
     "necklaces",
@@ -1221,7 +1221,7 @@
    "id": "gid://shopify/Product/9000000000012",
    "handle": "layered-chain",
    "title": "Layered Chain",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "necklace",
    "tags": [
     "necklaces",
@@ -1306,7 +1306,7 @@
    "id": "gid://shopify/Product/9000000000013",
    "handle": "coin-pendant",
    "title": "Coin Pendant",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "necklace",
    "tags": [
     "necklaces",
@@ -1391,7 +1391,7 @@
    "id": "gid://shopify/Product/9000000000014",
    "handle": "stacking-band",
    "title": "Stacking Band",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "ring",
    "tags": [
     "rings",
@@ -1638,7 +1638,7 @@
    "id": "gid://shopify/Product/9000000000015",
    "handle": "signet-ring",
    "title": "Signet Ring",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "ring",
    "tags": [
     "rings",
@@ -1779,7 +1779,7 @@
    "id": "gid://shopify/Product/9000000000016",
    "handle": "halo-ring",
    "title": "Halo Ring",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "ring",
    "tags": [
     "rings",
@@ -1914,7 +1914,7 @@
    "id": "gid://shopify/Product/9000000000017",
    "handle": "twisted-band",
    "title": "Twisted Band",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "ring",
    "tags": [
     "rings",
@@ -2161,7 +2161,7 @@
    "id": "gid://shopify/Product/9000000000018",
    "handle": "open-pearl-ring",
    "title": "Open Pearl Ring",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "ring",
    "tags": [
     "rings",
@@ -2296,7 +2296,7 @@
    "id": "gid://shopify/Product/9000000000019",
    "handle": "dome-ring",
    "title": "Dome Ring",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "ring",
    "tags": [
     "rings",
@@ -2437,7 +2437,7 @@
    "id": "gid://shopify/Product/9000000000020",
    "handle": "tennis-bracelet",
    "title": "Tennis Bracelet",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "bracelet",
    "tags": [
     "bracelets",
@@ -2559,7 +2559,7 @@
    "id": "gid://shopify/Product/9000000000021",
    "handle": "cuff-bangle",
    "title": "Cuff Bangle",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "bracelet",
    "tags": [
     "bracelets",
@@ -2644,7 +2644,7 @@
    "id": "gid://shopify/Product/9000000000022",
    "handle": "paperclip-bracelet",
    "title": "Paperclip Bracelet",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "bracelet",
    "tags": [
     "bracelets",
@@ -2729,7 +2729,7 @@
    "id": "gid://shopify/Product/9000000000023",
    "handle": "charm-bracelet",
    "title": "Charm Bracelet",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "bracelet",
    "tags": [
     "bracelets",
@@ -2855,7 +2855,7 @@
    "id": "gid://shopify/Product/9000000000024",
    "handle": "bead-bracelet",
    "title": "Bead Bracelet",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "bracelet",
    "tags": [
     "bracelets",
@@ -2940,7 +2940,7 @@
    "id": "gid://shopify/Product/9000000000025",
    "handle": "bridal-set",
    "title": "Bridal Set",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "set",
    "tags": [
     "sets",
@@ -3025,7 +3025,7 @@
    "id": "gid://shopify/Product/9000000000026",
    "handle": "everyday-set",
    "title": "Everyday Set",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "set",
    "tags": [
     "sets",
@@ -3110,7 +3110,7 @@
    "id": "gid://shopify/Product/9000000000027",
    "handle": "pearl-gift-set",
    "title": "Pearl Gift Set",
-   "vendor": "Atelier",
+   "vendor": "Cluttered",
    "productType": "set",
    "tags": [
     "sets",

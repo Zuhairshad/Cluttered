@@ -3,16 +3,16 @@
   <div class="customer__narrow">
     <div id="CustomerLogin" data-login-panel>
       <h1 class="customer__title title-caps">{{ 'customer.login.title' | t }}</h1>
-      {%- form 'customer_login', novalidate: 'novalidate' -%}
+      {%- form 'customer_login', novalidate: 'novalidate', data-validate: 'true' -%}
         {% render 'form-errors', form: form %}
         <div class="field">
           <label class="field__label" for="CustomerEmail">{{ 'customer.fields.email' | t }}</label>
-          <input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocapitalize="off" required {% if form.errors contains 'form' %}aria-invalid="true"{% endif %}>
+          <input class="field__input" type="email" name="customer[email]" id="CustomerEmail" autocomplete="email" autocapitalize="off" maxlength="254" required {% if form.errors contains 'form' %}aria-invalid="true"{% endif %}>
         </div>
         {%- if form.password_needed -%}
           <div class="field">
             <label class="field__label" for="CustomerPassword">{{ 'customer.fields.password' | t }}</label>
-            <input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" required>
+            <input class="field__input" type="password" name="customer[password]" id="CustomerPassword" autocomplete="current-password" maxlength="40" required>
           </div>
         {%- endif -%}
         <button type="submit" class="button button--full">{{ 'customer.login.submit' | t }}</button>
@@ -26,14 +26,14 @@
     <div id="RecoverPassword" data-recover-panel hidden>
       <h2 class="customer__title title-caps">{{ 'customer.recover.title' | t }}</h2>
       <p class="customer__note">{{ 'customer.recover.subtext' | t }}</p>
-      {%- form 'recover_customer_password' -%}
+      {%- form 'recover_customer_password', data-validate: 'true' -%}
         {%- if form.posted_successfully? -%}
           <p class="form-message form-message--success" role="status" data-recover-success>{{ 'customer.recover.success' | t }}</p>
         {%- endif -%}
         {% render 'form-errors', form: form %}
         <div class="field">
           <label class="field__label" for="RecoverEmail">{{ 'customer.fields.email' | t }}</label>
-          <input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" autocapitalize="off" required>
+          <input class="field__input" type="email" name="email" id="RecoverEmail" autocomplete="email" autocapitalize="off" maxlength="254" required>
         </div>
         <button type="submit" class="button button--full">{{ 'customer.recover.submit' | t }}</button>
       {%- endform -%}

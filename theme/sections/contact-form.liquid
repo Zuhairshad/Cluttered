@@ -25,7 +25,7 @@
     </div>
     <div class="contact-ed__form">
       {%- if section.settings.form_heading != blank -%}<h2 class="contact-ed__form-heading">{{ section.settings.form_heading | escape }}</h2>{%- endif -%}
-      {%- form 'contact', id: 'ContactForm', class: 'contact-form__form' -%}
+      {%- form 'contact', id: 'ContactForm', class: 'contact-form__form', data-validate: 'true' -%}
         {%- if form.posted_successfully? -%}
           <p class="form-message form-message--success" role="status" tabindex="-1" autofocus>{{ 'contact.success' | t }}</p>
         {%- elsif form.errors -%}
@@ -34,22 +34,22 @@
         <div class="field-row">
           <div class="field">
             <label class="field__label" for="ContactName">{{ 'contact.name' | t }}</label>
-            <input class="field__input" type="text" id="ContactName" name="contact[name]" autocomplete="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
+            <input class="field__input" type="text" id="ContactName" name="contact[name]" autocomplete="name" maxlength="80" data-rule="name" value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}">
           </div>
           <div class="field">
             <label class="field__label" for="ContactEmail">{{ 'contact.email' | t }} <span aria-hidden="true">*</span></label>
-            <input class="field__input" type="email" id="ContactEmail" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}>
+            <input class="field__input" type="email" id="ContactEmail" name="contact[email]" autocomplete="email" autocapitalize="off" maxlength="254" spellcheck="false" required value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}" {% if form.errors contains 'email' %}aria-invalid="true"{% endif %}>
           </div>
         </div>
         {%- if section.settings.show_phone -%}
           <div class="field">
             <label class="field__label" for="ContactPhone">{{ 'contact.phone' | t }}</label>
-            <input class="field__input" type="tel" id="ContactPhone" name="contact[phone]" autocomplete="tel" pattern="[0-9\-\+\s\(\)]*" value="{{ form.phone }}">
+            <input class="field__input" type="tel" id="ContactPhone" name="contact[phone]" autocomplete="tel" inputmode="tel" maxlength="20" data-rule="phone" value="{{ form.phone }}">
           </div>
         {%- endif -%}
         <div class="field">
-          <label class="field__label" for="ContactMessage">{{ 'contact.message' | t }}</label>
-          <textarea class="field__input" id="ContactMessage" name="contact[body]" rows="5">{{ form.body }}</textarea>
+          <label class="field__label" for="ContactMessage">{{ 'contact.message' | t }} <span aria-hidden="true">*</span></label>
+          <textarea class="field__input" id="ContactMessage" name="contact[body]" rows="5" required minlength="10" maxlength="2000" data-counter>{{ form.body }}</textarea>
         </div>
         <button type="submit" class="cb-submit">{{ 'contact.send' | t }}{% render 'icons', icon: 'arrow-long' %}</button>
         {%- if section.settings.form_note != blank -%}<p class="form-note">{{ section.settings.form_note | escape }}</p>{%- endif -%}
