@@ -37,7 +37,7 @@ Page body copy for Delivery & returns and Press is in `tools/preview/fixtures/pa
 **Products**: import `tools/mock-data/products.csv` (includes Body HTML, SEO Title, SEO Description, image alt text). Replace with real copy when the real catalogue arrives.
 **Collections**: create from `tools/mock-data/collections.json` (description HTML, SEO title and meta description per collection).
 **Blog posts**: the three journal articles in `tools/preview/fixtures/pages-lead.json` (`blogs[0].articles`): paste content, use the excerpt as the meta description and excerpt.
-**Navigation**: keep links to `/pages/faqs`, `/pages/shipping`, `/pages/contact` and `/blogs/news` in the footer (internal links).
+**Navigation**: the footer's **Customer care** menu (handle `customer-care`) should be: Track your order → `/pages/customer-care#orders`, Delivery & returns → `/pages/shipping`, Ring size guide → `/pages/ring-size-guide`, FAQs → `/pages/faqs`, Contact → `/pages/contact`. Add any future size guides (e.g. necklace lengths) to this menu too. Keep `/blogs/news` linked from the main menu.
 
 ## After launch
 1. Remove the storefront password (search engines can't index a locked store).
