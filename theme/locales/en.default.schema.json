@@ -650,44 +650,6 @@
         "tag_text": "Title tag text"
       }
     },
-    "media_text": {
-      "name": "Image with text",
-      "image": "Image",
-      "image_position": "Image position",
-      "left": "Left",
-      "right": "Right",
-      "image_ratio": "Image shape",
-      "portrait": "Portrait",
-      "square": "Square",
-      "landscape": "Landscape",
-      "eyebrow": "Eyebrow",
-      "heading": "Heading",
-      "heading_size": "Heading size",
-      "display": "Extra large",
-      "large": "Large",
-      "medium": "Medium",
-      "heading_tag": "Heading level",
-      "heading_tag_info": "Use H1 only for the first section of a page.",
-      "text": "Text",
-      "button_label": "Button label",
-      "button_link": "Button link",
-      "background": "Background",
-      "background_default": "None",
-      "background_soft": "Soft",
-      "flush_top": "Remove top spacing"
-    },
-    "feature_columns": {
-      "name": "Feature columns",
-      "eyebrow": "Eyebrow",
-      "heading": "Heading",
-      "background": "Background",
-      "background_default": "None",
-      "background_soft": "Soft",
-      "column": "Column",
-      "label": "Label",
-      "title": "Title",
-      "text": "Text"
-    },
     "statement_banner": {
       "name": "Statement",
       "quote": "Statement",
@@ -698,6 +660,43 @@
       "background_default": "None",
       "background_soft": "Soft",
       "background_accent": "Accent"
+    },
+    "manifesto": {
+      "name": "Manifesto",
+      "eyebrow": "Eyebrow",
+      "statement": "Statement",
+      "statement_info": "Type [1], [2] or [3] where the matching image should sit inside the text.",
+      "heading_tag": "Heading level",
+      "heading_tag_info": "Use H1 only for the first section of a page.",
+      "image_1": "Image [1]",
+      "image_2": "Image [2]",
+      "image_3": "Image [3]",
+      "note": "Note",
+      "link_label": "Link label",
+      "link": "Link"
+    },
+    "index_list": {
+      "name": "Index list",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "rule": "Show divider above",
+      "row": "Row",
+      "word": "Word",
+      "text": "Text",
+      "image": "Hover image",
+      "image_info": "Shown beside the cursor on desktop."
+    },
+    "process_strip": {
+      "name": "Process strip",
+      "eyebrow": "Eyebrow",
+      "heading": "Heading",
+      "background": "Background",
+      "background_default": "None",
+      "background_soft": "Soft",
+      "step": "Step",
+      "image": "Image",
+      "title": "Title",
+      "text": "Text"
     }
   }
 }

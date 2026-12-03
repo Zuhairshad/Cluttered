@@ -59,6 +59,10 @@
   "sections": {
     "product_grid": {
       "view_all": "View all"
+    },
+    "process_strip": {
+      "previous": "Previous step",
+      "next": "Next step"
     }
   },
   "discovery": {

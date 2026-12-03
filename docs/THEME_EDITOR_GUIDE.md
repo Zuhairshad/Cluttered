@@ -40,7 +40,7 @@ Sections can be added, removed and reordered:
 ## Content pages
 Create a page in **Online Store → Pages**, then choose its template:
 - `page` (default): breadcrumb, caps title, page content.
-- `page.about`: our own layout (not the reference): intro "Image with text" (H1), "Feature columns" (values), two more "Image with text" rows, and a "Statement" band. All three sections can be added to any page template.
+- `page.about`: our own layout: "Manifesto" (H1 sentence; type [1] [2] [3] to set small images inside the text), "Index list" (numbered words; on desktop, hovering a row floats its image beside the cursor), "Process strip" (swipeable steps) and "Statement". All four can be added to any page.
 - `page.faq`: FAQ accordion (one block per question) plus rich text.
 - `page.contact`: centred rich text plus the contact form (submissions go to the store email).
 

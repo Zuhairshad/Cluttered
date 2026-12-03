@@ -50,5 +50,6 @@ See `BUG_TRACKER.md`. All Stage 1 items are closed except B13 (optional dedupe).
 - The FAQ accordion on the reference does not open on mobile (no response to tap or click at 390 in repeated runs). Ours opens with the reference's desktop timing.
 - The reference shrinks its PDP main image only at exactly 390×844. Ours stays full-width 2:3.
 - Hero: +150px (user request, 2026-12-03), as an "Extra height" setting; 0 restores the reference.
-- About page: replaced with our own design at the user's request (2026-12-03), so it is no longer compared with the reference. Lighthouse 98 mobile / 100 desktop, a11y 0 violations.
+- About page: our own design at the user's request (2026-12-03): manifesto with inline image chips, index list with cursor-follow image, process strip, statement. No longer compared with the reference. Lighthouse 98 mobile / 100 desktop, CLS 0.001, a11y 0 violations (Chromium + WebKit).
+- Heading font fallback: Times scaled to Bodoni Moda's measured width (size-adjust 112.9%), so large headings don't re-wrap when the web font loads (About CLS went from 0.24 to 0.001).
 - Stores page: removed entirely at the user's request (2026-12-03).

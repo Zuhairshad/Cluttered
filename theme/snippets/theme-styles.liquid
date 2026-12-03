@@ -19,10 +19,14 @@
   {%- if settings.type_body_roboto_flex %}
   @font-face { font-family: 'Roboto Flex'; src: url('{{ 'roboto-flex-latin.woff2' | asset_url }}') format('woff2'); font-weight: 300 700; font-style: normal; font-display: swap; }
   {%- endif %}
+  {%- if heading_font.family == 'Bodoni Moda' %}
+  {%- comment -%} Times scaled to Bodoni Moda's width (measured 112.9%), so large headings don't re-wrap when the web font swaps in (CLS). {%- endcomment %}
+  @font-face { font-family: 'Heading Fallback'; src: local('Times New Roman'), local('Times'), local('Liberation Serif'), local('Tinos'); size-adjust: 112.9%; ascent-override: 100%; descent-override: 35.4%; line-gap-override: 0%; }
+  {%- endif %}
   :root {
     --font-body: {% if settings.type_body_roboto_flex %}'Roboto Flex', {% endif %}{{ body_font.family }}, {{ body_font.fallback_families }};
     --font-body-weight: {{ body_font.weight }};
-    --font-heading: {{ heading_font.family }}, {{ heading_font.fallback_families }};
+    --font-heading: {{ heading_font.family }}, {% if heading_font.family == 'Bodoni Moda' %}'Heading Fallback', {% endif %}{{ heading_font.fallback_families }};
     --font-heading-weight: {{ heading_font.weight }};
 
     --color-bg: {{ settings.color_background }};

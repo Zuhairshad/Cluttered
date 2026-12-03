@@ -1,72 +1,51 @@
 {
   "sections": {
-    "intro": {
-      "type": "media-text",
+    "manifesto": {
+      "type": "manifesto",
       "settings": {
-        "image": "shopify://shop_images/about-1.webp",
-        "image_position": "right",
-        "image_ratio": "portrait",
-        "eyebrow": "About us",
-        "heading": "Jewellery for every day, made to stay with you",
-        "heading_size": "display",
+        "eyebrow": "About",
+        "statement": "We make small [1] pieces for every day, in warm gold [2] and soft pearl [3], meant to be worn, not saved.",
         "heading_tag": "h1",
-        "text": "<p>We design small collections of rings, earrings, necklaces and bracelets: clean shapes in warm gold, cool silver and soft pearl, made to be worn daily and kept for years.</p>",
-        "button_label": "Shop the collection",
-        "button_link": "/collections/all",
-        "background": "default"
+        "image_1": "shopify://shop_images/halo-hoops-gold-2.webp",
+        "image_2": "shopify://shop_images/stacking-band-gold-2.webp",
+        "image_3": "shopify://shop_images/pearl-choker-pearl-2.webp",
+        "note": "<p>Placeholder copy. One or two sentences on who is behind the brand and why it exists. Keep the detail for the sections below.</p>",
+        "link_label": "Shop the collection",
+        "link": "/collections/all"
       }
     },
-    "values": {
-      "type": "feature-columns",
-      "settings": { "eyebrow": "Our approach", "heading": "Fewer pieces, made with more care", "background": "soft" },
+    "index": {
+      "type": "index-list",
+      "settings": { "eyebrow": "What we hold on to", "heading": "", "rule": false },
       "blocks": {
-        "value-1": { "type": "column", "settings": { "label": "01", "title": "Small batches", "text": "<p>Each design is made in limited runs, so every piece gets a proper look before it reaches you.</p>" } },
-        "value-2": { "type": "column", "settings": { "label": "02", "title": "Gentle on skin", "text": "<p>Metals and finishes chosen to be comfortable for all-day wear. Full material details sit on every product page.</p>" } },
-        "value-3": { "type": "column", "settings": { "label": "03", "title": "Finished by hand", "text": "<p>Clasps, settings and polish are checked by hand, then packed in a box worth keeping.</p>" } }
+        "row-1": { "type": "row", "settings": { "word": "Less", "text": "<p>Small collections, so every design earns its place and every piece gets a proper look.</p>", "image": "shopify://shop_images/mini-hoops-gold-2.webp" } },
+        "row-2": { "type": "row", "settings": { "word": "Daily", "text": "<p>Made for showers, desks and long days, not just special occasions.</p>", "image": "shopify://shop_images/twisted-band-silver-2.webp" } },
+        "row-3": { "type": "row", "settings": { "word": "Kept", "text": "<p>Simple shapes that outlast trends, packed in a box worth keeping.</p>", "image": "shopify://shop_images/solitaire-pendant-gold-2.webp" } },
+        "row-4": { "type": "row", "settings": { "word": "Yours", "text": "<p>Pieces that look like you after a week of wearing them.</p>", "image": "shopify://shop_images/drop-pearl-earrings-pearl-2.webp" } }
       },
-      "block_order": ["value-1", "value-2", "value-3"]
+      "block_order": ["row-1", "row-2", "row-3", "row-4"]
     },
-    "story": {
-      "type": "media-text",
-      "settings": {
-        "image": "shopify://shop_images/about-2.webp",
-        "image_position": "left",
-        "image_ratio": "portrait",
-        "eyebrow": "Our story",
-        "heading": "It started with one pair of hoops",
-        "heading_size": "large",
-        "heading_tag": "h2",
-        "text": "<p>Placeholder copy. Tell customers how the brand began: the first piece, the person behind it and the gap you wanted to fill.</p><p>Two short paragraphs work best here. Keep it personal and specific, and leave the product details to the product pages.</p>",
-        "background": "default"
-      }
+    "process": {
+      "type": "process-strip",
+      "settings": { "eyebrow": "The making", "heading": "How a piece comes together", "background": "soft" },
+      "blocks": {
+        "step-1": { "type": "step", "settings": { "image": "shopify://shop_images/about-1.webp", "title": "Sketch", "text": "<p>Placeholder copy. Every piece starts as a drawing and a question: would we wear this every day?</p>" } },
+        "step-2": { "type": "step", "settings": { "image": "shopify://shop_images/about-2.webp", "title": "Sample", "text": "<p>Placeholder copy. Samples are worn for weeks before anything goes into production.</p>" } },
+        "step-3": { "type": "step", "settings": { "image": "shopify://shop_images/about-3.webp", "title": "Finish", "text": "<p>Placeholder copy. Clasps, settings and polish are checked by hand.</p>" } },
+        "step-4": { "type": "step", "settings": { "image": "shopify://shop_images/story-1.webp", "title": "Keep", "text": "<p>Placeholder copy. Boxed, sent, and worn until it feels like yours.</p>" } }
+      },
+      "block_order": ["step-1", "step-2", "step-3", "step-4"]
     },
-    "craft": {
-      "type": "media-text",
-      "settings": {
-        "image": "shopify://shop_images/about-3.webp",
-        "image_position": "right",
-        "image_ratio": "portrait",
-        "eyebrow": "How it's made",
-        "heading": "From first sketch to final polish",
-        "heading_size": "large",
-        "heading_tag": "h2",
-        "text": "<p>Placeholder copy. Walk through how a piece comes together: design, sampling, finishing and the checks before it ships.</p>",
-        "button_label": "Read the journal",
-        "button_link": "/blogs/news",
-        "background": "default",
-        "flush_top": true
-      }
-    },
-    "promise": {
+    "closing": {
       "type": "statement-banner",
       "settings": {
-        "quote": "The pieces you reach for without thinking, and keep for years.",
-        "caption": "Our promise",
-        "button_label": "Shop new arrivals",
-        "button_link": "/collections/new-arrivals",
-        "background": "accent"
+        "quote": "Made to be worn, not saved for later.",
+        "caption": "",
+        "button_label": "Read the journal",
+        "button_link": "/blogs/news",
+        "background": "default"
       }
     }
   },
-  "order": ["intro", "values", "story", "craft", "promise"]
+  "order": ["manifesto", "index", "process", "closing"]
 }
