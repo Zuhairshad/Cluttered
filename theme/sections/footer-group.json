@@ -29,6 +29,7 @@
           "type": "menu",
           "settings": {
             "heading": "Customer care",
+            "heading_link": "/pages/customer-care",
             "menu": "customer-care"
           }
         },
@@ -72,7 +73,8 @@
           "type": "menu",
           "settings": {
             "menu": "customer-care",
-            "show_title": true
+            "show_title": true,
+            "title_link": "/pages/customer-care"
           }
         },
         "columns": {

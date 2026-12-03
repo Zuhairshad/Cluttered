@@ -62,7 +62,7 @@
       {%- when 'menu' -%}
         <div class="footer__col" {{ block.shopify_attributes }}>
           {%- assign heading = block.settings.heading | default: block.settings.menu.title -%}
-          {%- if heading != blank -%}<h2 class="footer__heading">{{ heading | escape }}</h2>{%- endif -%}
+          {%- if heading != blank -%}<h2 class="footer__heading">{%- if block.settings.heading_link != blank -%}<a href="{{ block.settings.heading_link }}">{{ heading | escape }}</a>{%- else -%}{{ heading | escape }}{%- endif -%}</h2>{%- endif -%}
           <nav aria-label="{{ heading | escape }}">
             <ul class="footer__links" role="list">
               {%- for link in block.settings.menu.links -%}
@@ -199,6 +199,11 @@
           "id": "heading",
           "label": "t:sections.footer.blocks.menu.settings.heading.label",
           "info": "t:sections.footer.blocks.menu.settings.heading.info"
+        },
+        {
+          "type": "url",
+          "id": "heading_link",
+          "label": "t:sections.footer.blocks.menu.settings.heading_link.label"
         },
         {
           "type": "link_list",

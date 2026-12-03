@@ -26,6 +26,7 @@ What the theme does automatically, and what needs entering in Shopify admin. All
 |---|---|---|---|
 | About (`about`) | page.about | About Us – Everyday Jewellery Made in Small Batches | Nickel-free earrings, necklaces, rings and bracelets in 18k gold-plated and stainless steel. Small collections, everyday prices, delivered across Pakistan. |
 | FAQ (`faqs`) | page.faq | FAQs – Delivery, Returns, Ring Sizes & Jewellery Care | Answers on delivery across Pakistan, cash on delivery, returns and exchanges, ring sizes, materials and caring for gold-plated jewellery. |
+| Customer care (`customer-care`) | page.customer-care | Customer Care – Orders, Delivery, Returns & Help | Track your order, delivery across Pakistan, cash on delivery, 7-day returns and exchanges, warranty and jewellery care. We reply within one working day. |
 | Contact (`contact`) | page.contact | Contact Us – Orders, Sizing and Gift Questions | Questions about an order, ring size or gift? Message us and we reply within one working day, Monday to Saturday. |
 | Delivery & returns (`shipping`) | page | Delivery & Returns – Cash on Delivery Across Pakistan | Delivery in 2–4 working days to major cities, cash on delivery nationwide, free delivery on prepaid orders and 7-day exchanges. |
 | Press (`press`) | page | Press & Collaborations | Press and collaboration enquiries, high-resolution images and samples on request. |

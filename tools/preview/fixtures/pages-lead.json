@@ -42,6 +42,14 @@
    "handle": "privacy-policy",
    "title": "Privacy policy",
    "body": "<p>This is a placeholder for the preview. On the live store, the full privacy policy is managed in Shopify under Settings → Policies and published from there.</p>"
+  },
+  {
+   "handle": "customer-care",
+   "title": "Customer care",
+   "body": "",
+   "template_suffix": "customer-care",
+   "seo_title": "Customer Care – Orders, Delivery, Returns & Help",
+   "seo_description": "Track your order, delivery across Pakistan, cash on delivery, 7-day returns and exchanges, warranty and jewellery care. We reply within one working day."
   }
  ],
  "blogs": [

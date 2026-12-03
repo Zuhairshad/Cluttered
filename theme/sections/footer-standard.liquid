@@ -58,7 +58,7 @@
               <nav aria-label="{{ block.settings.menu.title | escape }}">
                 <ul class="sfooter__links" role="list">
                   {%- if block.settings.show_title and block.settings.menu.title != blank -%}
-                    <li><span class="sfooter__link sfooter__link--title">{{ block.settings.menu.title | escape }}</span></li>
+                    <li>{%- if block.settings.title_link != blank -%}<a href="{{ block.settings.title_link }}" class="sfooter__link sfooter__link--title">{{ block.settings.menu.title | escape }}</a>{%- else -%}<span class="sfooter__link sfooter__link--title">{{ block.settings.menu.title | escape }}</span>{%- endif -%}</li>
                   {%- endif -%}
                   {%- for link in block.settings.menu.links -%}
                     <li><a href="{{ link.url }}" class="sfooter__link">{{ link.title | escape }}</a></li>
@@ -172,6 +172,11 @@
           "id": "show_title",
           "label": "t:sections.footer_standard.blocks.menu.settings.show_title.label",
           "default": true
+        },
+        {
+          "type": "url",
+          "id": "title_link",
+          "label": "t:sections.footer_standard.blocks.menu.settings.title_link.label"
         }
       ]
     },

@@ -1,0 +1,192 @@
+{
+  "sections": {
+    "intro": {
+      "type": "manifesto",
+      "settings": {
+        "eyebrow": "Customer care",
+        "statement": "Customer care, from checkout to unboxing.",
+        "heading_tag": "h1",
+        "note": "<p>Track an order, arrange a return or exchange, find your ring size or get help caring for your jewellery. Our team replies within one working day, Monday to Saturday, 10am–6pm.</p>",
+        "link_label": "Contact us",
+        "link": "/pages/contact"
+      }
+    },
+    "topics": {
+      "type": "index-list",
+      "settings": {
+        "eyebrow": "Help topics",
+        "heading": "",
+        "rule": false
+      },
+      "blocks": {
+        "topic-1": {
+          "type": "row",
+          "settings": {
+            "word": "Orders",
+            "text": "<p>Track, change or cancel an order.</p>",
+            "link": "/pages/customer-care#orders",
+            "image": "shopify://shop_images/halo-hoops-gold-2.webp"
+          }
+        },
+        "topic-2": {
+          "type": "row",
+          "settings": {
+            "word": "Delivery",
+            "text": "<p>Delivery times and costs across Pakistan.</p>",
+            "link": "/pages/customer-care#delivery",
+            "image": "shopify://shop_images/layered-chain-silver-2.webp"
+          }
+        },
+        "topic-3": {
+          "type": "row",
+          "settings": {
+            "word": "Payment",
+            "text": "<p>Cash on delivery, cards and bank transfer.</p>",
+            "link": "/pages/customer-care#payment",
+            "image": "shopify://shop_images/signet-ring-gold-2.webp"
+          }
+        },
+        "topic-4": {
+          "type": "row",
+          "settings": {
+            "word": "Returns",
+            "text": "<p>Exchanges, returns and refunds within 7 days.</p>",
+            "link": "/pages/customer-care#returns",
+            "image": "shopify://shop_images/pearl-choker-pearl-2.webp"
+          }
+        },
+        "topic-5": {
+          "type": "row",
+          "settings": {
+            "word": "Warranty",
+            "text": "<p>6-month plating warranty and faulty items.</p>",
+            "link": "/pages/customer-care#warranty",
+            "image": "shopify://shop_images/tennis-bracelet-gold-2.webp"
+          }
+        },
+        "topic-6": {
+          "type": "row",
+          "settings": {
+            "word": "Care & sizing",
+            "text": "<p>Keep pieces bright and find your ring size.</p>",
+            "link": "/pages/customer-care#care",
+            "image": "shopify://shop_images/stacking-band-silver-2.webp"
+          }
+        }
+      },
+      "block_order": [
+        "topic-1",
+        "topic-2",
+        "topic-3",
+        "topic-4",
+        "topic-5",
+        "topic-6"
+      ]
+    },
+    "orders": {
+      "type": "heading-text",
+      "settings": {
+        "anchor": "orders",
+        "eyebrow": "01 · Orders",
+        "heading": "Track, change or cancel your order",
+        "text": "<p>Orders are dispatched within 1–2 working days. As soon as yours ships, we send your courier tracking number by SMS and email, so you can follow your parcel all the way to your door.</p><p>Need to change your address, swap a ring size or cancel? <a href=\"/pages/contact\">Contact us</a> with your order number before your order is dispatched and we'll update it for you. Once it has shipped, you can still return or exchange it under our returns policy.</p>",
+        "link_label": "Contact us about an order",
+        "link": "/pages/contact",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "delivery": {
+      "type": "heading-text",
+      "settings": {
+        "anchor": "delivery",
+        "eyebrow": "02 · Delivery",
+        "heading": "Delivery across Pakistan",
+        "text": "<p>We deliver to every city and town in Pakistan through our courier partners. Delivery takes 2–4 working days to Karachi, Lahore, Islamabad and Rawalpindi, and 4–7 working days to the rest of Pakistan. Public holidays and Eid can add a day or two.</p><p>Delivery is free on all prepaid orders. Cash on delivery orders have a flat delivery charge of PKR 250, shown at checkout before you place your order.</p>",
+        "link_label": "Delivery & returns policy",
+        "link": "/pages/shipping",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "payment": {
+      "type": "heading-text",
+      "settings": {
+        "anchor": "payment",
+        "eyebrow": "03 · Payment",
+        "heading": "Cash on delivery, cards and bank transfer",
+        "text": "<p>Pay by cash on delivery anywhere in Pakistan, by debit or credit card, or by bank transfer. Card payments are processed securely at checkout; we never see or store your card details.</p><p>Choosing cash on delivery? Please keep the exact amount ready for the courier. Prefer free delivery? Pay by card or bank transfer at checkout.</p>",
+        "link_label": "",
+        "link": "",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "returns": {
+      "type": "heading-text",
+      "settings": {
+        "anchor": "returns",
+        "eyebrow": "04 · Returns",
+        "heading": "Returns, exchanges and refunds",
+        "text": "<p>You can return or exchange any piece within 7 days of delivery, as long as it's unworn and in its original packaging. For hygiene reasons, earrings can be exchanged but not refunded unless they arrive faulty.</p><p>To start a return or exchange, <a href=\"/pages/contact\">contact us</a> with your order number and the piece you'd like to send back. We reply within one working day with the return address and next steps. Refunds are processed within 5–7 working days of us receiving your return: to your card for card payments, or by bank transfer for cash on delivery and bank transfer orders.</p>",
+        "link_label": "Full returns policy",
+        "link": "/pages/shipping",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "warranty": {
+      "type": "heading-text",
+      "settings": {
+        "anchor": "warranty",
+        "eyebrow": "05 · Warranty",
+        "heading": "Warranty, damaged or incorrect items",
+        "text": "<p>Every piece comes with a 6-month warranty against plating defects. If you notice a plating fault within 6 months of delivery, send us your order number and a photo and we'll repair or replace it.</p><p>If your order arrives damaged, faulty or not what you ordered, message us within 48 hours of delivery with your order number and a photo. We'll send a replacement or a full refund at no cost to you.</p>",
+        "link_label": "Report a problem",
+        "link": "/pages/contact",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "care": {
+      "type": "heading-text",
+      "settings": {
+        "anchor": "care",
+        "eyebrow": "06 · Care & sizing",
+        "heading": "Jewellery care and ring sizes",
+        "text": "<p>Our jewellery is nickel-free and hypoallergenic, in 18k gold-plated, rose-gold-plated and stainless steel made for daily wear. To keep it bright, take it off before swimming, showering, the gym or applying perfume, wipe it with a soft dry cloth after wearing and store each piece separately in its pouch or box. Our <a href=\"/blogs/news/how-to-care-for-gold-plated-jewellery\">gold-plated jewellery care guide</a> covers it step by step.</p><p>Rings come in US sizes 6, 7 and 8, with inner diameters of 16.5, 17.3 and 18.1 mm. Not sure of your size? Follow our <a href=\"/blogs/news/how-to-find-your-ring-size-at-home\">ring size guide</a> to measure at home, and if a ring doesn't fit, exchange it within 7 days.</p>",
+        "link_label": "Read the FAQs",
+        "link": "/pages/faqs",
+        "background": "default",
+        "rule": true,
+        "compact": true
+      }
+    },
+    "help": {
+      "type": "statement-banner",
+      "settings": {
+        "quote": "Still need help? We reply within one working day.",
+        "caption": "Monday to Saturday, 10am–6pm",
+        "button_label": "Contact us",
+        "button_link": "/pages/contact",
+        "background": "soft"
+      }
+    }
+  },
+  "order": [
+    "intro",
+    "topics",
+    "orders",
+    "delivery",
+    "payment",
+    "returns",
+    "warranty",
+    "care",
+    "help"
+  ]
+}

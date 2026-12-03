@@ -209,9 +209,7 @@ textarea.field__input { min-height: 132px; resize: vertical; }
 .journal-feature__body { position: static; }
 .journal-feature__excerpt { margin-top: 18px; font-size: 15px; line-height: 1.7; font-weight: 300; color: var(--color-text); }
 .journal-feature .cb-link { margin-top: 20px; }
-.journal-rows .index-row { position: relative; }
 .journal-rows .index-row__word { font-size: clamp(26px, 3vw, 42px); line-height: 1.12; }
-.journal-rows .index-row__word a::after { content: ""; position: absolute; inset: 0; }
 .journal-rows .journal-meta { margin-bottom: 8px; }
 
 /* ---------- Article ---------- */
@@ -262,3 +260,12 @@ textarea.field__input { min-height: 132px; resize: vertical; }
 .heading-text .cb-link { margin-top: 24px; }
 .field__input[aria-invalid="true"] { border-bottom-color: #A1251B; box-shadow: 0 1px 0 0 #A1251B; }
 .heading-text__heading { text-wrap: pretty; max-width: 13em; }
+
+/* Compact spacing for stacked text sections; anchors clear the sticky header. Linked index rows: whole row is the link. */
+.content-block--compact { padding-block: 48px; }
+@media (min-width: 769px) { .content-block--compact { padding-block: 72px; } }
+.content-block[id] { scroll-margin-top: 90px; }
+.index-row { position: relative; }
+.index-row__word a::after { content: ""; position: absolute; inset: 0; }
+.index-row__word a:focus-visible { outline: none; }
+.index-row:has(a:focus-visible) { outline: 2px solid var(--color-heading); outline-offset: 4px; }

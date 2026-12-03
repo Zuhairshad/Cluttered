@@ -394,6 +394,9 @@
             },
             "menu": {
               "label": "Menu"
+            },
+            "heading_link": {
+              "label": "Heading link"
             }
           }
         }
@@ -447,6 +450,9 @@
             },
             "show_title": {
               "label": "Show the menu title as the first line"
+            },
+            "title_link": {
+              "label": "Title link"
             }
           }
         },
@@ -706,7 +712,8 @@
       "word": "Word",
       "text": "Text",
       "image": "Hover image",
-      "image_info": "Shown beside the cursor on desktop."
+      "image_info": "Shown beside the cursor on desktop.",
+      "link": "Link"
     },
     "process_strip": {
       "name": "Process strip",
@@ -730,7 +737,10 @@
       "background": "Background",
       "background_default": "None",
       "background_soft": "Soft",
-      "rule": "Show divider above"
+      "rule": "Show divider above",
+      "compact": "Compact spacing",
+      "anchor": "Anchor",
+      "anchor_info": "Lets links jump here, e.g. \"orders\" for /pages/customer-care#orders."
     }
   }
 }
