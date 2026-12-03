@@ -349,3 +349,5 @@ textarea.field__input { min-height: 132px; resize: vertical; }
 .rs-art .rs-measure--dash { stroke-dasharray: 4 3; }
 @media (min-width: 900px) { .size-guide .ring-guide__steps { grid-template-columns: repeat(var(--steps, 3), minmax(0, 1fr)); } }
 .rs-art .rs-cm--featured { fill: var(--color-accent); }
+.rs-art .rs-line--fine { stroke-width: 1.1; stroke-linecap: round; }
+.rs-art .rs-polish ellipse { fill: #D9A497; stroke: #B97F72; stroke-width: 0.6; }
